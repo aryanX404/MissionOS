@@ -2,7 +2,7 @@
   width: 100%;
   max-width: 1150px;
   margin: 0 auto;
-  padding: 32px 0 64px;
+  padding: 8px 0 64px;
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -229,4 +229,32 @@
   .delete {
     flex: 1;
   }
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.actionButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.danger {
+  color: #ff6b6b;
+  border-color: rgba(255, 85, 85, 0.25);
+}
+
+.danger:hover {
+  border-color: #ff6b6b;
+  background: rgba(255, 85, 85, 0.06);
+}
+
+.middleGrid {
+  align-items: start;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: left;
 }

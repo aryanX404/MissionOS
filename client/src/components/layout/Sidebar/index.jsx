@@ -1,13 +1,19 @@
 import styles from "./Sidebar.module.css";
 
 import { useNavigate, useLocation } from "react-router-dom";
-import {menu} from "../../../constants/sidebar";
+import { menu } from "../../../constants/sidebar";
+import useAIStatus from "../../../hooks/useAIStatus";
 
 
 
 const Sidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const aiStatus = useAIStatus();
+
+  // "/goals/123" should still highlight "Goals".
+  const isActive = (path) =>
+    location.pathname === path || location.pathname.startsWith(`${path}/`);
 
   return (
     <aside className={styles.sidebar}>
@@ -27,7 +33,7 @@ const Sidebar = () => {
               key={item.path}
               onClick={() => navigate(item.path)}
               className={
-                location.pathname === item.path
+                isActive(item.path)
                   ? `${styles.item} ${styles.active}`
                   : styles.item
               }
@@ -46,7 +52,13 @@ const Sidebar = () => {
         <div>
           <h4>SYSTEM ONLINE</h4>
 
-          <p>Awaiting Login...</p>
+          <p>
+            {!aiStatus
+              ? "Connecting..."
+              : aiStatus.provider === "openai"
+                ? `AI: ${aiStatus.model}`
+                : "AI: offline planner"}
+          </p>
         </div>
       </div>
     </aside>

@@ -97,3 +97,30 @@
     font-weight:600;
 
 }
+.error{
+
+    color:#ff6b6b;
+
+    font-size:.85rem;
+
+}
+
+.group input.range{
+
+    padding:0;
+
+    accent-color:var(--accent);
+
+    background:transparent;
+
+    border:none;
+
+}
+
+.save:disabled{
+
+    opacity:.6;
+
+    cursor:not-allowed;
+
+}

@@ -1,26 +1,15 @@
-import styles from "./GoalModal.module.css";
+import Modal from "../../../../components/ui/Modal";
 import GoalForm from "../GoalForm";
 
-const GoalModal = ({ isOpen, onClose, onSubmit }) => {
-  if (!isOpen) return null;
-
-  return (
-    <div className={styles.overlay}>
-      <div className={styles.modal}>
-        <div className={styles.header}>
-          <h2>Create Long Term Goal</h2>
-
-          <button type="button" onClick={onClose}>
-            ✕
-          </button>
-        </div>
-
-        <div className={styles.body}>
-          <GoalForm onSubmit={onSubmit} />
-        </div>
-      </div>
-    </div>
-  );
-};
+// Create or edit a goal in a modal. Pass `goal` to edit.
+const GoalModal = ({ isOpen, onClose, onSubmit, title, goal }) => (
+  <Modal isOpen={isOpen} title={title} onClose={onClose} width={620}>
+    <GoalForm
+      initialGoal={goal}
+      onSubmit={onSubmit}
+      submitLabel={goal ? "Save Changes" : "Create Goal"}
+    />
+  </Modal>
+);
 
 export default GoalModal;

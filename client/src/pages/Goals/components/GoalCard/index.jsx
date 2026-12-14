@@ -1,52 +1,44 @@
 import styles from "./GoalCard.module.css";
 import { useNavigate } from "react-router-dom";
+import { formatDate } from "../../../../utils/date";
+import ProgressBar from "../../../../components/ui/ProgressBar";
 
 const GoalCard = ({ goal }) => {
   const navigate = useNavigate();
-  const deadline = new Date(goal.deadline).toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
 
   return (
-    <div
-      className={styles.card}
-      onClick={() => navigate(`/goals/long-term/${goal._id}`)}
-    >
+    <div className={styles.card} onClick={() => navigate(`/goals/${goal._id}`)}>
       <div className={styles.top}>
         <h2>{goal.title}</h2>
 
-        <span
-          className={`${styles.priority} ${styles[goal.priority.toLowerCase()]}`}
-        >
+        <span className={`${styles.priority} ${styles[goal.priority.toLowerCase()]}`}>
           {goal.priority}
         </span>
       </div>
 
-      <p className={styles.description}>{goal.description}</p>
+      {goal.description && <p className={styles.description}>{goal.description}</p>}
 
       <div className={styles.footer}>
         <div>
           <span className={styles.label}>Deadline</span>
+          <p>{formatDate(goal.deadline)}</p>
+        </div>
 
-          <p>{deadline}</p>
+        <div className={styles.tags}>
+          {goal.status !== "active" && <span className={styles.tag}>{goal.status}</span>}
+          <span className={goal.roadmapGenerated ? styles.tagOn : styles.tag}>
+            {goal.roadmapGenerated ? `Phase ${goal.currentPhase}` : "No roadmap"}
+          </span>
         </div>
       </div>
 
       <div className={styles.progressSection}>
         <div className={styles.progressTop}>
           <span>Progress</span>
-
           <span>{goal.progress}%</span>
         </div>
 
-        <div className={styles.progressBar}>
-          <div
-            className={styles.progress}
-            style={{ width: `${goal.progress}%` }}
-          />
-        </div>
+        <ProgressBar value={goal.progress} />
       </div>
     </div>
   );

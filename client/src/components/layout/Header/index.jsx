@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./Header.module.css";
-import { STORAGE_KEYS } from "../../../utils/storage";
-import { Search, Bell, UserRound, Power } from "lucide-react";
+import { clearSession, getStoredUser } from "../../../utils/storage";
+import { menu } from "../../../constants/sidebar";
+import { Search, UserRound, Power } from "lucide-react";
 import ConfirmModal from "../../../components/ui/ConfirmModal";
 
 const Header = () => {
   const navigate = useNavigate();
   const [now, setNow] = useState(new Date());
   const [showLogout, setShowLogout] = useState(false);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -17,9 +19,10 @@ const Header = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const user = JSON.parse(localStorage.getItem("missionos_user"));
+  const user = getStoredUser();
+  const firstName = user?.name?.split(" ")[0] || "User";
   const hour = now.getHours();
-  let greeting = "Good Evening";
+  let greeting;
 
   if (hour >= 5 && hour < 12) greeting = "Good Morning";
   else if (hour >= 12 && hour < 17) greeting = "Good Afternoon";
@@ -40,9 +43,21 @@ const Header = () => {
 
   const handleLogout = () => {
     setShowLogout(false);
-    localStorage.removeItem(STORAGE_KEYS.TOKEN);
-    localStorage.removeItem(STORAGE_KEYS.USER);
+    clearSession();
     navigate("/", { replace: true });
+  };
+
+  // Quick navigation: type "hab" + Enter to jump to Habits.
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const text = query.trim().toLowerCase();
+    if (!text) return;
+
+    const match = menu.find((item) => item.title.toLowerCase().includes(text));
+    if (match) {
+      navigate(match.path);
+      setQuery("");
+    }
   };
 
   return (
@@ -50,26 +65,33 @@ const Header = () => {
       <header className={styles.header}>
         <div className={styles.left}>
           <h1>
-            {greeting}, <span>{user?.name.split(" ")[0] || "User"}</span>
+            {greeting}, <span>{firstName}</span>
           </h1>
           <p>{date}</p>
         </div>
 
         <div className={styles.middle}>
-          <div className={styles.search}>
+          <form className={styles.search} onSubmit={handleSearch}>
             <Search size={16} />
-            <input type="text" placeholder="Search or type a command..." />
-          </div>
+            <input
+              type="text"
+              placeholder="Jump to... (habits, finance, coach)"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              list="missionos-pages"
+            />
+            <datalist id="missionos-pages">
+              {menu.map((item) => (
+                <option key={item.path} value={item.title} />
+              ))}
+            </datalist>
+          </form>
         </div>
         <div className={styles.right}>
           <div className={styles.time}>{time}</div>
-          <button className={styles.iconButton}>
-            <Bell size={16} />
-            <span className={styles.badge}>1</span>
-          </button>
-          <button className={styles.profile}>
+          <button className={styles.profile} onClick={() => navigate("/settings")} title="Settings">
             <UserRound size={16} />
-            <span>{user?.name.split(" ")[0] || "User"}</span>
+            <span>{firstName}</span>
           </button>
           <button className={styles.logout} onClick={() => setShowLogout(true)}>
             <Power size={18} />

@@ -1,19 +1,42 @@
 .card {
   background: #181818;
-
   border: 1px solid rgba(0, 255, 140, 0.12);
-
   border-radius: 16px;
-
   padding: 24px;
-
-  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .card h2 {
-  margin-bottom: 20px;
+  font-size: 1.1rem;
 }
 
-.card p {
+.empty {
   color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.title {
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.addForm {
+  display: flex;
+  gap: 10px;
+}
+
+.date {
+  max-width: 160px;
+}
+
+@media (max-width: 600px) {
+  .addForm {
+    flex-direction: column;
+  }
+
+  .date {
+    max-width: none;
+  }
 }

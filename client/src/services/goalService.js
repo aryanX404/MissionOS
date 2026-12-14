@@ -1,50 +1,23 @@
-import axios from "axios";
-import { STORAGE_KEYS } from "../utils/storage";
+import { get, post, patch, del } from "./api";
 
-const API = import.meta.env.VITE_API_URL;
+// Goals
+export const getGoals = (category) => get("/goals", category ? { category } : {});
+export const getGoalById = (id) => get(`/goals/${id}`);
+export const createGoal = (goal) => post("/goals", goal);
+export const updateGoal = (id, updates) => patch(`/goals/${id}`, updates);
+export const deleteGoal = (id) => del(`/goals/${id}`);
 
-const token = () => localStorage.getItem(STORAGE_KEYS.TOKEN);
+// Milestones
+export const addMilestone = (goalId, milestone) => post(`/goals/${goalId}/milestones`, milestone);
+export const updateMilestone = (goalId, milestoneId, updates) =>
+  patch(`/goals/${goalId}/milestones/${milestoneId}`, updates);
+export const deleteMilestone = (goalId, milestoneId) =>
+  del(`/goals/${goalId}/milestones/${milestoneId}`);
 
-export const createGoal = async (goal) => {
-  const { data } = await axios.post(
-    `${API}/goals`,
+// Notes
+export const addNote = (goalId, content) => post(`/goals/${goalId}/notes`, { content });
+export const deleteNote = (goalId, noteId) => del(`/goals/${goalId}/notes/${noteId}`);
 
-    goal,
-
-    {
-      headers: {
-        Authorization: `Bearer ${token()}`,
-      },
-    },
-  );
-
-  return data;
-};
-
-export const getGoals = async (category) => {
-  const { data } = await axios.get(
-    `${API}/goals?category=${category}`,
-
-    {
-      headers: {
-        Authorization: `Bearer ${token()}`,
-      },
-    },
-  );
-
-  return data;
-};
-
-export const getGoalById = async (id) => {
-  const { data } = await axios.get(
-    `${API}/goals/${id}`,
-
-    {
-      headers: {
-        Authorization: `Bearer ${token()}`,
-      },
-    },
-  );
-
-  return data;
-};
+// Roadmap
+export const getRoadmap = (goalId, day) => get(`/goals/${goalId}/roadmap`, { day });
+export const generateRoadmap = (goalId, day) => post(`/goals/${goalId}/roadmap`, { day });

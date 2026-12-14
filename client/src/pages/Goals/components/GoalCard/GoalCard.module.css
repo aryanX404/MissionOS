@@ -111,3 +111,24 @@
 
   transition: 0.4s;
 }
+
+.tags {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.tag,
+.tagOn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  text-transform: capitalize;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-secondary);
+}
+
+.tagOn {
+  border-color: rgba(0, 255, 140, 0.3);
+  color: var(--accent);
+}
