@@ -1,8 +1,8 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(6px);
+  background: rgba(14, 17, 22, 0.45);
+  backdrop-filter: blur(4px);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -14,40 +14,50 @@
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  background: #161616;
-  border: 1px solid rgba(0, 255, 140, 0.15);
-  border-radius: 14px;
-  animation: popup 0.25s ease;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop);
+  animation: popup 0.2s ease;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 26px;
-  border-bottom: 1px solid rgba(0, 255, 140, 0.08);
+  padding: 18px 24px;
+  border-bottom: 1px solid #eef0f3;
 }
 
 .header h2 {
-  color: white;
-  font-family: "Orbitron", sans-serif;
-  font-size: 1.1rem;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
 }
 
 .header button {
+  width: 40px;
+  height: 40px;
   border: none;
+  border-radius: 10px;
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--text-muted);
   font-size: 1.1rem;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .header button:hover {
-  color: var(--accent);
+  background: var(--bg-hover);
+  color: var(--text-primary);
 }
 
 .body {
-  padding: 24px 26px;
+  padding: 22px 24px 24px;
 }
 
 @keyframes popup {

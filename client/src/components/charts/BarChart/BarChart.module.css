@@ -9,14 +9,14 @@
   display: flex;
   align-items: flex-end;
   gap: 2px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--border-strong);
 }
 
 .gridLine {
   position: absolute;
   left: 0;
   right: 0;
-  border-top: 1px dashed rgba(255, 255, 255, 0.06);
+  border-top: 1px solid #eef0f3;
   pointer-events: none;
 }
 
@@ -36,12 +36,12 @@
   max-width: 28px;
   min-height: 0;
   border-radius: 4px 4px 0 0;
-  background: var(--green-600);
-  transition: background 0.15s;
+  background: var(--accent);
+  transition: box-shadow 0.15s;
 }
 
 .active {
-  background: var(--green-300);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--bg-ink);
 }
 
 .tooltip {
@@ -55,17 +55,20 @@
   gap: 2px;
   padding: 6px 10px;
   border-radius: 8px;
-  background: #1d1d1d;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-ink);
+  border: 0;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--text-secondary);
+  color: var(--text-on-ink-2);
   white-space: nowrap;
   pointer-events: none;
 }
 
 .tooltip strong {
-  color: var(--text-primary);
-  font-weight: 500;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .axis {
@@ -75,7 +78,8 @@
 
 .axis span {
   flex: 1;
-  font-size: 0.62rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
   color: var(--text-muted);
   text-align: center;
   white-space: nowrap;

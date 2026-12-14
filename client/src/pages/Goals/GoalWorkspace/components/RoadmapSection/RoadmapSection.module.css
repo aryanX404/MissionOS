@@ -1,6 +1,6 @@
 .card {
-  background: #181818;
-  border: 1px solid rgba(0, 255, 140, 0.12);
+  background: var(--bg-card);
+  border: 1px solid rgba(43, 76, 255, 0.12);
   border-radius: 16px;
   padding: 24px;
   display: flex;
@@ -41,7 +41,7 @@
   top: 34px;
   bottom: 0;
   width: 1px;
-  background: rgba(0, 255, 140, 0.15);
+  background: rgba(43, 76, 255, 0.15);
 }
 
 .marker {
@@ -51,9 +51,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Orbitron", sans-serif;
+  font-family: var(--font-heading);
   font-size: 0.8rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(14, 17, 22, 0.12);
   color: var(--text-muted);
   flex-shrink: 0;
 }
@@ -61,13 +61,13 @@
 .active .marker {
   border-color: var(--accent);
   color: var(--accent);
-  box-shadow: 0 0 12px var(--glow-medium);
+  box-shadow: none;
 }
 
 .completed .marker {
   background: var(--accent);
   border-color: var(--accent);
-  color: #000;
+  color: #fff;
 }
 
 .body {
@@ -102,6 +102,6 @@
   font-size: 0.72rem;
   padding: 3px 9px;
   border-radius: 6px;
-  background: rgba(0, 199, 106, 0.08);
+  background: rgba(43, 76, 255, 0.08);
   color: var(--green-300);
 }

@@ -66,8 +66,9 @@ const MissionCard = ({ mission, onChange, showGoal = true }) => {
             onClick={handleRegenerate}
             disabled={busy}
             title="Generate a new mission for today"
+            aria-label="Generate a new mission for today"
           >
-            <RefreshCw size={13} />
+            <RefreshCw size={14} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -105,9 +106,10 @@ const MissionCard = ({ mission, onChange, showGoal = true }) => {
           value={newTask}
           onChange={(e) => setNewTask(e.target.value)}
           placeholder="Add your own task..."
+          aria-label="Add your own task"
         />
-        <button className={`${ui.btnGhost} ${ui.small}`} type="submit" disabled={busy}>
-          <Plus size={14} />
+        <button className={`${ui.btnGhost} ${ui.small}`} type="submit" disabled={busy} aria-label="Add task">
+          <Plus size={16} aria-hidden="true" />
         </button>
       </form>
 

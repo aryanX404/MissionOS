@@ -21,7 +21,7 @@
 
     padding:48px;
 
-    box-shadow:0 0 25px var(--glow-soft);
+    box-shadow: none;
 }
 
 .badge{
@@ -93,7 +93,7 @@
 
     border-color:var(--accent);
 
-    box-shadow:0 0 12px var(--glow-soft);
+    box-shadow: none;
 }
 
 .footerText{

@@ -23,7 +23,7 @@
 }
 
 .expense {
-  color: #ff8a8a;
+  color: var(--danger);
 }
 
 .dotIncome,
@@ -36,7 +36,7 @@
 }
 
 .dotExpense {
-  background: #ff6b6b;
+  background: var(--danger);
 }
 
 .txText {

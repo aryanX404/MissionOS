@@ -21,7 +21,7 @@
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-mono);
     transition: color .25s;
 }
 
@@ -31,9 +31,9 @@
 
 .active{
     position: relative;
-    background: #181818;
+    background: var(--bg-card);
     color: var(--accent);
-    border: 1px solid rgba(0,255,140,.12);
+    border: 1px solid rgba(43, 76, 255, 0.12);
     border-bottom: none;
     transform: translateY(1px);
     z-index: 10;
@@ -46,5 +46,5 @@
     right:-1px;
     bottom:-2px;
     height:4px;
-    background:#181818;
+    background:var(--bg-card);
 }

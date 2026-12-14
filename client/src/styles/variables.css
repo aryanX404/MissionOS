@@ -1,67 +1,80 @@
 :root {
   /* ==========================
-      BACKGROUND
+      GRAPHITE & COBALT
+      Light surfaces, graphite ink, one cobalt accent.
+      Older token names are kept so every module keeps working.
   ========================== */
 
-  --bg-primary: #040404;
-  --bg-secondary: #0a0a0a;
-  --bg-card: #101010;
-  --bg-hover: #151515;
+  /* Surfaces */
+  --bg-primary: #f4f5f7;      /* app background (dot grid sits on this) */
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-hover: #eef0f3;
+  --bg-sunken: #fbfbfc;        /* inputs, text areas */
+  --bg-ink: #0e1116;           /* black cards, active pills */
+  --bg-ink-2: #1d2230;
+  --dot-grid: #d5d8de;
 
-  /* ==========================
-      GREEN PALETTE
-  ========================== */
+  /* Cobalt ramp (the old green-* names now point here) */
+  --cobalt-50: #eef1ff;
+  --cobalt-100: #c9d3ff;
+  --cobalt-200: #9db0ff;
+  --cobalt-300: #6f87ff;
+  --cobalt-500: #2b4cff;
+  --cobalt-600: #1a33c4;
+  --cobalt-700: #13258f;
 
-  --green-100: #d9fff2;
-  --green-200: #9af7cc;
-  --green-300: #5ee8a5;
-  --green-400: #26d67e;
-  --green-500: #00c76a;
-  --green-600: #00b35f;
-  --green-700: #00924d;
-  --green-800: #006c39;
-  --green-900: #004626;
+  --green-100: var(--cobalt-50);
+  --green-200: var(--cobalt-100);
+  --green-300: var(--cobalt-200);
+  --green-400: var(--cobalt-300);
+  --green-500: var(--cobalt-500);
+  --green-600: var(--cobalt-600);
+  --green-700: var(--cobalt-600);
+  --green-800: var(--cobalt-700);
+  --green-900: var(--cobalt-700);
 
-  /* Main Accent */
+  --accent: var(--cobalt-500);
+  --accent-hover: var(--cobalt-600);
+  --accent-soft: var(--cobalt-50);
+  --accent-ink: #1f2a6b;       /* text on accent-soft */
 
-  --accent: var(--green-500);
-  --accent-hover: var(--green-400);
+  /* Text */
+  --text-primary: #0e1116;
+  --text-secondary: #4a5160;
+  --text-muted: #5b6170;       /* 5.9:1 on white, still AA */
+  --text-faint: #8a90a0;       /* decorative only */
+  --text-on-ink: #ffffff;
+  --text-on-ink-2: #c4c8d2;
 
-  /* ==========================
-      TEXT
-  ========================== */
+  /* Status (each ships with a label, never color alone) */
+  --success: #13723a;
+  --success-soft: #e3f6ea;
+  --warning: #8a5a00;
+  --warning-soft: #fff3d6;
+  --danger: #b3330a;
+  --danger-soft: #ffe8e0;
+  --streak: #c2410c;
 
-  --text-primary: #ffffff;
-  --text-secondary: #a3b5b0;
-  --text-muted: #6b7c76;
+  /* Borders */
+  --border: #e3e5ea;
+  --border-light: #d5d8de;
+  --border-strong: #c4c8d2;
 
-  /* ==========================
-      BORDER
-  ========================== */
+  /* "Glow" tokens are now quiet cobalt tints and shadows */
+  --glow-soft: rgba(43, 76, 255, 0.1);
+  --glow-medium: rgba(43, 76, 255, 0.18);
+  --glow-strong: rgba(43, 76, 255, 0.3);
+  --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04);
+  --shadow-pop: 0 20px 50px -20px rgba(14, 17, 22, 0.25);
 
-  --border: #1c1c1c;
-  --border-light: rgba(0, 199, 106, 0.18);
-
-  /* ==========================
-      GLOW
-  ========================== */
-
-  --glow-soft: rgba(0, 199, 106, 0.12);
-  --glow-medium: rgba(0, 199, 106, 0.22);
-  --glow-strong: rgba(0, 199, 106, 0.35);
-
-  /* ==========================
-      RADIUS
-  ========================== */
-
+  /* Radius */
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
 
-  /* ==========================
-      SPACING
-  ========================== */
-
+  /* Spacing */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
@@ -70,16 +83,10 @@
   --space-2xl: 48px;
   --space-3xl: 72px;
 
-  /* ==========================
-      TRANSITION
-  ========================== */
+  --transition: 0.2s ease;
 
-  --transition: 0.25s ease;
-
-  /* ==========================
-    FONTS
-========================== */
-
-  --font-heading: "Oxanium", sans-serif;
-  --font-body: "Inter", sans-serif;
+  /* Fonts */
+  --font-heading: "Sora", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }

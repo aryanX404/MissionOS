@@ -42,15 +42,15 @@
 
 .userMsg {
   align-self: flex-end;
-  background: rgba(0, 199, 106, 0.14);
-  border: 1px solid rgba(0, 255, 140, 0.25);
+  background: rgba(43, 76, 255, 0.14);
+  border: 1px solid rgba(43, 76, 255, 0.25);
   border-bottom-right-radius: 4px;
 }
 
 .botMsg {
   align-self: flex-start;
-  background: #181818;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-card);
+  border: 1px solid rgba(14, 17, 22, 0.072);
   border-bottom-left-radius: 4px;
   color: var(--text-secondary);
 }
@@ -87,7 +87,7 @@
 
 .suggestions button:hover {
   color: var(--accent);
-  border-color: rgba(0, 255, 140, 0.35);
+  border-color: rgba(43, 76, 255, 0.3);
 }
 
 .inputRow {

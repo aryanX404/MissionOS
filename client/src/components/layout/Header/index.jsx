@@ -72,8 +72,9 @@ const Header = () => {
 
         <div className={styles.middle}>
           <form className={styles.search} onSubmit={handleSearch}>
-            <Search size={16} />
+            <Search size={16} aria-hidden="true" />
             <input
+              aria-label="Jump to a page"
               type="text"
               placeholder="Jump to... (habits, finance, coach)"
               value={query}
@@ -93,7 +94,7 @@ const Header = () => {
             <UserRound size={16} />
             <span>{firstName}</span>
           </button>
-          <button className={styles.logout} onClick={() => setShowLogout(true)}>
+          <button className={styles.logout} onClick={() => setShowLogout(true)} aria-label="Log out" title="Log out">
             <Power size={18} />
           </button>
         </div>

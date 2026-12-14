@@ -1,7 +1,7 @@
 .container {
     min-height: 100vh;
-    background: #050505;
-    color: white;
+    background: var(--bg-primary);
+    color: var(--text-primary);
 }
 
 .hero {

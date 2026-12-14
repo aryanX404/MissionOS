@@ -1,6 +1,6 @@
 .track {
   width: 100%;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--progress-track, #e3e5ea);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -12,14 +12,14 @@
 }
 
 .accent {
-  background: linear-gradient(90deg, var(--green-700), var(--accent));
-  box-shadow: 0 0 10px var(--glow-medium);
+  background: var(--accent);
 }
 
+/* warn / danger also get a label next to them in the pages */
 .warn {
-  background: linear-gradient(90deg, #b87d00, #ffbe46);
+  background: #b07a00;
 }
 
 .danger {
-  background: linear-gradient(90deg, #a83232, #ff6b6b);
+  background: #c93a0a;
 }

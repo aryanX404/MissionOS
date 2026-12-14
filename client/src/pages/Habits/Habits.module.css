@@ -29,8 +29,8 @@
 .dayDone {
   height: 38px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #0b0b0b;
+  border: 1px solid rgba(14, 17, 22, 0.096);
+  background: var(--bg-sunken);
   color: var(--text-muted);
   font-size: 0.72rem;
   cursor: pointer;
@@ -42,7 +42,7 @@
 }
 
 .dayDone {
-  background: rgba(0, 199, 106, 0.2);
+  background: rgba(43, 76, 255, 0.2);
   border-color: var(--accent);
   color: var(--accent);
 }

@@ -15,8 +15,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(14, 17, 22, 0.036) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 17, 22, 0.036) 1px, transparent 1px);
   background-size: 60px 60px;
   opacity: 0.15;
   pointer-events: none;
@@ -55,7 +55,7 @@
   padding: 8px 14px;
   border: 1px solid var(--border-light);
   border-radius: 100px;
-  background: rgba(0, 199, 106, 0.05);
+  background: rgba(43, 76, 255, 0.05);
 }
 
 .title {
@@ -73,7 +73,7 @@
     height:3px;
     margin-top:18px;
     background:var(--accent);
-    box-shadow:0 0 15px var(--glow-medium);
+    box-shadow: none;
     border-radius:999px;
 }
 
@@ -117,7 +117,7 @@
     border-radius:50%;
     background:radial-gradient(
         circle,
-        rgba(0,199,106,.05),
+        rgba(43, 76, 255, 0.05),
         transparent 70%
     );
     filter:blur(70px);
@@ -136,11 +136,11 @@
   overflow: hidden;
   background: radial-gradient(
     circle,
-    rgba(0, 199, 106, 0.08) 0%,
-    rgba(0, 199, 106, 0.03) 40%,
+    rgba(43, 76, 255, 0.08) 0%,
+    rgba(43, 76, 255, 0.03) 40%,
     transparent 100%
   );
-  box-shadow: 0 0 30px var(--glow-soft);
+  box-shadow: none;
 }
 
 .aiCore::before {
@@ -150,9 +150,9 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(0, 199, 106, 0.25) 0%,
-    rgba(0, 199, 106, 0.1) 35%,
-    rgba(0, 199, 106, 0.03) 65%,
+    rgba(43, 76, 255, 0.25) 0%,
+    rgba(43, 76, 255, 0.1) 35%,
+    rgba(43, 76, 255, 0.03) 65%,
     transparent 100%
   );
   filter: blur(18px);
@@ -165,7 +165,7 @@
   width: 150%;
   height: 150%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 199, 106, 0.08), transparent 70%);
+  background: radial-gradient(circle, rgba(43, 76, 255, 0.08), transparent 70%);
   z-index: -2;
 }
 
@@ -214,10 +214,7 @@
   );
   border-radius: 50%;
 
-  box-shadow:
-    0 0 15px var(--glow-medium),
-    0 0 35px var(--glow-strong),
-    0 0 60px var(--glow-soft);
+  box-shadow: none;
   z-index: 10;
 }
 
@@ -227,7 +224,7 @@
   height: 10px;
   background: var(--accent);
   border-radius: 50%;
-  box-shadow: 0 0 12px var(--glow-medium);
+  box-shadow: none;
 }
 
 .nodeTop {

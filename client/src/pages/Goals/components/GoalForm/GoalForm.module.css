@@ -34,11 +34,11 @@
 
     padding:14px 16px;
 
-    background:#101010;
+    background:var(--bg-card);
 
-    border:1px solid rgba(0,255,140,.12);
+    border:1px solid rgba(43, 76, 255, 0.12);
 
-    color:white;
+    color:var(--text-primary);
 
     border-radius:10px;
 
@@ -86,7 +86,8 @@
 
     background:var(--accent);
 
-    color:black;
+    color:#fff;
+    font-weight:600;
 
     border:none;
 
@@ -99,7 +100,7 @@
 }
 .error{
 
-    color:#ff6b6b;
+    color:var(--danger);
 
     font-size:.85rem;
 

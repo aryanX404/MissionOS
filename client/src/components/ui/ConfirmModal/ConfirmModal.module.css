@@ -1,71 +1,76 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(14, 17, 22, 0.45);
   backdrop-filter: blur(4px);
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 20px;
   z-index: 9999;
-  animation: fade 0.25s ease;
+  animation: fade 0.2s ease;
 }
 
 .modal {
-  width: 420px;
-  background: #181818;
-  border: 1px solid rgba(0, 255, 140, 0.15);
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 0 40px rgba(0, 255, 140, 0.08);
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-pop);
 }
 
 .modal h2 {
-  font-family: "Orbitron", sans-serif;
-  color: white;
-  margin-bottom: 16px;
-  font-size: 1.5rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
 }
 
 .modal p {
   color: var(--text-secondary);
-  line-height: 1.7;
-  margin-bottom: 28px;
+  line-height: 1.6;
+  margin-bottom: 24px;
 }
 
 .actions {
   display: flex;
   justify-content: flex-end;
-  gap: 14px;
+  gap: 10px;
+}
+
+.cancel,
+.confirm {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
 }
 
 .cancel {
-  padding: 12px 24px;
-  background: transparent;
-  color: var(--text-secondary);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 10px;
-  cursor: pointer;
-  transition: 0.25s;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
 }
 
 .cancel:hover {
-  border-color: white;
-  color: white;
+  border-color: var(--text-primary);
 }
 
 .confirm {
-  padding: 12px 24px;
-  background: #991b1b;
-  color: white;
+  background: var(--danger);
+  color: #fff;
   border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: 0.25s;
 }
 
 .confirm:hover {
-  background: #dc2626;
-  box-shadow: 0 0 16px rgba(255, 0, 0, 0.25);
+  background: #8a2607;
 }
 
 @keyframes fade {

@@ -1,83 +1,40 @@
 .button {
-
-    position: relative;
-
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 16px 34px;
-
-    background: transparent;
-
-    cursor: pointer;
-
-    overflow: hidden;
-
-    transition: var(--transition);
-
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: .5px;
-
-    clip-path: polygon(
-        12px 0,
-        100% 0,
-        100% calc(100% - 12px),
-        calc(100% - 12px) 100%,
-        0 100%,
-        0 12px
-    );
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.button span{
-    position: relative;
-    z-index: 2;
+.button span {
+  position: relative;
 }
 
-/* ==========================
-    PRIMARY
-========================== */
-
-.primary{
-
-    color: var(--accent);
-
-    border: 1px solid var(--accent);
-
-    box-shadow: 0 0 12px var(--glow-soft);
+.primary {
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
 }
 
-.primary:hover{
-
-    background: rgba(0,199,106,.08);
-
-    box-shadow:
-        0 0 18px var(--glow-medium),
-        inset 0 0 12px rgba(0,199,106,.08);
-
-    transform: translateY(-2px);
+.primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
-/* ==========================
-    SECONDARY
-========================== */
-
-.secondary{
-
-    color: var(--text-primary);
-
-    border: 1px solid var(--border-light);
+.secondary {
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
 }
 
-.secondary:hover{
-
-    color: var(--accent);
-
-    border-color: var(--accent);
-
-    box-shadow: 0 0 16px var(--glow-soft);
-
-    transform: translateY(-2px);
+.secondary:hover {
+  border-color: var(--text-primary);
 }

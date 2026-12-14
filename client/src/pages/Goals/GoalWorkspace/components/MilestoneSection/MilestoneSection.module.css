@@ -1,6 +1,6 @@
 .card {
-  background: #181818;
-  border: 1px solid rgba(0, 255, 140, 0.12);
+  background: var(--bg-card);
+  border: 1px solid rgba(43, 76, 255, 0.12);
   border-radius: 16px;
   padding: 24px;
   display: flex;

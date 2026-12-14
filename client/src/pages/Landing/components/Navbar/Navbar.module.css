@@ -24,7 +24,7 @@
 
 .logo:hover {
   color: var(--accent-hover);
-  text-shadow: 0 0 12px var(--glow-medium);
+  text-shadow: none;
 }
 
 .loginBtn {
@@ -35,11 +35,11 @@
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: var(--transition);
-  box-shadow: 0 0 10px transparent;
+  box-shadow: none;
 }
 
 .loginBtn:hover {
   border-color: var(--accent);
   color: var(--accent);
-  box-shadow: 0 0 18px var(--glow-soft);
+  box-shadow: none;
 }

@@ -19,8 +19,8 @@
   gap: 4px;
   padding: 10px 0;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #0b0b0b;
+  border: 1px solid rgba(14, 17, 22, 0.096);
+  background: var(--bg-sunken);
   color: var(--text-muted);
   cursor: pointer;
   transition: 0.2s;
@@ -37,12 +37,12 @@
 }
 
 .mood:hover {
-  border-color: rgba(0, 255, 140, 0.35);
+  border-color: rgba(43, 76, 255, 0.3);
 }
 
 .moodActive {
   border-color: var(--accent);
-  background: rgba(0, 199, 106, 0.1);
+  background: rgba(43, 76, 255, 0.1);
   color: var(--accent);
 }
 
@@ -53,8 +53,8 @@
   height: 44px;
   padding: 0 14px;
   border-radius: 10px;
-  border: 1px solid rgba(0, 255, 140, 0.14);
-  background: #0b0b0b;
+  border: 1px solid rgba(43, 76, 255, 0.14);
+  background: var(--bg-sunken);
   color: var(--text-muted);
 }
 

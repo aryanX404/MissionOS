@@ -19,7 +19,7 @@
 
 .header h1{
 
-    font-family:"Orbitron",sans-serif;
+    font-family: var(--font-heading);
 
     font-size:2rem;
 
@@ -61,7 +61,7 @@
 
 .newGoal:hover{
 
-    background:rgba(0,255,140,.08);
+    background:rgba(43, 76, 255, 0.08);
 
 }
 
@@ -83,9 +83,9 @@
 
 .empty h2{
 
-    font-family:"Orbitron",sans-serif;
+    font-family: var(--font-heading);
 
-    color:white;
+    color:var(--text-primary);
 
     margin-bottom:14px;
 
@@ -137,6 +137,6 @@
 
 .errorText{
 
-    color:#ff6b6b;
+    color:var(--danger);
 
 }

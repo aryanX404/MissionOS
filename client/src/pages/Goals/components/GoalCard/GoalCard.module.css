@@ -1,6 +1,6 @@
 .card {
-  background: #181818;
-  border: 1px solid rgba(0, 255, 140, 0.12);
+  background: var(--bg-card);
+  border: 1px solid rgba(43, 76, 255, 0.12);
   border-radius: 18px;
   padding: 24px;
   display: flex;
@@ -52,15 +52,15 @@
 }
 
 .high {
-  color: #ff5555;
+  color: var(--danger);
 }
 
 .medium {
-  color: #ffd43b;
+  color: var(--warning);
 }
 
 .low {
-  color: #00ff8c;
+  color: var(--accent);
 }
 
 .footer {
@@ -99,7 +99,7 @@
 
 .progressBar {
   height: 8px;
-  background: #242424;
+  background: var(--border);
   /* border-radius: 20px; */
   overflow: hidden;
 }
@@ -124,11 +124,11 @@
   border-radius: 999px;
   font-size: 0.7rem;
   text-transform: capitalize;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(14, 17, 22, 0.12);
   color: var(--text-secondary);
 }
 
 .tagOn {
-  border-color: rgba(0, 255, 140, 0.3);
+  border-color: rgba(43, 76, 255, 0.3);
   color: var(--accent);
 }

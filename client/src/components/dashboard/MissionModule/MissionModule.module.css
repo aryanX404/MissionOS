@@ -1,183 +1,122 @@
+/* The "Today" card: a black block inside the white HudCard */
 .container {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 26px;
-
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--bg-ink);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  --progress-track: #333947; /* ProgressBar track on black */
 }
 
 .section {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 12px;
-
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .label {
-
-    color: var(--accent);
-
-    font-size: .78rem;
-
-    font-family: "Orbitron", sans-serif;
-
-    letter-spacing: 1px;
-
+  color: var(--cobalt-200);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 .section h2 {
-
-    margin: 0;
-
-    color: white;
-
-    font-size: 1.5rem;
-
+  margin: 0;
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1.2;
 }
 
 .progressHeader {
-
-    display: flex;
-
-    justify-content: space-between;
-
-    color: var(--text-secondary);
-
-    font-size: .9rem;
-
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-on-ink-2);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .progressBar {
-
-    height: 12px;
-
-    border-radius: 999px;
-
-    overflow: hidden;
-
-    background: #222;
-
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #333947;
 }
 
 .progressFill {
-
-    height: 100%;
-
-    background: var(--accent);
-
-    border-radius: 999px;
-
-    box-shadow: 0 0 12px rgba(0,255,140,.4);
-
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
 }
 
 .tasks {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 10px;
-
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .task {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 12px;
-
-    color: white;
-
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
 }
 
 .completed {
-
-    color: var(--accent);
-
+  color: var(--cobalt-200);
 }
 
 .pending {
-
-    color: #777;
-
+  color: var(--text-on-ink-2);
 }
 
 .stats {
-
-    display: grid;
-
-    grid-template-columns: repeat(3,1fr);
-
-    gap: 18px;
-
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .stat {
-
-    border: 1px solid rgba(0,255,140,.12);
-
-    border-radius: 10px;
-
-    background: rgba(255,255,255,.02);
-
-    padding: 18px;
-
-    text-align: center;
-
+  border-radius: 10px;
+  background: var(--bg-ink-2);
+  padding: 12px 8px;
+  text-align: center;
 }
 
 .stat h3 {
-
-    margin: 0;
-
-    color: var(--accent);
-
-    font-family: "Orbitron", sans-serif;
-
-    font-size: 1.6rem;
-
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .stat p {
-
-    margin-top: 8px;
-
-    color: var(--text-secondary);
-
-    font-size: .85rem;
-
+  margin-top: 2px;
+  color: var(--text-on-ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .button {
-
-    border: 1px solid var(--accent);
-
-    background: transparent;
-
-    color: var(--accent);
-
-    padding: 14px;
-
-    border-radius: 10px;
-
-    cursor: pointer;
-
-    font-size: .95rem;
-
-    transition: .25s;
-
+  min-height: 48px;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  transition: background var(--transition);
 }
 
 .button:hover {
-
-    background: rgba(0,255,140,.08);
-
+  background: var(--accent-hover);
 }

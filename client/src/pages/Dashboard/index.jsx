@@ -60,7 +60,7 @@ const Dashboard = () => {
   if (!data) {
     return (
       <AppShell>
-        <p className={ui.loading}>PREPARING TODAY'S MISSIONS...</p>
+        <p className={ui.loading}>Preparing today’s missions…</p>
       </AppShell>
     );
   }
@@ -72,7 +72,7 @@ const Dashboard = () => {
     <AppShell>
       <div className={styles.grid}>
         {/* 1. Daily missions, one per goal */}
-        <HudCard title="DAILY MISSIONS" status={`${data.missions.length} ACTIVE`}>
+        <HudCard title="Daily missions" status={`${data.missions.length} ACTIVE`}>
           {data.missions.length === 0 ? (
             <div className={ui.empty}>
               <p>No missions yet. Create a goal, open it and press “Generate Roadmap”.</p>
@@ -90,12 +90,12 @@ const Dashboard = () => {
         </HudCard>
 
         {/* 2. Today's summary */}
-        <HudCard title="MISSION MODULE">
+        <HudCard title="Today">
           <MissionModule data={data} />
         </HudCard>
 
         {/* 3. Habits */}
-        <HudCard title="HABITS" status={`${habits.filter((h) => h.doneToday).length}/${habits.length} TODAY`}>
+        <HudCard title="Habits" status={`${habits.filter((h) => h.doneToday).length}/${habits.length} TODAY`}>
           {habits.length === 0 ? (
             <div className={ui.empty}>
               <p>No habits yet.</p>
@@ -115,7 +115,7 @@ const Dashboard = () => {
                     {habit.doneToday && <Check size={14} strokeWidth={3} />}
                   </button>
                   <span className={styles.grow}>{habit.name}</span>
-                  <span className={ui.muted}>🔥 {habit.streak}</span>
+                  <span className={styles.streak}>{habit.streak} day{habit.streak === 1 ? "" : "s"}</span>
                 </div>
               ))}
             </div>
@@ -123,7 +123,7 @@ const Dashboard = () => {
         </HudCard>
 
         {/* 4. Goals */}
-        <HudCard title="GOAL PROGRESS" status={`${goals.length} ACTIVE`}>
+        <HudCard title="Goal progress" status={`${goals.length} ACTIVE`}>
           {goals.length === 0 ? (
             <div className={ui.empty}>
               <p>No active goals.</p>
@@ -149,7 +149,7 @@ const Dashboard = () => {
         </HudCard>
 
         {/* 5. Finance */}
-        <HudCard title="FINANCE" status="THIS MONTH">
+        <HudCard title="Money" status="THIS MONTH">
           <div className={ui.stack}>
             <div className={ui.grid2}>
               <div className={ui.stat}>
@@ -180,7 +180,7 @@ const Dashboard = () => {
         </HudCard>
 
         {/* 6. Journal + coach */}
-        <HudCard title="MIND" status="REFLECT">
+        <HudCard title="Mood & coach" status="REFLECT">
           <div className={ui.stack}>
             <div className={ui.grid2}>
               <div className={ui.stat}>

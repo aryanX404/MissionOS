@@ -1,41 +1,59 @@
 .shell {
-    display: grid;
-    grid-template-columns: 265px 1fr;
-    height: 100vh;
-    width: 100%;
-    background: var(--bg-primary);
-    overflow: hidden;
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 16px;
+  height: 100vh;
+  width: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .main {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  gap: 16px;
 }
 
 .content {
-    flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 24px 28px;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 4px 32px;
 }
 
-/* Cyber Scrollbar */
-
 .content::-webkit-scrollbar {
-    width: 8px;
+  width: 8px;
 }
 
 .content::-webkit-scrollbar-track {
-    background: transparent;
+  background: transparent;
 }
 
 .content::-webkit-scrollbar-thumb {
-    background: rgba(0, 255, 140, 0.15);
-    border-radius: 999px;
+  background: var(--border-strong);
+  border-radius: 999px;
 }
 
-.content::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 255, 140, 0.35);
+/* Tablet & phone: the sidebar turns into a bottom tab bar */
+@media (max-width: 900px) {
+  .shell {
+    display: block;
+    height: auto;
+    min-height: 100vh;
+    padding: 12px 12px 100px;
+    overflow: visible;
+  }
+
+  .main {
+    overflow: visible;
+    gap: 12px;
+  }
+
+  .content {
+    overflow: visible;
+    padding: 0;
+  }
 }

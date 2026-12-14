@@ -24,7 +24,7 @@ const Sidebar = () => {
         <p>Personal AI System</p>
       </div>
 
-      <nav className={styles.menu}>
+      <nav className={styles.menu} aria-label="Main">
         {menu.map((item) => {
           const Icon = item.icon;
 
@@ -32,13 +32,15 @@ const Sidebar = () => {
             <button
               key={item.path}
               onClick={() => navigate(item.path)}
+              aria-current={isActive(item.path) ? "page" : undefined}
+              title={item.title}
               className={
                 isActive(item.path)
                   ? `${styles.item} ${styles.active}`
                   : styles.item
               }
             >
-              <Icon />
+              <Icon aria-hidden="true" />
 
               <span>{item.title}</span>
             </button>
