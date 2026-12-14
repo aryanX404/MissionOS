@@ -126,13 +126,20 @@ const hasWord = (text, word) => {
   return new RegExp(`(^|[^a-z])${escaped}`).test(text);
 };
 
-export const detectGoalType = (goal) => {
-  const text = `${goal.title} ${goal.description || ""}`.toLowerCase();
+// Checked in this order: the more specific types first
+// ("robotics internship" is a career goal, not a project).
+const TYPE_ORDER = ["exam", "career", "fitness", "project", "learning"];
 
-  // 1. Keywords in the goal text win.
-  for (const [type, config] of Object.entries(GOAL_TYPES)) {
-    if (config.keywords.some((word) => hasWord(text, word))) return type;
-  }
+const typeFromText = (text) =>
+  TYPE_ORDER.find((type) => GOAL_TYPES[type].keywords.some((word) => hasWord(text, word))) || null;
+
+export const detectGoalType = (goal) => {
+  // 1. Keywords in the title win, then the description
+  //    ("Learn ROS 2" is learning, even if the description says "build a robot").
+  const fromText =
+    typeFromText(goal.title.toLowerCase()) ||
+    typeFromText((goal.description || "").toLowerCase());
+  if (fromText) return fromText;
 
   // 2. Otherwise use the category.
   return CATEGORY_TYPES[goal.category] || "general";

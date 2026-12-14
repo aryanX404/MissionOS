@@ -22,21 +22,15 @@
   font-size: 0.9rem;
 }
 
+/* Title on its own row, date + button below: the card is narrow. */
 .addForm {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   gap: 10px;
 }
 
-.date {
-  max-width: 160px;
+.addForm > :first-child {
+  grid-column: 1 / -1;
 }
 
-@media (max-width: 600px) {
-  .addForm {
-    flex-direction: column;
-  }
 
-  .date {
-    max-width: none;
-  }
-}
