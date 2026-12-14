@@ -1,0 +1,52 @@
+.stats {
+  margin-bottom: 24px;
+}
+
+.habit {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.habit h3 {
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.bigCheck {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.day,
+.dayDone {
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0b0b0b;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.day:hover {
+  border-color: var(--accent);
+}
+
+.dayDone {
+  background: rgba(0, 199, 106, 0.2);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.range {
+  accent-color: var(--accent);
+}

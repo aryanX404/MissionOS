@@ -1,0 +1,368 @@
+/* -----------------------------------------------------------------
+   Shared UI building blocks, reused by every page.
+   Import with:  import ui from "../../components/ui/ui.module.css";
+   ----------------------------------------------------------------- */
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: #111;
+  border: 1px solid rgba(0, 255, 140, 0.14);
+  border-radius: 14px;
+  padding: 22px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  border-color: rgba(0, 255, 140, 0.3);
+}
+
+.cardTitle {
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- Layout ---------- */
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.spread {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 1100px) {
+  .grid3,
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .grid2,
+  .grid3,
+  .grid4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn,
+.btnGhost,
+.btnDanger {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.25s;
+  white-space: nowrap;
+}
+
+.btn {
+  border: 1px solid var(--accent);
+  background: rgba(0, 199, 106, 0.12);
+  color: var(--accent);
+}
+
+.btn:hover:not(:disabled) {
+  background: rgba(0, 199, 106, 0.22);
+  box-shadow: 0 0 14px var(--glow-soft);
+}
+
+.btnGhost {
+  border: 1px solid rgba(0, 255, 140, 0.15);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btnGhost:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.btnDanger {
+  border: 1px solid rgba(255, 85, 85, 0.3);
+  background: transparent;
+  color: #ff6b6b;
+}
+
+.btnDanger:hover:not(:disabled) {
+  background: rgba(255, 85, 85, 0.08);
+}
+
+.btn:disabled,
+.btnGhost:disabled,
+.btnDanger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.small {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 0.75rem;
+}
+
+.iconBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+
+.iconBtn:hover {
+  color: #ff6b6b;
+  border-color: rgba(255, 85, 85, 0.25);
+}
+
+/* ---------- Forms ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  background: #0b0b0b;
+  border: 1px solid rgba(0, 255, 140, 0.14);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+textarea.input {
+  height: auto;
+  padding: 12px 14px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.input:focus {
+  border-color: var(--accent);
+}
+
+.input[type="date"] {
+  color-scheme: dark;
+}
+
+.error {
+  color: #ff6b6b;
+  font-size: 0.82rem;
+}
+
+/* ---------- Text & badges ---------- */
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.secondary {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(0, 255, 140, 0.25);
+  color: var(--accent);
+  background: rgba(0, 199, 106, 0.08);
+}
+
+.pillMuted {
+  composes: pill;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.pillWarn {
+  composes: pill;
+  border-color: rgba(255, 190, 70, 0.35);
+  color: #ffbe46;
+  background: rgba(255, 190, 70, 0.08);
+}
+
+.pillDanger {
+  composes: pill;
+  border-color: rgba(255, 85, 85, 0.35);
+  color: #ff6b6b;
+  background: rgba(255, 85, 85, 0.08);
+}
+
+/* ---------- Stats ---------- */
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.statValue {
+  font-family: "Orbitron", sans-serif;
+  font-size: 1.6rem;
+  color: var(--text-primary);
+}
+
+.statLabel {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+/* ---------- Lists ---------- */
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.listItem:last-child {
+  border-bottom: none;
+}
+
+/* ---------- Checkbox (task / milestone) ---------- */
+
+.check {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 255, 140, 0.35);
+  background: transparent;
+  color: #000;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  transition: 0.2s;
+}
+
+.check:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--glow-soft);
+}
+
+.checked {
+  composes: check;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.done {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* ---------- Empty / loading ---------- */
+
+.empty {
+  padding: 36px 12px;
+  text-align: center;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.loading {
+  padding: 48px;
+  text-align: center;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}

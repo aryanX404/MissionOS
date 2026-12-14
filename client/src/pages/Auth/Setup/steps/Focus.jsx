@@ -1,7 +1,17 @@
 import styles from "../Setup.module.css";
 import CyberButton from "../../../../components/ui/CyberButton";
+import { FOCUS_AREAS } from "../../../../constants/focusAreas";
 
-const Focus = ({ nextStep }) => {
+
+const Focus = ({ nextStep, focusAreas, setFocusAreas }) => {
+
+    // Add the area if it's not selected yet, remove it if it is.
+    const toggle = (area) =>
+        setFocusAreas(
+            focusAreas.includes(area)
+                ? focusAreas.filter((a) => a !== area)
+                : [...focusAreas, area]
+        );
 
     return (
 
@@ -21,12 +31,16 @@ const Focus = ({ nextStep }) => {
 
                 <div className={styles.checkboxGroup}>
 
-                    <label><input type="checkbox" /> Career</label>
-                    <label><input type="checkbox" /> Fitness</label>
-                    <label><input type="checkbox" /> Finance</label>
-                    <label><input type="checkbox" /> Learning</label>
-                    <label><input type="checkbox" /> Reading</label>
-                    <label><input type="checkbox" /> Music</label>
+                    {FOCUS_AREAS.map((area) => (
+                        <label key={area}>
+                            <input
+                                type="checkbox"
+                                checked={focusAreas.includes(area)}
+                                onChange={() => toggle(area)}
+                            />{" "}
+                            {area}
+                        </label>
+                    ))}
 
                 </div>
 
