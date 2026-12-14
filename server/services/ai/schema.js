@@ -1,33 +1,41 @@
+// Example JSON shapes we ask the model to return.
+// They are pasted into the prompt, and we validate the answer against them.
+
 export const roadmapSchema = {
   roadmap: [
     {
       phase: 1,
-      title: "",
-      description: "",
+      title: "Foundations",
+      description: "What this phase achieves",
+      focus: ["topic 1", "topic 2", "topic 3"],
+      durationDays: 14,
     },
   ],
 };
 
 export const dailyMissionSchema = {
-  estimatedTime: 2,
-
+  title: "Short mission title",
   tasks: [
     {
-      title: "",
-      reason: "",
+      title: "Concrete task",
+      reason: "Why it matters today",
+      minutes: 45,
     },
   ],
 };
 
-export const replannerSchema = {
-  summary: "",
+// --- Validators: return true only if the AI answer has the shape we need ---
 
-  estimatedTime: 2,
+const isNonEmptyString = (v) => typeof v === "string" && v.trim().length > 0;
 
-  tasks: [
-    {
-      title: "",
-      reason: "",
-    },
-  ],
-};
+export const isValidRoadmap = (data) =>
+  Array.isArray(data?.roadmap) &&
+  data.roadmap.length > 0 &&
+  data.roadmap.every(
+    (p) => isNonEmptyString(p.title) && Array.isArray(p.focus),
+  );
+
+export const isValidMission = (data) =>
+  Array.isArray(data?.tasks) &&
+  data.tasks.length > 0 &&
+  data.tasks.every((t) => isNonEmptyString(t.title));

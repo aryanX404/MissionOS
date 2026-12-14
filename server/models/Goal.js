@@ -1,5 +1,29 @@
 import mongoose from "mongoose";
 
+export const GOAL_CATEGORIES = [
+  "longTerm",
+  "academics",
+  "career",
+  "projects",
+  "sports",
+  "health",
+  "personal",
+];
+
+const milestoneSchema = new mongoose.Schema({
+  title: { type: String, required: true, trim: true },
+  dueDate: { type: Date, default: null },
+  completed: { type: Boolean, default: false },
+  completedAt: { type: Date, default: null },
+});
+
+const noteSchema = new mongoose.Schema(
+  {
+    content: { type: String, required: true, trim: true },
+  },
+  { timestamps: true },
+);
+
 const goalSchema = new mongoose.Schema(
   {
     user: {
@@ -10,7 +34,7 @@ const goalSchema = new mongoose.Schema(
 
     title: {
       type: String,
-      required: true,
+      required: [true, "Title is required."],
       trim: true,
     },
 
@@ -22,15 +46,7 @@ const goalSchema = new mongoose.Schema(
     category: {
       type: String,
       required: true,
-      enum: [
-        "longTerm",
-        "academics",
-        "career",
-        "projects",
-        "sports",
-        "health",
-        "personal",
-      ],
+      enum: GOAL_CATEGORIES,
     },
 
     priority: {
@@ -44,6 +60,8 @@ const goalSchema = new mongoose.Schema(
     progress: {
       type: Number,
       default: 0,
+      min: 0,
+      max: 100,
     },
 
     status: {
@@ -65,6 +83,8 @@ const goalSchema = new mongoose.Schema(
     estimatedDailyHours: {
       type: Number,
       default: 2,
+      min: 0.5,
+      max: 16,
     },
 
     lastAIGeneratedAt: {
@@ -76,10 +96,26 @@ const goalSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+
+    milestones: [milestoneSchema],
+
+    notes: [noteSchema],
   },
   {
     timestamps: true,
   },
 );
+
+// When a goal has milestones, its progress is calculated from them.
+// Without milestones, progress is whatever the user sets manually.
+goalSchema.methods.syncProgress = function () {
+  if (this.milestones.length > 0) {
+    const done = this.milestones.filter((m) => m.completed).length;
+    this.progress = Math.round((done / this.milestones.length) * 100);
+  }
+
+  // Keep the old `completed` flag in step with `status`.
+  this.completed = this.status === "completed";
+};
 
 export default mongoose.model("Goal", goalSchema);
