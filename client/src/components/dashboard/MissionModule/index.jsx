@@ -1,116 +1,69 @@
+import { useNavigate } from "react-router-dom";
 import styles from "./MissionModule.module.css";
+import ProgressBar from "../../ui/ProgressBar";
 
-const mission = {
-  title: "Complete Robotics Assignment",
+// Today's overall status: progress across all missions, streak, focus, XP,
+// and a button that jumps to the next unfinished task's goal.
+const MissionModule = ({ data }) => {
+  const navigate = useNavigate();
+  const { today, streak, xpToday, missions } = data;
 
-  progress: 68,
+  // First mission that still has an open task.
+  const nextMission = missions.find((m) => m.tasks.some((t) => !t.completed));
+  const nextTask = nextMission?.tasks.find((t) => !t.completed);
 
-  tasks: [
-    {
-      title: "Workout",
-      completed: true,
-    },
+  const headline =
+    today.total === 0
+      ? "No mission yet"
+      : today.done === today.total
+        ? "Mission complete"
+        : `${today.total - today.done} task${today.total - today.done > 1 ? "s" : ""} left today`;
 
-    {
-      title: "DSA Practice",
-      completed: true,
-    },
-
-    {
-      title: "Robotics Assignment",
-      completed: false,
-    },
-
-    {
-      title: "Write Journal",
-      completed: false,
-    },
-  ],
-
-  streak: 16,
-
-  focus: 82,
-
-  xp: 120,
-
-  nextAction: "Continue Robotics Assignment",
-};
-
-const MissionModule = () => {
   return (
     <div className={styles.container}>
-      {/* Mission */}
       <div className={styles.section}>
         <span className={styles.label}>TODAY'S MISSION</span>
-
-        <h2>{mission.title}</h2>
+        <h2>{headline}</h2>
       </div>
 
-      {/* Progress */}
       <div className={styles.section}>
         <div className={styles.progressHeader}>
           <span>Mission Progress</span>
-
-          <span>{mission.progress}%</span>
+          <span>{today.percentage}%</span>
         </div>
-
-        <div className={styles.progressBar}>
-          <div
-            className={styles.progressFill}
-            style={{
-              width: `${mission.progress}%`,
-            }}
-          />
-        </div>
+        <ProgressBar value={today.percentage} height={10} />
       </div>
-
-      {/* Tasks */}
-      <div className={styles.section}>
-        <span className={styles.label}>TODAY'S TASKS</span>
-
-        <div className={styles.tasks}>
-          {mission.tasks.map((task) => (
-            <div key={task.title} className={styles.task}>
-              <span
-                className={
-                  task.completed
-                    ? styles.completed
-                    : styles.pending
-                }
-              >
-                {task.completed ? "✓" : "○"}
-              </span>
-
-              <span>{task.title}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Stats */}
 
       <div className={styles.stats}>
         <div className={styles.stat}>
-          <h3>{mission.streak}</h3>
+          <h3>{streak}</h3>
           <p>Day Streak</p>
         </div>
 
         <div className={styles.stat}>
-          <h3>{mission.focus}%</h3>
-          <p>Focus Score</p>
+          <h3>{today.done}/{today.total}</h3>
+          <p>Tasks Done</p>
         </div>
 
         <div className={styles.stat}>
-          <h3>+{mission.xp}</h3>
+          <h3>+{xpToday}</h3>
           <p>XP Today</p>
         </div>
       </div>
 
-      {/* Next Action */}
-
-      <button className={styles.button}>
-        ▶ {mission.nextAction}
-      </button>
+      {nextTask ? (
+        <button className={styles.button} onClick={() => navigate(`/goals/${nextMission.goal._id}`)}>
+          ▶ {nextTask.title}
+        </button>
+      ) : today.total === 0 ? (
+        <button className={styles.button} onClick={() => navigate("/goals")}>
+          ▶ Create a goal and generate its roadmap
+        </button>
+      ) : (
+        <button className={styles.button} onClick={() => navigate("/journal")}>
+          ▶ Reflect on today in your journal
+        </button>
+      )}
     </div>
   );
 };
