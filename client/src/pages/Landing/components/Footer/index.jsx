@@ -1,66 +1,26 @@
 import styles from "./Footer.module.css";
+import page from "../../Landing.module.css";
+import { SOCIAL_LINKS } from "../../../../constants/links";
 
-const Footer = () => {
-  return (
-    <footer className={styles.footer}>
-
-      <div className={styles.top}>
-
-        <div className={styles.brand}>
-
-          <h2>MissionOS</h2>
-
-          <p>
-            Your Personal AI Operating System built to help you plan,
-            execute, reflect and improve every single day.
-          </p>
-
-        </div>
-
-        <div className={styles.column}>
-
-          <h4>Product</h4>
-
-          <a href="#">Home</a>
-          <a href="#">Workflow</a>
-          <a href="#">Modules</a>
-          <a href="#">Login</a>
-
-        </div>
-
-        <div className={styles.column}>
-
-          <h4>Modules</h4>
-
-          <a href="#">Goal Engine</a>
-          <a href="#">Habit Engine</a>
-          <a href="#">Finance Engine</a>
-          <a href="#">Journal</a>
-
-        </div>
-
-        <div className={styles.column}>
-
-          <h4>Developer</h4>
-
-          <a href="#">GitHub</a>
-          <a href="#">LinkedIn</a>
-          <a href="#">Email</a>
-
-        </div>
-
-      </div>
-
-      <div className={styles.bottom}>
-
-        <span>© 2026 MissionOS</span>
-
-        <span>Built by Aryan Kumar Singh</span>
-
-      </div>
-
-    </footer>
-  );
-};
+const Footer = () => (
+  <footer className={styles.footer}>
+    <div className={`${page.container} ${styles.row}`}>
+      <span className={styles.brand}>
+        <span className={styles.mark} aria-hidden="true">
+          M
+        </span>
+        MissionOS
+      </span>
+      <span className={styles.credit}>Built by Aryan Kumar Singh</span>
+      <nav className={styles.links} aria-label="Links">
+        {SOCIAL_LINKS.filter((l) => l.href).map((link) => (
+          <a key={link.label} href={link.href} target="_blank" rel="noreferrer">
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </footer>
+);
 
 export default Footer;

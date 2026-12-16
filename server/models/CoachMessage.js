@@ -29,4 +29,7 @@ const coachMessageSchema = new mongoose.Schema(
   },
 );
 
+// Indexes for the queries the app runs (always filtered by user).
+coachMessageSchema.index({ user: 1, createdAt: 1 });
+
 export default mongoose.model("CoachMessage", coachMessageSchema);

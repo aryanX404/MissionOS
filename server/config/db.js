@@ -4,7 +4,9 @@ const connectDB = async () => {
 
     try {
 
-        await mongoose.connect(process.env.MONGO_URI);
+        // Called once at startup. Keep a few connections open so parallel
+        // queries don't wait for new TLS handshakes to the cluster.
+        await mongoose.connect(process.env.MONGO_URI, { minPoolSize: 10 });
 
         console.log("MongoDB DATABASE Connected");
 

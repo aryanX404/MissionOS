@@ -1,67 +1,58 @@
+/* The chat fills the rest of the screen; the input sits at the bottom. */
 .chat {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  height: calc(100vh - 290px);
-  min-height: 460px;
+  gap: var(--space-3);
+  height: calc(100dvh - 180px);
+  min-height: 360px;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
 }
 
 .messages {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding-right: 6px;
+  gap: var(--space-3);
 }
 
 .welcome {
   margin: auto;
   text-align: center;
-  max-width: 460px;
-}
-
-.welcome h3 {
-  color: var(--accent);
-  margin-bottom: 12px;
+  color: var(--text-muted);
 }
 
 .userMsg,
 .botMsg {
-  max-width: 75%;
-  padding: 12px 16px;
-  border-radius: 12px;
-  font-size: 0.88rem;
-  line-height: 1.65;
+  max-width: 80%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .userMsg p,
 .botMsg p {
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .userMsg {
   align-self: flex-end;
-  background: rgba(43, 76, 255, 0.14);
-  border: 1px solid rgba(43, 76, 255, 0.25);
-  border-bottom-right-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--text);
+  border-bottom-right-radius: var(--space-1);
 }
 
 .botMsg {
   align-self: flex-start;
-  background: var(--bg-card);
-  border: 1px solid rgba(14, 17, 22, 0.072);
-  border-bottom-left-radius: 4px;
-  color: var(--text-secondary);
-}
-
-.botMsg small {
-  display: block;
-  margin-top: 8px;
-  font-size: 0.65rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--text-muted);
+  background: var(--surface-2);
+  color: var(--text);
+  border-bottom-left-radius: var(--space-1);
 }
 
 .typing {
@@ -77,20 +68,46 @@
 
 .suggestions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.suggestions button {
+.chip {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 13px;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.suggestions button:hover {
-  color: var(--accent);
-  border-color: rgba(43, 76, 255, 0.3);
+.chip:hover:not(:disabled) {
+  color: var(--accent-text);
+  border-color: var(--accent);
 }
 
 .inputRow {
   display: flex;
-  gap: 10px;
+  gap: var(--space-2);
+}
+
+.inputRow input {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .chat {
+    height: calc(100dvh - var(--header-height) - var(--bottom-nav-height) - env(safe-area-inset-bottom) - 100px);
+    padding: var(--space-3);
+  }
+
+  .userMsg,
+  .botMsg {
+    max-width: 88%;
+  }
 }

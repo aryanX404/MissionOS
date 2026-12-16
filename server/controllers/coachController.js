@@ -2,50 +2,51 @@ import CoachMessage from "../models/CoachMessage.js";
 import { buildSnapshot } from "../services/snapshotService.js";
 import { generateCoachReply, getAIStatus } from "../services/ai/planner.js";
 import { dayKeyFrom } from "../utils/date.js";
+import { startTimer } from "../utils/timing.js";
 import { httpError } from "../middlewares/errorMiddleware.js";
 
 // GET /api/coach/messages
 export const getMessages = async (req, res) => {
-  const messages = await CoachMessage.find({ user: req.user.id })
-    .sort({ createdAt: 1 })
-    .limit(200);
+  const messages = await CoachMessage.find({ user: req.user._id }).sort({ createdAt: 1 }).limit(200).lean();
   res.json(messages);
 };
 
 // POST /api/coach/messages  { content, day }
 export const sendMessage = async (req, res) => {
+  const timer = startTimer(res, "coach");
   const content = req.body.content?.trim();
   if (!content) throw httpError(400, "Message can't be empty.");
 
-  // Last 10 messages give the AI the conversation context.
-  const history = await CoachMessage.find({ user: req.user.id })
-    .sort({ createdAt: -1 })
-    .limit(10);
-
-  const snapshot = await buildSnapshot(req.user, dayKeyFrom(req.body.day));
+  // The last 10 messages (conversation context) and the day's snapshot, together.
+  const [history, snapshot] = await timer.step(
+    "read",
+    Promise.all([
+      CoachMessage.find({ user: req.user._id }, { role: 1, content: 1 }).sort({ createdAt: -1 }).limit(10).lean(),
+      buildSnapshot(req.user, dayKeyFrom(req.body.day)),
+    ]),
+  );
   // The coach doesn't need full mission documents, just the summary.
   delete snapshot.missions;
 
-  const userMessage = await CoachMessage.create({
-    user: req.user.id,
-    role: "user",
-    content,
-  });
+  const { result, source } = await timer.step("reply", generateCoachReply(snapshot, content, history.reverse()));
 
-  const { result, source } = await generateCoachReply(
-    snapshot,
-    content,
-    history.reverse(),
-  );
-
-  const reply = await CoachMessage.create({
-    user: req.user.id,
+  // Answer first, then save both messages (one round trip) in the background.
+  const now = Date.now();
+  const userMessage = new CoachMessage({ user: req.user._id, role: "user", content, createdAt: new Date(now) });
+  const reply = new CoachMessage({
+    user: req.user._id,
     role: "assistant",
     content: result,
     source,
+    createdAt: new Date(now + 1),
   });
 
+  timer.done();
   res.status(201).json({ userMessage, reply });
+
+  CoachMessage.insertMany([userMessage, reply]).catch((error) =>
+    console.error(`Saving coach messages failed: ${error.message}`),
+  );
 };
 
 // DELETE /api/coach/messages  -> clear the conversation

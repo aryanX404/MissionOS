@@ -19,6 +19,7 @@ const taskSchema = new mongoose.Schema(
       default: 30,
     },
 
+    // Kept in step with `status` for older code (streaks, analytics).
     completed: {
       type: Boolean,
       default: false,
@@ -27,6 +28,37 @@ const taskSchema = new mongoose.Schema(
     completedAt: {
       type: Date,
       default: null,
+    },
+
+    // What happened to the task: "todo" (not touched yet), "done" or "skipped".
+    // A "todo" task on a past day counts as missed.
+    status: {
+      type: String,
+      // "moved": the user moved it to tomorrow at the end of the day.
+      enum: ["todo", "done", "skipped", "moved"],
+      default: "todo",
+    },
+
+    statusAt: {
+      type: Date,
+      default: null,
+    },
+
+    // How many days in a row this task has been carried over unfinished,
+    // and how many of those days it was skipped on purpose.
+    carryCount: {
+      type: Number,
+      default: 0,
+    },
+
+    skipCount: {
+      type: Number,
+      default: 0,
+    },
+
+    addedByUser: {
+      type: Boolean,
+      default: false,
     },
   },
   {
@@ -99,10 +131,32 @@ const dailyMissionSchema = new mongoose.Schema(
   },
 );
 
+// One mission per goal per day: a second plan for the same day can't be saved.
 dailyMissionSchema.index({ goal: 1, day: 1 }, { unique: true });
+// Today page, history and the 7-day planner input: missions by user and day.
+// (Not unique: a user has one mission per goal per day.)
+dailyMissionSchema.index({ user: 1, day: 1 });
+// Streak: days with any progress.
+dailyMissionSchema.index({ user: 1, completionPercentage: 1, day: 1 });
+
+// Status of a task, also for tasks saved before `status` existed.
+export const taskStatus = (task) =>
+  task.status && task.status !== "todo" ? task.status : task.completed ? "done" : "todo";
+
+// Set a task's status and keep the old `completed` fields in step.
+export const setTaskStatus = (task, status) => {
+  task.status = status;
+  task.statusAt = status === "todo" ? null : new Date();
+  task.completed = status === "done";
+  task.completedAt = status === "done" ? task.statusAt : null;
+};
 
 // Recalculate % and status from the tasks.
 dailyMissionSchema.methods.syncStatus = function () {
+  this.tasks.forEach((t) => {
+    if (t.completed && t.status === "todo") t.status = "done";
+  });
+
   const total = this.tasks.length;
   const done = this.tasks.filter((t) => t.completed).length;
 
@@ -111,6 +165,38 @@ dailyMissionSchema.methods.syncStatus = function () {
   if (done === 0) this.status = "pending";
   else if (done === total) this.status = "completed";
   else this.status = "inProgress";
+};
+
+// Recalculate completionPercentage and status inside MongoDB, in one round
+// trip and without loading the mission. Used after a task changes.
+dailyMissionSchema.statics.syncStats = function (missionId) {
+  const total = { $size: "$tasks" };
+  const done = {
+    $size: {
+      $filter: {
+        input: "$tasks",
+        cond: { $or: [{ $eq: ["$$this.status", "done"] }, { $eq: ["$$this.completed", true] }] },
+      },
+    },
+  };
+  return this.updateOne({ _id: missionId }, [
+    {
+      $set: {
+        completionPercentage: {
+          $cond: [{ $gt: [total, 0] }, { $round: [{ $multiply: [{ $divide: [done, total] }, 100] }, 0] }, 0],
+        },
+        status: {
+          $switch: {
+            branches: [
+              { case: { $eq: [done, 0] }, then: "pending" },
+              { case: { $eq: [done, total] }, then: "completed" },
+            ],
+            default: "inProgress",
+          },
+        },
+      },
+    },
+  ], { updatePipeline: true });
 };
 
 export default mongoose.model("DailyMission", dailyMissionSchema);

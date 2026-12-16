@@ -32,3 +32,40 @@ export const daysBetween = (fromKey, toKey) =>
 // Last `count` day keys ending at `endKey`, oldest first.
 export const lastNDays = (endKey, count) =>
   Array.from({ length: count }, (_, i) => addDays(endKey, i - count + 1));
+
+// ---------------------------------------------------------------------------
+// Time zones. The daily plan is made at 06:00 in the user's own time zone.
+// ---------------------------------------------------------------------------
+
+export const DEFAULT_TIMEZONE = "Asia/Kolkata";
+
+export const isValidTimeZone = (tz) => {
+  if (typeof tz !== "string" || !tz) return false;
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: tz });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+const partsInZone = (tz, date = new Date()) => {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: isValidTimeZone(tz) ? tz : DEFAULT_TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  return Object.fromEntries(parts.map((p) => [p.type, p.value]));
+};
+
+// "YYYY-MM-DD" for `date` as seen in time zone `tz`.
+export const dayKeyInZone = (tz, date = new Date()) => {
+  const p = partsInZone(tz, date);
+  return `${p.year}-${p.month}-${p.day}`;
+};
+
+// 0-23: the current hour in time zone `tz`.
+export const hourInZone = (tz, date = new Date()) => Number(partsInZone(tz, date).hour);

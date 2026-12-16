@@ -7,7 +7,7 @@ const GoalModal = ({ isOpen, onClose, onSubmit, title, goal }) => (
     <GoalForm
       initialGoal={goal}
       onSubmit={onSubmit}
-      submitLabel={goal ? "Save Changes" : "Create Goal"}
+      submitLabel={goal ? "Save" : "Add goal"}
     />
   </Modal>
 );

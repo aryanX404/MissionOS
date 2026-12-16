@@ -80,6 +80,20 @@ const goalSchema = new mongoose.Schema(
       default: 1,
     },
 
+    // Tasks completed for this goal, all days together. Goal progress and the
+    // current phase come from this (services/progressService.js).
+    tasksDone: {
+      type: Number,
+      default: null,
+    },
+
+    // The AI's running summary of the journey so far (at most 300 words),
+    // sent back to it with every plan so it remembers what happened.
+    journeySummary: {
+      type: String,
+      default: "",
+    },
+
     estimatedDailyHours: {
       type: Number,
       default: 2,
@@ -106,16 +120,14 @@ const goalSchema = new mongoose.Schema(
   },
 );
 
-// When a goal has milestones, its progress is calculated from them.
-// Without milestones, progress is whatever the user sets manually.
+// Progress comes from completed tasks (services/progressService.js), not from
+// milestones. This only keeps the old `completed` flag in step with `status`.
 goalSchema.methods.syncProgress = function () {
-  if (this.milestones.length > 0) {
-    const done = this.milestones.filter((m) => m.completed).length;
-    this.progress = Math.round((done / this.milestones.length) * 100);
-  }
-
-  // Keep the old `completed` flag in step with `status`.
   this.completed = this.status === "completed";
 };
+
+// Indexes for the queries the app runs (always filtered by user).
+goalSchema.index({ user: 1, status: 1 });
+goalSchema.index({ user: 1, createdAt: -1 });
 
 export default mongoose.model("Goal", goalSchema);

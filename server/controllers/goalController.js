@@ -3,7 +3,7 @@ import Roadmap from "../models/Roadmap.js";
 import DailyMission from "../models/DailyMission.js";
 import findOwned from "../utils/findOwned.js";
 import pick from "../utils/pick.js";
-import { dayKeyFrom } from "../utils/date.js";
+import { dayKeyFrom, dayKeyInZone, isDayKey } from "../utils/date.js";
 import { buildRoadmap, currentPhaseFor } from "../services/missionService.js";
 import { httpError } from "../middlewares/errorMiddleware.js";
 
@@ -24,9 +24,18 @@ const GOAL_FIELDS = [
 
 export const createGoal = async (req, res) => {
   const goal = await Goal.create({
+    // Categories are hidden in the UI for now; the model still needs one.
+    category: "longTerm",
     ...pick(req.body, GOAL_FIELDS),
     user: req.user.id,
   });
+
+  // Build the roadmap right away, so the goal is ready for today's plan.
+  try {
+    await buildRoadmap(goal, isDayKey(req.body.day) ? req.body.day : dayKeyInZone(req.user.timezone));
+  } catch (error) {
+    console.warn(`Roadmap for new goal failed: ${error.message}`);
+  }
 
   res.status(201).json(goal);
 };
@@ -36,7 +45,7 @@ export const getGoals = async (req, res) => {
   const filter = { user: req.user.id };
   if (req.query.category) filter.category = req.query.category;
 
-  const goals = await Goal.find(filter).sort({ createdAt: -1 });
+  const goals = await Goal.find(filter, { notes: 0 }).sort({ createdAt: -1 }).lean();
   res.json(goals);
 };
 

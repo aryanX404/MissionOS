@@ -5,7 +5,7 @@ export const monthSummary = async (user, month) => {
   const transactions = await Transaction.find({
     user: user._id,
     day: { $gte: `${month}-01`, $lte: `${month}-31` },
-  });
+  }).lean();
 
   const income = transactions
     .filter((t) => t.type === "income")

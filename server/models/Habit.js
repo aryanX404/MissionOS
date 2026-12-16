@@ -40,4 +40,7 @@ const habitSchema = new mongoose.Schema(
   },
 );
 
+// Indexes for the queries the app runs (always filtered by user).
+habitSchema.index({ user: 1, archived: 1 });
+
 export default mongoose.model("Habit", habitSchema);

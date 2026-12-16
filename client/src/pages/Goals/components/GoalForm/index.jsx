@@ -1,56 +1,36 @@
 import { useState } from "react";
+import ui from "../../../../components/ui/ui.module.css";
 import styles from "./GoalForm.module.css";
-import { GOAL_STATUSES } from "../../../../constants/goals";
 import { toInputDate } from "../../../../utils/date";
 
 // Used for both creating and editing a goal.
-// `initialGoal` is undefined when creating.
-const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save Goal" }) => {
-  const isEditing = Boolean(initialGoal);
-  const hasMilestones = initialGoal?.milestones?.length > 0;
-
+const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save goal" }) => {
   const [formData, setFormData] = useState({
     title: initialGoal?.title || "",
     description: initialGoal?.description || "",
-    priority: initialGoal?.priority || "Medium",
     deadline: toInputDate(initialGoal?.deadline),
     estimatedDailyHours: initialGoal?.estimatedDailyHours ?? 2,
-    status: initialGoal?.status || "active",
-    progress: initialGoal?.progress ?? 0,
   });
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (!formData.title.trim()) {
-      setError("Please give your goal a title.");
+      setError("Give your goal a title.");
       return;
     }
-
-    const goal = {
-      ...formData,
-      deadline: formData.deadline || null,
-      estimatedDailyHours: Number(formData.estimatedDailyHours),
-      progress: Number(formData.progress),
-    };
-
-    // Progress is calculated from milestones when there are any.
-    if (!isEditing || hasMilestones) delete goal.progress;
-    if (!isEditing) delete goal.status;
 
     try {
       setSaving(true);
       setError("");
-      await onSubmit(goal);
+      await onSubmit({
+        ...formData,
+        deadline: formData.deadline || null,
+        estimatedDailyHours: Number(formData.estimatedDailyHours),
+      });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -59,60 +39,51 @@ const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save Goal" }) => {
   };
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
-      <div className={styles.group}>
-        <label>Title *</label>
-
+    <form className={ui.form} onSubmit={handleSubmit}>
+      <div className={ui.field}>
+        <label className={ui.label} htmlFor="goal-title">Title</label>
         <input
-          type="text"
+          id="goal-title"
+          className={ui.input}
           name="title"
           value={formData.title}
           onChange={handleChange}
-          placeholder="Become a Robotics Engineer"
+          placeholder="Become a robotics engineer"
           autoFocus
         />
       </div>
 
-      <div className={styles.group}>
-        <label>Description</label>
-
+      <div className={ui.field}>
+        <label className={ui.label} htmlFor="goal-description">What does success look like?</label>
         <textarea
+          id="goal-description"
+          className={ui.input}
           rows="3"
           name="description"
           value={formData.description}
           onChange={handleChange}
-          placeholder="What does success look like? The planner uses this to build your roadmap."
+          placeholder="A robotics job: know ROS 2 and Python, 2 robot projects"
         />
       </div>
 
       <div className={styles.row}>
-        <div className={styles.group}>
-          <label>Priority</label>
-
-          <select name="priority" value={formData.priority} onChange={handleChange}>
-            <option>High</option>
-            <option>Medium</option>
-            <option>Low</option>
-          </select>
-        </div>
-
-        <div className={styles.group}>
-          <label>Deadline</label>
-
+        <div className={ui.field}>
+          <label className={ui.label} htmlFor="goal-deadline">Deadline</label>
           <input
+            id="goal-deadline"
+            className={ui.input}
             type="date"
             name="deadline"
             value={formData.deadline}
             onChange={handleChange}
           />
         </div>
-      </div>
 
-      <div className={styles.row}>
-        <div className={styles.group}>
-          <label>Hours per day</label>
-
+        <div className={ui.field}>
+          <label className={ui.label} htmlFor="goal-hours">Hours per day</label>
           <input
+            id="goal-hours"
+            className={ui.input}
             type="number"
             name="estimatedDailyHours"
             min="0.5"
@@ -122,49 +93,13 @@ const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save Goal" }) => {
             onChange={handleChange}
           />
         </div>
-
-        {isEditing && (
-          <div className={styles.group}>
-            <label>Status</label>
-
-            <select name="status" value={formData.status} onChange={handleChange}>
-              {GOAL_STATUSES.map((status) => (
-                <option key={status} value={status}>
-                  {status[0].toUpperCase() + status.slice(1)}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
       </div>
 
-      {isEditing && (
-        <div className={styles.group}>
-          <label>
-            Progress: {formData.progress}%
-            {hasMilestones && " (calculated from milestones)"}
-          </label>
+      {error && <p className={ui.error}>{error}</p>}
 
-          <input
-            type="range"
-            name="progress"
-            min="0"
-            max="100"
-            value={formData.progress}
-            onChange={handleChange}
-            disabled={hasMilestones}
-            className={styles.range}
-          />
-        </div>
-      )}
-
-      {error && <p className={styles.error}>{error}</p>}
-
-      <div className={styles.actions}>
-        <button className={styles.save} type="submit" disabled={saving}>
-          {saving ? "Saving..." : submitLabel}
-        </button>
-      </div>
+      <button className={ui.btn} type="submit" disabled={saving}>
+        {saving ? "Saving…" : submitLabel}
+      </button>
     </form>
   );
 };

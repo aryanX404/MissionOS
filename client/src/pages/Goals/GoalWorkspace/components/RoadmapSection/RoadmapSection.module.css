@@ -1,107 +1,115 @@
 .card {
-  background: var(--bg-card);
-  border: 1px solid rgba(43, 76, 255, 0.12);
-  border-radius: 16px;
-  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
 }
 
-.card h2 {
-  font-size: 1.1rem;
-  margin-bottom: 6px;
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 
-.empty {
-  color: var(--text-secondary);
-  line-height: 1.7;
+.head h2 {
+  font-size: 17px;
+}
+
+.regen {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.regen:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 .timeline {
   list-style: none;
-  padding: 0;
-  margin: 0;
   display: flex;
   flex-direction: column;
 }
 
 .phase {
   display: flex;
-  gap: 18px;
+  gap: var(--space-4);
   position: relative;
-  padding-bottom: 22px;
+  padding-bottom: var(--space-5);
 }
 
 /* vertical line between markers */
 .phase:not(:last-child)::before {
   content: "";
   position: absolute;
-  left: 15px;
-  top: 34px;
-  bottom: 0;
-  width: 1px;
-  background: rgba(43, 76, 255, 0.15);
+  left: 13px;
+  top: 32px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--border);
 }
 
 .marker {
-  width: 32px;
-  height: 32px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  border: 1px solid rgba(14, 17, 22, 0.12);
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
   color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
   flex-shrink: 0;
 }
 
 .active .marker {
   border-color: var(--accent);
-  color: var(--accent);
-  box-shadow: none;
+  color: var(--accent-text);
 }
 
 .completed .marker {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .body {
-  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-1);
   min-width: 0;
+  padding-top: 2px;
 }
 
 .body h3 {
-  font-size: 0.95rem;
+  font-size: 15px;
+}
+
+.now {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-text);
 }
 
 .body p {
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  line-height: 1.6;
-}
-
-.pending .body {
-  opacity: 0.75;
+  font-size: 15px;
+  color: var(--text-muted);
 }
 
 .focus {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  font-size: 13px;
 }
 
-.focus span {
-  font-size: 0.72rem;
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: rgba(43, 76, 255, 0.08);
-  color: var(--green-300);
+.dates {
+  font-size: 13px;
+  color: var(--text-faint);
 }

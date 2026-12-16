@@ -1,15 +1,47 @@
-.container {
-    min-height: 100vh;
-    background: var(--bg-primary);
-    color: var(--text-primary);
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
 }
 
-.hero {
-    height: calc(100vh - 72px);
+/* One width for every section: navbar, hero, workflow, modules, footer. */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.section {
+  padding: 80px 0;
+}
 
-    font-size: 3rem;
+.sectionTitle {
+  font-size: 32px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.sectionIntro {
+  margin-top: var(--space-3);
+  max-width: 560px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .sectionTitle {
+    font-size: 26px;
+  }
 }

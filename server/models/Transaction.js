@@ -43,4 +43,7 @@ const transactionSchema = new mongoose.Schema(
   },
 );
 
+// Indexes for the queries the app runs (always filtered by user).
+transactionSchema.index({ user: 1, day: 1 });
+
 export default mongoose.model("Transaction", transactionSchema);

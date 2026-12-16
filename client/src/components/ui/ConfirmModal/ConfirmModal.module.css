@@ -1,7 +1,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(14, 17, 22, 0.45);
+  background: var(--overlay);
   backdrop-filter: blur(4px);
   display: flex;
   justify-content: center;
@@ -27,7 +27,7 @@
   color: var(--text-primary);
   margin-bottom: 10px;
   font-size: 1.35rem;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .modal p {
@@ -65,12 +65,12 @@
 
 .confirm {
   background: var(--danger);
-  color: #fff;
+  color: var(--on-accent);
   border: none;
 }
 
 .confirm:hover {
-  background: #8a2607;
+  background: color-mix(in srgb, var(--danger) 80%, var(--text));
 }
 
 @keyframes fade {

@@ -26,7 +26,7 @@
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.1rem;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 .status {
@@ -36,9 +36,9 @@
   color: var(--text-muted);
   font-size: 0.72rem;
   font-family: var(--font-mono);
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.02em;
-  background: #eef0f3;
+  background: var(--surface-2);
   border-radius: 6px;
   padding: 3px 8px;
 }

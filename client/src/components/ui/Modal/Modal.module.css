@@ -1,7 +1,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(14, 17, 22, 0.45);
+  background: var(--overlay);
   backdrop-filter: blur(4px);
   display: flex;
   justify-content: center;
@@ -26,7 +26,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 18px 24px;
-  border-bottom: 1px solid #eef0f3;
+  border-bottom: 1px solid var(--surface-2);
 }
 
 .header h2 {
@@ -34,7 +34,7 @@
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.2rem;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .header button {

@@ -1,53 +1,11 @@
-import {
-  LuLayoutDashboard,
-  LuTarget,
-  LuRepeat,
-  LuWallet,
-  LuBookOpen,
-  LuBot,
-  LuChartColumn,
-  LuSettings,
-} from "react-icons/lu";
+import { LuSun, LuTarget, LuRepeat, LuBot, LuSettings } from "react-icons/lu";
 
+// The pages in the navigation. Finance, Journal and Analytics still exist in
+// the code but are hidden for now (see routes/AppRoutes.jsx).
 export const menu = [
-  {
-    title: "Dashboard",
-    icon: LuLayoutDashboard,
-    path: "/dashboard",
-  },
-  {
-    title: "Goals",
-    icon: LuTarget,
-    path: "/goals",
-  },
-  {
-    title: "Habits",
-    icon: LuRepeat,
-    path: "/habits",
-  },
-  {
-    title: "Finance",
-    icon: LuWallet,
-    path: "/finance",
-  },
-  {
-    title: "Journal",
-    icon: LuBookOpen,
-    path: "/journal",
-  },
-  {
-    title: "AI Coach",
-    icon: LuBot,
-    path: "/ai-coach",
-  },
-  {
-    title: "Analytics",
-    icon: LuChartColumn,
-    path: "/analytics",
-  },
-  {
-    title: "Settings",
-    icon: LuSettings,
-    path: "/settings",
-  },
+  { title: "Today", icon: LuSun, path: "/dashboard" },
+  { title: "Goals", icon: LuTarget, path: "/goals" },
+  { title: "Habits", icon: LuRepeat, path: "/habits" },
+  { title: "Coach", icon: LuBot, path: "/ai-coach" },
+  { title: "Settings", icon: LuSettings, path: "/settings" },
 ];

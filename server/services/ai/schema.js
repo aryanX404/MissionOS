@@ -39,3 +39,38 @@ export const isValidMission = (data) =>
   Array.isArray(data?.tasks) &&
   data.tasks.length > 0 &&
   data.tasks.every((t) => isNonEmptyString(t.title));
+
+// One request per user per day: tasks for every active goal.
+export const dailyPlanSchema = {
+  plans: [
+    {
+      goalId: "id of the goal, copied from the input",
+      tasks: [{ title: "Specific task for this goal", minutes: 40 }],
+    },
+  ],
+};
+
+// Checks the AI answer and returns { goalId: [{ title, minutes }] } for the
+// goals it planned correctly. Goals missing or invalid are left out, so the
+// caller can fall back to the offline planner for just those.
+export const validateDailyPlan = (data, goalIds) => {
+  const valid = {};
+  if (!Array.isArray(data?.plans)) return valid;
+
+  for (const plan of data.plans) {
+    const id = String(plan?.goalId || "");
+    if (!goalIds.includes(id) || valid[id] || !Array.isArray(plan.tasks)) continue;
+
+    const tasks = plan.tasks
+      .filter((t) => isNonEmptyString(t?.title))
+      .map((t) => ({
+        title: t.title.trim().slice(0, 140),
+        minutes: Math.min(240, Math.max(5, Math.round(Number(t.minutes) || 30))),
+      }))
+      .slice(0, 4);
+
+    if (tasks.length >= 1) valid[id] = tasks;
+  }
+
+  return valid;
+};

@@ -16,7 +16,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  border-top: 1px solid #eef0f3;
+  border-top: 1px solid var(--surface-2);
   pointer-events: none;
 }
 
@@ -41,7 +41,7 @@
 }
 
 .active {
-  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--bg-ink);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--bg-ink);
 }
 
 .tooltip {
@@ -65,7 +65,7 @@
 }
 
 .tooltip strong {
-  color: #fff;
+  color: var(--on-inverse);
   font-family: var(--font-heading);
   font-size: 0.95rem;
   font-weight: 700;

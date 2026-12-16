@@ -1,80 +1,237 @@
 .mission {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 200ms ease;
 }
 
-.goalLink {
-  border: none;
-  background: none;
-  padding: 0;
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  margin-bottom: 4px;
+/* Every task of the goal done: a short glow, then a calm "done" look. */
+.complete {
+  border-color: var(--success);
 }
 
-.goalLink:hover {
-  color: var(--accent-hover);
-  text-decoration: underline;
+.complete::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--success-soft);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: glow 900ms ease-out;
 }
 
-.title {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.1rem;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-  line-height: 1.35;
+.complete > * {
+  position: relative;
 }
 
-.progress {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+@keyframes glow {
+  from {
+    opacity: 1;
+  }
+}
+
+.doneLabel {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.delta {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--success);
+  font-weight: 600;
+  animation: float-up 1.4s ease-out forwards;
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  15%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.phase {
+  font-size: 13px;
   color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
 }
 
-.taskText {
-  flex: 1;
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.headText {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 0.95rem;
-  font-weight: 500;
   min-width: 0;
 }
 
-.taskText small {
+.goalLink {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.goalLink:hover {
+  color: var(--accent-text);
+}
+
+.meta {
+  font-size: 13px;
   color: var(--text-muted);
-  font-size: 0.8rem;
-  font-weight: 400;
-  line-height: 1.45;
+}
+
+.regen,
+.skip,
+.addBtn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.regen:hover:not(:disabled),
+.skip:hover:not(:disabled),
+.addBtn:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.regen:disabled,
+.skip:disabled,
+.addBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.tasks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-1) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.taskTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.skipped {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.minutes {
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.skip {
+  width: 32px;
+  height: 32px;
+}
+
+.rowActions {
+  display: flex;
+  align-items: center;
+  margin-left: calc(var(--space-2) * -1);
+  margin-right: calc(var(--space-2) * -1);
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .addRow {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: var(--space-2);
 }
 
-.addRow input {
-  min-height: 40px;
+.addInput {
+  flex: 1;
+  min-width: 0;
   height: 40px;
-  font-size: 0.9rem;
-  border-style: dashed;
-  background: var(--bg-sunken);
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
 }
 
-.addRow button {
-  min-height: 40px;
-  height: 40px;
-  width: 40px;
-  padding: 0;
+.addInput::placeholder {
+  color: var(--text-faint);
+}
+
+.addInput:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+@media (max-width: 600px) {
+  .mission {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .goalLink {
+    font-size: 16px;
+  }
+}
+
+/* "Why this task today" from the planner */
+.why {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted);
 }

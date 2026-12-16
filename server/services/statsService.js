@@ -1,6 +1,7 @@
 // Shared calculations used by habits, the dashboard, analytics and the coach.
 
 import DailyMission from "../models/DailyMission.js";
+import Habit from "../models/Habit.js";
 import { addDays } from "../utils/date.js";
 
 export const XP_PER_TASK = 10;
@@ -41,15 +42,25 @@ export const longestStreak = (days) => {
   return best;
 };
 
-// Mission streak: days on which at least one mission task was completed.
-export const missionStreak = async (userId, today) => {
-  const missions = await DailyMission.find(
-    { user: userId, completionPercentage: { $gt: 0 } },
-    { day: 1 },
-  );
-  const activeDays = new Set(missions.map((m) => m.day));
-  return countStreak((day) => activeDays.has(day), today);
+// THE streak, used everywhere (Today, coach, planner): a day counts when the
+// user completed at least one task OR at least one habit that day. Today
+// counts as soon as that happens; until then the streak runs to yesterday.
+// `habits` (lean, with completions) can be passed in to save a query.
+export const activityDays = async (userId, habits) => {
+  const [missionDays, habitList] = await Promise.all([
+    DailyMission.distinct("day", { user: userId, $or: [{ "tasks.status": "done" }, { "tasks.completed": true }] }),
+    habits || Habit.find({ user: userId }, { completions: 1 }).lean(),
+  ]);
+  return new Set([...missionDays, ...habitList.flatMap((h) => h.completions || [])]);
 };
+
+export const activityStreak = async (userId, today, habits) => {
+  const days = await activityDays(userId, habits);
+  return { streak: countStreak((d) => days.has(d), today), activeToday: days.has(today) };
+};
+
+// Kept for older callers (dashboard, analytics): same streak as above.
+export const missionStreak = async (userId, today) => (await activityStreak(userId, today)).streak;
 
 // Summary of a list of missions (usually all of today's).
 export const summarizeMissions = (missions) => {

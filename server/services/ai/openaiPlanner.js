@@ -2,20 +2,22 @@
 // Every function returns the same shape as templatePlanner.js.
 
 import { getOpenAIClient, getModel } from "./client.js";
-import { SYSTEM_PROMPT, COACH_PROMPT } from "./plannerPrompt.js";
+import { SYSTEM_PROMPT, COACH_PROMPT, DAILY_PLAN_PROMPT } from "./plannerPrompt.js";
 import {
   roadmapSchema,
   dailyMissionSchema,
+  dailyPlanSchema,
   isValidRoadmap,
   isValidMission,
+  validateDailyPlan,
 } from "./schema.js";
 
 // Ask the model for JSON and parse it.
-const askForJSON = async (systemPrompt, userPrompt) => {
+const askForJSON = async (systemPrompt, userPrompt, temperature = 0.6) => {
   const response = await getOpenAIClient().chat.completions.create({
     model: getModel(),
     response_format: { type: "json_object" },
-    temperature: 0.6,
+    temperature,
     messages: [
       { role: "system", content: systemPrompt },
       { role: "user", content: userPrompt },
@@ -28,8 +30,6 @@ const askForJSON = async (systemPrompt, userPrompt) => {
 const describeGoal = (goal) => `
 Goal: ${goal.title}
 Description: ${goal.description || "-"}
-Category: ${goal.category}
-Priority: ${goal.priority}
 Deadline: ${goal.deadline ? new Date(goal.deadline).toDateString() : "none"}
 Hours available per day: ${goal.estimatedDailyHours}
 `;
@@ -96,4 +96,43 @@ export const openaiCoachReply = async (snapshot, message, history = []) => {
   });
 
   return response.choices[0].message.content.trim();
+};
+
+// Today's plan for all of a user's goals in one request.
+// contexts: [{ goal, phase, daysLeft, history: [{ day, tasks: [{ title, minutes, status }] }] }]
+// Returns { goalId: [{ title, minutes }] } for the goals the model planned validly.
+export const openaiDailyPlan = async (contexts, today, userContext = {}) => {
+  const input = {
+    today,
+    // The user's own habits (not yours to plan) and their notes on recent days.
+    habitsLast7Days: userContext.habits || [],
+    endOfDayNotes: userContext.notes || [],
+    goals: contexts.map(({ goal, phase, daysLeft, history }) => ({
+      goalId: String(goal._id),
+      title: goal.title,
+      whatSuccessLooksLike: goal.description || "",
+      deadline: goal.deadline ? new Date(goal.deadline).toISOString().slice(0, 10) : null,
+      daysLeft,
+      hoursPerDay: goal.estimatedDailyHours,
+      maxMinutesToday: Math.round(goal.estimatedDailyHours * 60),
+      currentPhase: phase
+        ? { title: phase.title, description: phase.description, focus: phase.focus }
+        : null,
+      // Oldest first. status: done | skipped | moved (to the next day) | missed (never touched).
+      last7Days: history,
+    })),
+  };
+
+  const prompt = `Plan today for this user.
+Input (JSON):
+${JSON.stringify(input, null, 2)}
+
+Return JSON exactly in this shape, one entry per goal:
+${JSON.stringify(dailyPlanSchema, null, 2)}`;
+
+  const data = await askForJSON(DAILY_PLAN_PROMPT, prompt, 0.4);
+  const ids = contexts.map((c) => String(c.goal._id));
+  const valid = validateDailyPlan(data, ids);
+  if (Object.keys(valid).length === 0) throw new Error("AI returned an invalid daily plan.");
+  return valid;
 };

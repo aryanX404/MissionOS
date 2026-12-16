@@ -8,10 +8,12 @@ import missionRoutes from "./routes/missionRoutes.js";
 import habitRoutes from "./routes/habitRoutes.js";
 import financeRoutes from "./routes/financeRoutes.js";
 import journalRoutes from "./routes/journalRoutes.js";
+import aiRoutes from "./routes/aiRoutes.js";
 import coachRoutes from "./routes/coachRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import { notFound, errorHandler } from "./middlewares/errorMiddleware.js";
-import { getAIStatus } from "./services/ai/planner.js";
+import { aiStatus } from "./ai/index.js";
+import { startDailyPlanScheduler } from "./services/scheduler.js";
 
 dotenv.config();
 connectDB();
@@ -32,6 +34,7 @@ app.use("/api/habits", habitRoutes);
 app.use("/api/finance", financeRoutes);
 app.use("/api/journal", journalRoutes);
 app.use("/api/coach", coachRoutes);
+app.use("/api/ai", aiRoutes);
 app.use("/api", dashboardRoutes);
 
 app.get("/", (req, res) => {
@@ -45,7 +48,8 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-    const ai = getAIStatus();
+    const ai = aiStatus();
     console.log(`Server running on port ${PORT}`);
-    console.log(`AI planner: ${ai.provider === "openai" ? `OpenAI (${ai.model})` : "offline template planner (no OPENAI_API_KEY)"}`);
+    console.log(`AI planner: ${ai.label}${ai.provider === "offline" ? " (set GEMINI_API_KEY in server/.env to use Gemini)" : `, model ${process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"}; falls back to the offline planner`}`);
+    startDailyPlanScheduler();
 });

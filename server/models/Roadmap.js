@@ -34,6 +34,15 @@ const roadmapSchema = new mongoose.Schema(
     // Topics / outcomes this phase focuses on. Daily missions are built from these.
     focus: [{ type: String }],
 
+    // Completed tasks needed to finish this phase (see services/progressService.js).
+    targetTasks: {
+      type: Number,
+      default: null,
+    },
+
+    // Items of `focus` the AI counts as covered by finished tasks.
+    itemsDone: [{ type: String }],
+
     durationDays: {
       type: Number,
       default: 14,
@@ -57,5 +66,9 @@ const roadmapSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+// Indexes for the queries the app runs (always filtered by user).
+roadmapSchema.index({ goal: 1, phaseNumber: 1 });
+roadmapSchema.index({ user: 1, phaseNumber: 1 });
 
 export default mongoose.model("Roadmap", roadmapSchema);

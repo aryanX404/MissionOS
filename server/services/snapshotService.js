@@ -5,11 +5,10 @@ import Goal from "../models/Goal.js";
 import Habit from "../models/Habit.js";
 import JournalEntry from "../models/JournalEntry.js";
 import DailyMission from "../models/DailyMission.js";
-import { getOrCreateMission } from "./missionService.js";
 import { monthSummary } from "./financeService.js";
+import { habitStats as habitStatsFor } from "./habitStats.js";
 import {
-  habitStreak,
-  missionStreak,
+  activityStreak,
   summarizeMissions,
   XP_PER_TASK,
   XP_PER_HABIT,
@@ -29,47 +28,62 @@ const isBehindSchedule = (goal, today) => {
   return goal.progress < expected - 10;
 };
 
-export const buildSnapshot = async (user, today) => {
-  // Today's missions (generated on first request of the day)
-  const activeGoals = await Goal.find({ user: user._id, status: "active" }).sort({ priority: 1, createdAt: -1 });
+// "ARYAN KUMAR SINGH" -> "Aryan"
+export const firstName = (name = "") => {
+  const first = name.trim().split(/\s+/)[0] || "";
+  return first ? first[0].toUpperCase() + first.slice(1).toLowerCase() : "there";
+};
 
-  const missions = [];
-  for (const goal of activeGoals.filter((g) => g.roadmapGenerated)) {
-    const mission = await getOrCreateMission(goal, today);
-    if (mission) missions.push(mission);
-  }
-  await DailyMission.populate(missions, { path: "goal", select: "title category priority" });
+// All reads run at the same time (one database round trip instead of seven).
+export const buildSnapshot = async (user, today) => {
+  const [activeGoals, missions, habits, finance, entries, activity] = await Promise.all([
+    Goal.find(
+      { user: user._id, status: "active" },
+      { title: 1, category: 1, progress: 1, deadline: 1, roadmapGenerated: 1, createdAt: 1, priority: 1 },
+    )
+      .sort({ createdAt: 1 })
+      .lean(),
+    // Today's saved plan; it is made by the daily plan job, not here.
+    DailyMission.find({ user: user._id, day: today }, { goal: 1, title: 1, tasks: 1, completionPercentage: 1 }).lean(),
+    Habit.find({ user: user._id, archived: false }).lean(),
+    monthSummary(user, today.slice(0, 7)),
+    JournalEntry.find({ user: user._id, day: { $gte: addDays(today, -6), $lte: today } })
+      .sort({ day: -1 })
+      .lean(),
+    // Same streak as the Today page: any task or habit done counts the day.
+    activityStreak(user._id, today),
+  ]);
+
+  // Attach goal titles from the goals already loaded (no second round trip).
+  const goalsById = new Map(activeGoals.map((g) => [String(g._id), g]));
+  missions.forEach((m) => {
+    m.goal = goalsById.get(String(m.goal)) || { _id: m.goal };
+  });
 
   const todaySummary = summarizeMissions(missions);
-
-  // Habits
-  const habits = await Habit.find({ user: user._id, archived: false });
-  const habitStats = habits.map((h) => ({
-    id: h._id,
-    name: h.name,
-    streak: habitStreak(h, today),
-    doneToday: h.completions.includes(today),
-  }));
-
-  // Finance (this month)
-  const finance = await monthSummary(user, today.slice(0, 7));
-
-  // Mood: last 7 days of journal entries
-  const entries = await JournalEntry.find({
-    user: user._id,
-    day: { $gte: addDays(today, -6), $lte: today },
-  }).sort({ day: -1 });
+  const { streak } = activity;
+  const habitStats = habits.map((h) => {
+    const stats = habitStatsFor(h, today);
+    return {
+      id: h._id,
+      name: h.name,
+      streak: stats.streak,
+      streakUnit: stats.streakUnit,
+      doneToday: stats.doneToday,
+      // e.g. 2 of the last 7 days, for "keeps being missed"
+      doneLast7: stats.week.filter((d) => d.done).length,
+      daysTracked: stats.daysTracked,
+      targetPerWeek: stats.targetPerWeek,
+    };
+  });
   const moodAverage = entries.length
     ? Math.round((entries.reduce((s, e) => s + e.mood, 0) / entries.length) * 10) / 10
     : null;
-
-  const streak = await missionStreak(user._id, today);
   const xpToday =
-    todaySummary.done * XP_PER_TASK +
-    habitStats.filter((h) => h.doneToday).length * XP_PER_HABIT;
+    todaySummary.done * XP_PER_TASK + habitStats.filter((h) => h.doneToday).length * XP_PER_HABIT;
 
   return {
-    name: user.name.split(" ")[0],
+    name: firstName(user.name),
     day: today,
     missions,
     today: {

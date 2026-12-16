@@ -1,20 +1,17 @@
 .header {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-  margin-bottom: 20px;
+  align-items: center;
+  gap: var(--space-3);
 }
 
 .header h1 {
   font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 2.1rem;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  font-weight: 650;
+  font-size: 28px;
+  letter-spacing: 0;
+  line-height: 1.25;
   color: var(--text-primary);
-  margin-bottom: 6px;
 }
 
 .header p {
@@ -25,13 +22,12 @@
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
   gap: 10px;
   flex-shrink: 0;
 }
 
 @media (max-width: 800px) {
   .header h1 {
-    font-size: 1.7rem;
+    font-size: 22px;
   }
 }

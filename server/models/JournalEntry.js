@@ -39,4 +39,7 @@ const journalEntrySchema = new mongoose.Schema(
   },
 );
 
+// Indexes for the queries the app runs (always filtered by user).
+journalEntrySchema.index({ user: 1, day: -1 });
+
 export default mongoose.model("JournalEntry", journalEntrySchema);

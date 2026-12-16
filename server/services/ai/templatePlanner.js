@@ -1,3 +1,5 @@
+import { DOMAIN_TASKS, domainPhaseTitles, findDomain, findTopic } from "./domains.js";
+
 // ---------------------------------------------------------------------------
 // Template planner: the free, offline "AI".
 //
@@ -42,7 +44,7 @@ const GOAL_TYPES = {
   },
 
   career: {
-    keywords: ["job", "internship", "interview", "career", "placement", "resume", "hired", "offer", "company", "engineer at"],
+    keywords: ["job", "internship", "interview", "career", "placement", "resume", "hired", "offer", "company", "become", "engineer", "developer", "designer", "scientist"],
     phases: [
       { title: "Target & Gap Analysis", description: "Pick target roles and list the skills they ask for.", focus: ["Target roles", "Skill gap list", "Resume draft"] },
       { title: "Skill Building", description: "Close the most important skill gaps with projects.", focus: ["Core skills", "Portfolio project", "DSA / fundamentals"] },
@@ -75,42 +77,7 @@ const GOAL_TYPES = {
   },
 };
 
-// Tasks per goal type. {focus} is replaced by the phase focus of the day.
-// `share` is the fraction of the daily time budget the task gets.
-const TASK_TEMPLATES = {
-  exam: [
-    { title: "Study: {focus}", reason: "Cover the topic before practising it.", share: 0.4 },
-    { title: "Solve practice questions on {focus}", reason: "Marks come from solving, not reading.", share: 0.45 },
-    { title: "Update your mistake log", reason: "Mistakes you write down are mistakes you stop repeating.", share: 0.15 },
-  ],
-  fitness: [
-    { title: "Warm-up and mobility", reason: "Prevents injury and improves form.", share: 0.2 },
-    { title: "Main session: {focus}", reason: "Today's training focus for this phase.", share: 0.6 },
-    { title: "Cool down and log the session", reason: "Tracking shows progress you can't feel day to day.", share: 0.2 },
-  ],
-  project: [
-    { title: "Plan today's slice of {focus}", reason: "A 10-minute plan saves an hour of wandering.", share: 0.15 },
-    { title: "Build: {focus}", reason: "Shipping code is the only real progress on a project.", share: 0.65 },
-    { title: "Commit, push and write a short dev log", reason: "Small commits make bugs easy to find later.", share: 0.2 },
-  ],
-  career: [
-    { title: "Work on {focus}", reason: "This is the current bottleneck for your target role.", share: 0.6 },
-    { title: "Apply or reach out to one person", reason: "Opportunities come from consistent outreach.", share: 0.25 },
-    { title: "Note one thing you learned today", reason: "Great material for interviews and your resume.", share: 0.15 },
-  ],
-  learning: [
-    { title: "Learn: {focus}", reason: "Understand the concept before using it.", share: 0.4 },
-    { title: "Practice: apply {focus} in a small exercise", reason: "Doing it yourself is how it sticks.", share: 0.45 },
-    { title: "Write 3 key takeaways", reason: "Explaining it in your own words exposes gaps.", share: 0.15 },
-  ],
-  general: [
-    { title: "Work on: {focus}", reason: "Most important outcome for this phase.", share: 0.6 },
-    { title: "Remove one blocker", reason: "Small obstacles quietly kill momentum.", share: 0.25 },
-    { title: "Review progress and plan tomorrow", reason: "Closing the loop keeps tomorrow easy to start.", share: 0.15 },
-  ],
-};
-
-// Used when the category alone tells us the type.
+// Used when the title and description don't tell us the type.
 const CATEGORY_TYPES = {
   academics: "exam",
   career: "career",
@@ -134,78 +101,217 @@ const typeFromText = (text) =>
   TYPE_ORDER.find((type) => GOAL_TYPES[type].keywords.some((word) => hasWord(text, word))) || null;
 
 export const detectGoalType = (goal) => {
-  // 1. Keywords in the title win, then the description
-  //    ("Learn ROS 2" is learning, even if the description says "build a robot").
+  // Keywords in the title win, then the description, then the (hidden) category.
   const fromText =
     typeFromText(goal.title.toLowerCase()) ||
     typeFromText((goal.description || "").toLowerCase());
   if (fromText) return fromText;
 
-  // 2. Otherwise use the category.
   return CATEGORY_TYPES[goal.category] || "general";
 };
 
+// Phase-title lists of every roadmap the offline planner has produced, to spot
+// roadmaps made by an older version (see missionService.currentPhaseFor).
+export const KNOWN_TEMPLATE_TITLES = new Set([
+  ...Object.values(GOAL_TYPES).map((g) => g.phases.map((p) => p.title).join("|")),
+  ...domainPhaseTitles(),
+]);
+
+// Daily tasks per goal type, filled with words from the goal itself.
+//   {focus}   today's topic (from the description, or the phase focus)
+//   {subject} what the goal is about, from its title ("Robotics Engineer")
+// `share` is the fraction of the daily time budget the task gets.
+const TASK_TEMPLATES = {
+  exam: [
+    { title: "Study {focus} for {subject} and make one page of notes", share: 0.4 },
+    { title: "Solve 10 practice questions on {focus}", share: 0.45 },
+    { title: "Go through today's mistakes on {focus}", share: 0.15 },
+  ],
+  fitness: [
+    { title: "Warm up and mobility before training", share: 0.15 },
+    { title: "{subject} session: {focus}", share: 0.65 },
+    { title: "Log today's {subject} session (time, distance or reps)", share: 0.2 },
+  ],
+  project: [
+    { title: "Write the next 3 concrete steps for {focus}", share: 0.15 },
+    { title: "Build {focus} for {subject}", share: 0.65 },
+    { title: "Test today's work on {focus} and list what to fix", share: 0.2 },
+  ],
+  career: [
+    { title: "{focus}: one focused session for {subject}", share: 0.6 },
+    { title: "Read 2 {subject} job posts and note the skills they ask for", share: 0.2 },
+    { title: "Add today's {focus} work to your portfolio notes", share: 0.2 },
+  ],
+  learning: [
+    { title: "Learn {focus}: one tutorial or chapter", share: 0.4 },
+    { title: "Practice {focus} in a small exercise", share: 0.45 },
+    { title: "Write 3 things you learned about {focus}", share: 0.15 },
+  ],
+  general: [
+    { title: "Work on {focus} for {subject}", share: 0.6 },
+    { title: "Do the smallest next step on {focus}", share: 0.25 },
+    { title: "Note today's progress on {subject} and plan tomorrow", share: 0.15 },
+  ],
+};
+
+// Words at the start of a title or topic that say nothing about the subject.
+const LEADING_FILLER =
+  /^(?:(?:i\s+want\s+to|to|be|become|becoming|learn|learning|study|master|get|getting|land|crack|clear|pass|build|make|do|finish|complete|achieve|improve|start|know|understand|practice|practise|run|a|an|the|my|first|good|better)\s+)+/i;
+
+const tidy = (text) => {
+  const cleaned = text.replace(/\s+/g, " ").trim().replace(LEADING_FILLER, "").replace(/[.!]+$/, "").trim();
+  return cleaned ? cleaned[0].toUpperCase() + cleaned.slice(1) : "";
+};
+
+// What the goal is about: "Become a Robotics Engineer" -> "Robotics Engineer".
+export const goalSubject = (goal) => tidy(goal.title) || goal.title;
+
+// Short topics from "what does success look like":
+// "Know ROS 2 and Python, build 2 robot projects" -> ["ROS 2", "Python", "2 robot projects"]
+export const goalTopics = (goal) => {
+  let text = goal.description || "";
+  // "Get a robotics job: know ROS 2 and Python" -> the part after the colon
+  // lists the real topics; the part before is a summary.
+  const colon = text.indexOf(":");
+  if (colon > 0 && text.slice(colon + 1).trim().length > 3) text = text.slice(colon + 1);
+  const seen = new Set();
+  return text
+    .split(/[,;\n•]|\band\b|\.\s/i)
+    .map(tidy)
+    .filter((t) => t.length >= 2 && t.length <= 50 && t.split(" ").length <= 6)
+    .filter((t) => {
+      const key = t.toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 8);
+};
+
+// The description topics that belong to phase `phaseNumber` of `phaseCount`.
+const topicsForPhase = (topics, phaseNumber, phaseCount) => {
+  if (!topics.length) return [];
+  const per = Math.ceil(topics.length / Math.max(1, phaseCount));
+  const slice = topics.slice((phaseNumber - 1) * per, phaseNumber * per);
+  return slice.length ? slice : topics.slice(-per);
+};
+
+const fill = (template, values) =>
+  template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
+
 // totalDays: how many days the user has until the deadline.
 export const templateRoadmap = (goal, totalDays) => {
+  const domain = findDomain(goal);
+  if (domain) {
+    const share = 1 / domain.phases.length;
+    return domain.phases.map((phase, i) => ({
+      phase: i + 1,
+      title: phase.title,
+      description: phase.description,
+      focus: phase.topics.map((tp) => tp.name),
+      durationDays: Math.max(3, Math.round(totalDays * share)),
+    }));
+  }
+
   const type = detectGoalType(goal);
   const { phases, weights } = GOAL_TYPES[type];
+  // For fitness goals the description is a target ("under 2 hours"), not a topic.
+  const topics = type === "fitness" ? [] : goalTopics(goal);
+  const subject = goalSubject(goal);
 
-  return phases.map((phase, i) => ({
-    phase: i + 1,
-    title: phase.title,
-    description: phase.description,
-    focus: phase.focus,
-    durationDays: Math.max(3, Math.round(totalDays * weights[i])),
-  }));
+  return phases.map((phase, i) => {
+    const own = topicsForPhase(topics, i + 1, phases.length);
+    return {
+      phase: i + 1,
+      title: phase.title,
+      description: `${phase.description} Goal: ${subject}.`,
+      // The goal's own topics first, then one general focus for this phase.
+      focus: [...own, phase.focus[0]].slice(0, 5),
+      durationDays: Math.max(3, Math.round(totalDays * weights[i])),
+    };
+  });
 };
 
-// context: { dayInPhase, yesterdayCompletion (0-100 or null) }
-export const templateDailyMission = (goal, phase, context = {}) => {
-  const type = detectGoalType(goal);
-  const { dayInPhase = 0, yesterdayCompletion = null } = context;
+// A task skipped or missed on 2 days comes back smaller.
+const smallerVersion = (task) => ({
+  title: `First step only: ${task.title.replace(/^First step only:\s*/i, "")}`,
+  minutes: Math.max(10, Math.min(20, Math.round((task.minutes || 30) / 2))),
+  carryCount: (task.carryCount || 0) + 1,
+  skipCount: 0,
+});
 
-  const focusList = phase.focus?.length ? phase.focus : [phase.title];
-  // Rotate through the phase's focus topics, one per day.
+// Unfinished tasks from yesterday come back first.
+// `yesterday`: [{ title, minutes, status, carryCount, skipCount }]
+export const carryOver = (yesterday = []) =>
+  yesterday
+    .filter((t) => t.status !== "done")
+    .slice(0, 2)
+    .map((t) => {
+      // Counts every day the task was skipped or left untouched
+      // (moving it to tomorrow on purpose doesn't count).
+      const skipCount = (t.skipCount || 0) + (t.status === "moved" ? 0 : 1);
+      if (skipCount >= 2) return smallerVersion(t);
+      return {
+        title: t.title,
+        minutes: t.minutes || 30,
+        carryCount: (t.carryCount || 0) + 1,
+        skipCount,
+      };
+    });
+
+// Keep the total within the daily budget.
+export const fitToBudget = (tasks, budgetMinutes) => {
+  const total = tasks.reduce((sum, t) => sum + t.minutes, 0);
+  if (total <= budgetMinutes) return tasks;
+  const scale = budgetMinutes / total;
+  return tasks.map((t) => ({ ...t, minutes: Math.max(5, Math.round((t.minutes * scale) / 5) * 5) }));
+};
+
+// One goal's tasks for today, without any API.
+// ctx: { phase, phaseCount, dayInPhase, yesterday: [tasks] }
+export const templateGoalTasks = (goal, ctx = {}) => {
+  const { phase, phaseCount = 4, dayInPhase = 0, yesterday = [] } = ctx;
+  const type = detectGoalType(goal);
+  const subject = goalSubject(goal);
+  const budget = Math.round((goal.estimatedDailyHours || 2) * 60);
+  const domain = findDomain(goal);
+
+  // Today's topic: the goal's own topics for this phase, else the phase focus.
+  // With a known domain, the phase's own topics are the curriculum.
+  const topics = type === "fitness" || domain ? [] : goalTopics(goal);
+  const phaseTopics = topicsForPhase(topics, phase?.phaseNumber || 1, phaseCount);
+  const focusList = [...new Set([...phaseTopics, ...(phase?.focus || [])])];
+  if (!focusList.length) focusList.push(subject);
   const focus = focusList[dayInPhase % focusList.length];
 
-  let minutesBudget = Math.round((goal.estimatedDailyHours || 2) * 60);
+  const carried = carryOver(yesterday);
+  const carriedMinutes = carried.reduce((sum, t) => sum + t.minutes, 0);
+  const freshBudget = Math.max(30, budget - carriedMinutes);
 
-  // Every 7th day of a phase is a lighter review day to avoid burnout.
-  if (dayInPhase > 0 && (dayInPhase + 1) % 7 === 0) {
-    return {
-      title: `Review day: ${phase.title}`,
-      tasks: [
-        { title: `Review everything from this week on ${phase.title}`, reason: "Spaced review makes the week's work stick.", minutes: Math.round(minutesBudget * 0.5) },
-        { title: "Plan next week's priorities", reason: "Start next week knowing exactly what to do.", minutes: 20 },
-      ],
-    };
-  }
-
-  const tasks = [];
-
-  // Adapt: if yesterday went badly, lighten today and add a catch-up task.
-  if (yesterdayCompletion !== null && yesterdayCompletion < 50) {
-    minutesBudget = Math.round(minutesBudget * 0.75);
-    tasks.push({
-      title: "Catch up: finish one unfinished task from yesterday",
-      reason: "Yesterday's mission was below 50%. A lighter day helps you get back on track.",
-      minutes: 20,
-    });
-  }
-
-  for (const template of TASK_TEMPLATES[type]) {
-    tasks.push({
-      title: template.title.replace("{focus}", focus),
-      reason: template.reason,
-      minutes: Math.max(10, Math.round(minutesBudget * template.share)),
-    });
-  }
+  // 2-4 tasks in total: carried ones first, then fresh ones.
+  const freshCount = Math.max(2 - carried.length, Math.min(3, 4 - carried.length));
+  const carriedTitles = new Set(carried.map((t) => t.title.toLowerCase()));
+  // A known domain (robotics, SQL, a language...) gives concrete tasks per topic.
+  const templates = domain
+    ? DOMAIN_TASKS[domain.kind].map((d) => ({ title: d.title(findTopic(domain, focus), domain), share: d.share }))
+    : TASK_TEMPLATES[type].map((d) => ({ title: fill(d.title, { focus, subject }), share: d.share }));
+  const fresh = templates
+    .map((t) => ({
+      title: t.title,
+      minutes: Math.max(10, Math.round((freshBudget * t.share) / 5) * 5),
+    }))
+    .filter((t) => !carriedTitles.has(t.title.toLowerCase()))
+    .slice(0, freshCount);
 
   return {
-    title: `${phase.title}: ${focus}`,
-    tasks,
+    title: `${phase?.title || "Today"}: ${focus}`,
+    tasks: fitToBudget([...carried, ...fresh], budget),
   };
 };
+
+// Kept for older callers: same shape as before ({ title, tasks }).
+export const templateDailyMission = (goal, phase, context = {}) =>
+  templateGoalTasks(goal, { ...context, phase });
 
 // ---------------------------------------------------------------------------
 // Coach: picks an "intent" from keywords, then answers with real user data.
@@ -242,7 +348,9 @@ export const templateCoachReply = (snapshot, message) => {
         return `All ${today.total} tasks are done for today, ${name}. Use the extra time for a short review, or rest. Recovery is part of the plan.`;
       }
       if (pendingTasks.length === 0) {
-        return `You have no mission today yet. Open a goal and generate its roadmap, then your daily mission appears on the dashboard.`;
+        return goals.length
+          ? `Today's plan comes at 06:00. Open Today to make it now.`
+          : `You have no goals yet. Add one on the Goals page and your tasks appear on Today.`;
       }
       return `Here is your focus for today, in order:\n${formatList(
         pendingTasks.slice(0, 4).map((t) => `${t.title} (${t.minutes} min)`),
@@ -262,7 +370,7 @@ export const templateCoachReply = (snapshot, message) => {
       if (pendingTasks.length) {
         lines.push(`Do only this next: "${pendingTasks[0].title}". Set a 25-minute timer and silence your phone.`);
       }
-      lines.push("Tomorrow's mission automatically gets lighter if today ends below 50%.");
+      lines.push("Unfinished tasks come back tomorrow, and a task you skip twice gets split into a smaller first step.");
       return lines.join(" ");
     }
 
@@ -279,7 +387,7 @@ export const templateCoachReply = (snapshot, message) => {
       const best = [...habits].sort((a, b) => b.streak - a.streak)[0];
       const notDone = habits.filter((h) => !h.doneToday).map((h) => h.name);
       return [
-        `Your strongest habit is "${best.name}" with a ${best.streak}-day streak.`,
+        `Your strongest habit is "${best.name}" with a ${best.streak}-${best.streakUnit || "day"} streak.`,
         notDone.length ? `Still open today: ${notDone.join(", ")}.` : "Every habit is done for today. Nice.",
         "Tip: attach a weak habit to a strong one (\"after X, I do Y\").",
       ].join(" ");
@@ -312,9 +420,16 @@ export const templateCoachReply = (snapshot, message) => {
     default: {
       const lines = [`Status report for ${name}:`];
       lines.push(`• Today: ${today.done}/${today.total} tasks done (${today.percentage}%).`);
-      lines.push(`• Streak: ${streak} day${streak === 1 ? "" : "s"}.`);
+      lines.push(`• Streak: ${streak} day${streak === 1 ? "" : "s"} (any task or habit done counts).`);
       if (goals.length) lines.push(`• Active goals: ${goals.map((g) => `${g.title} ${g.progress}%`).join(", ")}.`);
-      if (habits.length) lines.push(`• Habits done today: ${habits.filter((h) => h.doneToday).length}/${habits.length}.`);
+      if (habits.length) {
+        // Slipping: tracked for 4+ days and done on less than half the days it should be.
+        const missed = habits.filter(
+          (h) => (h.daysTracked ?? 7) >= 4 && h.doneLast7 < 0.5 * (h.daysTracked ?? 7) * ((h.targetPerWeek || 7) / 7),
+        );
+        lines.push(`• Habits today: ${habits.filter((h) => h.doneToday).length}/${habits.length} done.`);
+        if (missed.length) lines.push(`• Slipping: ${missed.map((h) => `${h.name} (${h.doneLast7} of the last 7 days)`).join(", ")}.`);
+      }
       lines.push("Ask me \"what should I do today?\" for a focused plan.");
       return lines.join("\n");
     }

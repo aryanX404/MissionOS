@@ -59,3 +59,5 @@ export const generateCoachReply = (snapshot, message, history) =>
     () => openaiCoachReply(snapshot, message, history),
     () => templateCoachReply(snapshot, message),
   );
+
+// The daily plan itself is made by server/ai/index.js (Gemini or offline).

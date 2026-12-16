@@ -1,58 +1,32 @@
 import styles from "./Workflow.module.css";
+import page from "../../Landing.module.css";
 
 const steps = [
-  {
-    number: "01",
-    title: "Describe Goals",
-    description:
-      "Tell MissionOS what you want to achieve in life, career, fitness, finance or any personal mission.",
-  },
-  {
-    number: "02",
-    title: "AI Planning",
-    description:
-      "MissionOS creates a roadmap, breaks long-term goals into daily missions and suggests priorities.",
-  },
-  {
-    number: "03",
-    title: "Execute",
-    description:
-      "Complete your daily tasks, habits and missions while MissionOS tracks your progress automatically.",
-  },
-  {
-    number: "04",
-    title: "Review & Improve",
-    description:
-      "Every day the AI reviews your performance, identifies weak points and adjusts your plan.",
-  },
+  { title: "Add a goal", text: "A career, an exam, a race or a language, with a deadline and the hours you have each day." },
+  { title: "Get today's plan", text: "At 6 AM MissionOS writes 2–4 specific tasks for each goal, from its roadmap." },
+  { title: "Tick, skip or add", text: "Do what you can. Skip what doesn't fit today, or add your own tasks." },
+  { title: "It adapts", text: "Missed tasks come back smaller; the plan adapts to what you did." },
 ];
 
-const Workflow = () => {
-  return (
-    <section className={styles.workflow}>
-      <div className={styles.header}>
-        <p className={styles.badge}>WORKFLOW</p>
+const Workflow = () => (
+  <section className={`${page.section} ${styles.workflow}`} aria-labelledby="how-it-works">
+    <div className={page.container}>
+      <h2 id="how-it-works" className={page.sectionTitle}>
+        How MissionOS works
+      </h2>
+      <p className={page.sectionIntro}>A short daily loop: plan, do, adjust.</p>
 
-        <h2>How MissionOS Works</h2>
-
-        <p className={styles.subtitle}>
-          A continuous loop of planning, execution and improvement.
-        </p>
-      </div>
-
-      <div className={styles.grid}>
-        {steps.map((step) => (
-          <div key={step.number} className={styles.card}>
-            <span className={styles.number}>{step.number}</span>
-
-            <h3>{step.title}</h3>
-
-            <p>{step.description}</p>
-          </div>
+      <ol className={styles.grid}>
+        {steps.map((step, i) => (
+          <li key={step.title} className={styles.step}>
+            <span className={`num ${styles.number}`}>{String(i + 1).padStart(2, "0")}</span>
+            <h3 className={styles.title}>{step.title}</h3>
+            <p className={styles.text}>{step.text}</p>
+          </li>
         ))}
-      </div>
-    </section>
-  );
-};
+      </ol>
+    </div>
+  </section>
+);
 
 export default Workflow;

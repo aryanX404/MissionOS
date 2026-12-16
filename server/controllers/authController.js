@@ -154,9 +154,10 @@ export const getMe = async (req, res) => {
     res.json({ user: req.user.toPublic() });
 };
 
-// PATCH /api/auth/profile  { name, focusAreas, currency, monthlyBudget }
+// PATCH /api/auth/profile  { name, focusAreas, currency, monthlyBudget, middayCheckIn }
 export const updateProfile = async (req, res) => {
-    const updates = pick(req.body, ["name", "focusAreas", "currency", "monthlyBudget"]);
+    const updates = pick(req.body, ["name", "focusAreas", "currency", "monthlyBudget", "middayCheckIn"]);
+    if (updates.middayCheckIn !== undefined) updates.middayCheckIn = updates.middayCheckIn === true;
 
     if (updates.name !== undefined && !updates.name.trim()) {
         throw httpError(400, "Name can't be empty.");

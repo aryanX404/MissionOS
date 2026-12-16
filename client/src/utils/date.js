@@ -30,3 +30,10 @@ export const toInputDate = (value) => (value ? toDayKey(new Date(value)) : "");
 
 export const shortWeekday = (key) =>
   fromDayKey(key).toLocaleDateString("en-GB", { weekday: "short" }).slice(0, 2);
+
+// "2026-12-14" + 1 -> "2026-12-15"
+export const addDays = (key, days) => {
+  const date = fromDayKey(key);
+  date.setDate(date.getDate() + days);
+  return toDayKey(date);
+};

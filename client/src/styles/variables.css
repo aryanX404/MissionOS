@@ -1,92 +1,164 @@
+/* ==========================================================================
+   MissionOS colours and type.
+   Every colour in the app comes from here. Light is the default;
+   [data-theme="dark"] on <html> switches to dark (set by index.html + useTheme).
+   Older token names at the bottom point at the new ones, so older modules
+   keep working.
+   ========================================================================== */
+
 :root {
-  /* ==========================
-      GRAPHITE & COBALT
-      Light surfaces, graphite ink, one cobalt accent.
-      Older token names are kept so every module keeps working.
-  ========================== */
+  color-scheme: light;
 
   /* Surfaces */
-  --bg-primary: #f4f5f7;      /* app background (dot grid sits on this) */
-  --bg-secondary: #ffffff;
-  --bg-card: #ffffff;
-  --bg-hover: #eef0f3;
-  --bg-sunken: #fbfbfc;        /* inputs, text areas */
-  --bg-ink: #0e1116;           /* black cards, active pills */
-  --bg-ink-2: #1d2230;
-  --dot-grid: #d5d8de;
-
-  /* Cobalt ramp (the old green-* names now point here) */
-  --cobalt-50: #eef1ff;
-  --cobalt-100: #c9d3ff;
-  --cobalt-200: #9db0ff;
-  --cobalt-300: #6f87ff;
-  --cobalt-500: #2b4cff;
-  --cobalt-600: #1a33c4;
-  --cobalt-700: #13258f;
-
-  --green-100: var(--cobalt-50);
-  --green-200: var(--cobalt-100);
-  --green-300: var(--cobalt-200);
-  --green-400: var(--cobalt-300);
-  --green-500: var(--cobalt-500);
-  --green-600: var(--cobalt-600);
-  --green-700: var(--cobalt-600);
-  --green-800: var(--cobalt-700);
-  --green-900: var(--cobalt-700);
-
-  --accent: var(--cobalt-500);
-  --accent-hover: var(--cobalt-600);
-  --accent-soft: var(--cobalt-50);
-  --accent-ink: #1f2a6b;       /* text on accent-soft */
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;        /* hover, subtle fills, tracks */
+  --surface-3: #e6e9ee;        /* pressed, empty progress */
+  --overlay: rgba(14, 17, 22, 0.45);
 
   /* Text */
-  --text-primary: #0e1116;
-  --text-secondary: #4a5160;
-  --text-muted: #5b6170;       /* 5.9:1 on white, still AA */
-  --text-faint: #8a90a0;       /* decorative only */
-  --text-on-ink: #ffffff;
-  --text-on-ink-2: #c4c8d2;
+  --text: #0e1116;
+  --text-muted: #555c6b;       /* 6.6:1 on white */
+  --text-faint: #6b7280;       /* placeholders, 4.8:1 on white */
 
-  /* Status (each ships with a label, never color alone) */
+  /* Lines */
+  --border: #e2e5ea;
+  --border-strong: #c7ccd4;
+
+  /* Accent (MissionOS blue) */
+  --accent: #2b4cff;
+  --accent-hover: #1a33c4;
+  --accent-text: #2440e0;      /* blue text on surfaces, 6:1 */
+  --accent-soft: #eef1ff;      /* tinted background */
+  --on-accent: #ffffff;        /* text on an accent background */
+
+  /* Status (always paired with a word, never colour alone) */
   --success: #13723a;
   --success-soft: #e3f6ea;
   --warning: #8a5a00;
   --warning-soft: #fff3d6;
   --danger: #b3330a;
   --danger-soft: #ffe8e0;
+  --danger-border: #f5c9b8;
   --streak: #c2410c;
+  --streak-soft: #fff1e6;
 
-  /* Borders */
-  --border: #e3e5ea;
-  --border-light: #d5d8de;
-  --border-strong: #c4c8d2;
+  /* Inverted block (tooltips) */
+  --inverse: #0e1116;
+  --on-inverse: #ffffff;
+  --on-inverse-muted: #c4c8d2;
 
-  /* "Glow" tokens are now quiet cobalt tints and shadows */
-  --glow-soft: rgba(43, 76, 255, 0.1);
-  --glow-medium: rgba(43, 76, 255, 0.18);
-  --glow-strong: rgba(43, 76, 255, 0.3);
+  --focus-ring: #2b4cff;
   --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04);
-  --shadow-pop: 0 20px 50px -20px rgba(14, 17, 22, 0.25);
+  --shadow-pop: 0 16px 40px -16px rgba(14, 17, 22, 0.3);
+  --grid-dot: rgba(14, 17, 22, 0.05);
 
-  /* Radius */
+  /* Type: one family (Inter); mono only for small numbers */
+  --font-heading: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Spacing scale: 4 / 8 / 12 / 16 / 24 / 32 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Layout */
+  --sidebar-width: 220px;
+  --content-max: 960px;
+  --header-height: 56px;
+  --bottom-nav-height: 64px;
+
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-pill: 999px;
+  --transition: 0.18s ease;
 
-  /* Spacing */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
+  /* ---- Older names, kept so older modules keep working ---- */
+  --bg-primary: var(--bg);
+  --bg-secondary: var(--surface);
+  --bg-card: var(--surface);
+  --bg-hover: var(--surface-2);
+  --bg-sunken: var(--surface-2);
+  --bg-ink: var(--inverse);
+  --bg-ink-2: var(--surface-3);
+  --dot-grid: var(--grid-dot);
+  --text-primary: var(--text);
+  --text-secondary: var(--text-muted);
+  --text-on-ink: var(--on-inverse);
+  --text-on-ink-2: var(--on-inverse-muted);
+  --border-light: var(--border-strong);
+  --glow-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --glow-medium: color-mix(in srgb, var(--accent) 22%, transparent);
+  --glow-strong: color-mix(in srgb, var(--accent) 32%, transparent);
+  --accent-ink: var(--accent-text);
+  --cobalt-50: var(--accent-soft);
+  --cobalt-100: color-mix(in srgb, var(--accent) 25%, var(--surface));
+  --cobalt-200: color-mix(in srgb, var(--accent) 45%, var(--surface));
+  --cobalt-300: color-mix(in srgb, var(--accent) 70%, var(--surface));
+  --cobalt-500: var(--accent);
+  --cobalt-600: var(--accent-hover);
+  --cobalt-700: var(--accent-hover);
+  --green-100: var(--cobalt-50);
+  --green-200: var(--cobalt-100);
+  --green-300: var(--cobalt-200);
+  --green-400: var(--cobalt-300);
+  --green-500: var(--accent);
+  --green-600: var(--accent-hover);
+  --green-700: var(--accent-hover);
+  --green-800: var(--accent-hover);
+  --green-900: var(--accent-hover);
+  --space-xs: var(--space-1);
+  --space-sm: var(--space-2);
+  --space-md: var(--space-4);
+  --space-lg: var(--space-5);
+  --space-xl: var(--space-6);
   --space-2xl: 48px;
-  --space-3xl: 72px;
+  --space-3xl: 64px;
+}
 
-  --transition: 0.2s ease;
+[data-theme="dark"] {
+  color-scheme: dark;
 
-  /* Fonts */
-  --font-heading: "Sora", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --bg: #0d1015;
+  --surface: #161a21;
+  --surface-2: #1e232c;
+  --surface-3: #2a303b;
+  --overlay: rgba(0, 0, 0, 0.6);
+
+  --text: #eef0f4;
+  --text-muted: #a3aab8;       /* 7.4:1 on --surface */
+  --text-faint: #8a91a0;       /* 5:1 on --surface */
+
+  --border: #2a303b;
+  --border-strong: #3d4452;
+
+  --accent: #4d6bff;
+  --accent-hover: #6b84ff;
+  --accent-text: #8fa2ff;      /* 7:1 on --surface */
+  --accent-soft: #1c2346;
+  --on-accent: #ffffff;        /* 4.6:1 on --accent */
+
+  --success: #5fd08a;
+  --success-soft: #12301f;
+  --warning: #f0c060;
+  --warning-soft: #33280f;
+  --danger: #ff8a6a;
+  --danger-soft: #3a1c14;
+  --danger-border: #5a2a1e;
+  --streak: #ff9a5c;
+  --streak-soft: #3a2414;
+
+  --inverse: #eef0f4;
+  --on-inverse: #0e1116;
+  --on-inverse-muted: #3d4452;
+
+  --focus-ring: #8fa2ff;
+  --shadow-card: none;
+  --shadow-pop: 0 16px 40px -16px rgba(0, 0, 0, 0.7);
+  --grid-dot: rgba(255, 255, 255, 0.035);
 }

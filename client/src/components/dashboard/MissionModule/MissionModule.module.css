@@ -4,10 +4,10 @@
   flex-direction: column;
   gap: 18px;
   background: var(--bg-ink);
-  color: #fff;
+  color: var(--on-inverse);
   border-radius: var(--radius-md);
   padding: 20px;
-  --progress-track: #333947; /* ProgressBar track on black */
+  --progress-track: var(--surface-3); /* ProgressBar track on black */
 }
 
 .section {
@@ -26,7 +26,7 @@
 
 .section h2 {
   margin: 0;
-  color: #fff;
+  color: var(--on-inverse);
   font-size: 1.5rem;
   line-height: 1.2;
 }
@@ -43,7 +43,7 @@
   height: 10px;
   border-radius: 999px;
   overflow: hidden;
-  background: #333947;
+  background: var(--surface-3);
 }
 
 .progressFill {
@@ -62,7 +62,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #fff;
+  color: var(--on-inverse);
 }
 
 .completed {
@@ -88,7 +88,7 @@
 
 .stat h3 {
   margin: 0;
-  color: #fff;
+  color: var(--on-inverse);
   font-family: var(--font-heading);
   font-size: 1.4rem;
   font-variant-numeric: tabular-nums;
@@ -99,7 +99,7 @@
   color: var(--text-on-ink-2);
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.02em;
 }
 
@@ -107,7 +107,7 @@
   min-height: 48px;
   border: 0;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-inverse);
   padding: 12px 14px;
   border-radius: 10px;
   cursor: pointer;

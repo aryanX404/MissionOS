@@ -1,9 +1,12 @@
 // Business logic for roadmaps and daily missions.
 // Controllers stay thin; the "how" lives here.
 
+import Goal from "../models/Goal.js";
 import Roadmap from "../models/Roadmap.js";
 import DailyMission from "../models/DailyMission.js";
-import { generateRoadmap, generateDailyMission } from "./ai/planner.js";
+import { generateRoadmap, generateDailyMission, getAIStatus } from "./ai/planner.js";
+import { templateRoadmap, KNOWN_TEMPLATE_TITLES } from "./ai/templatePlanner.js";
+import { computeProgress, syncGoalProgress, targetForPhase } from "./progressService.js";
 import { addDays, daysBetween, toDayKey } from "../utils/date.js";
 
 const DEFAULT_PLAN_DAYS = 90;
@@ -12,13 +15,6 @@ const DEFAULT_PLAN_DAYS = 90;
 const planLength = (goal, startDay) => {
   if (!goal.deadline) return DEFAULT_PLAN_DAYS;
   return Math.max(14, daysBetween(startDay, toDayKey(goal.deadline)));
-};
-
-// Mark phases completed / active / pending based on the calendar.
-const phaseStatusFor = (phase, day) => {
-  if (day > phase.endDate) return "completed";
-  if (day >= phase.startDate) return "active";
-  return "pending";
 };
 
 // Create (or replace) a goal's roadmap, starting on `startDay`.
@@ -47,6 +43,7 @@ export const buildRoadmap = async (goal, startDay) => {
       description: p.description,
       focus: p.focus,
       durationDays: p.durationDays,
+      targetTasks: targetForPhase({ durationDays: p.durationDays }),
       startDate,
       endDate,
       status: i === 0 ? "active" : "pending",
@@ -55,49 +52,71 @@ export const buildRoadmap = async (goal, startDay) => {
 
   const roadmap = await Roadmap.insertMany(docs);
 
-  // If the user has no milestones yet, turn each phase into one,
-  // so goal progress moves as phases get checked off.
-  if (goal.milestones.length === 0) {
-    roadmap.forEach((phase) => {
-      goal.milestones.push({
-        title: `Phase ${phase.phaseNumber}: ${phase.title}`,
-        dueDate: new Date(`${phase.endDate}T12:00:00Z`),
-      });
-    });
-  }
-
   goal.roadmapGenerated = true;
-  goal.currentPhase = 1;
   goal.lastAIGeneratedAt = new Date();
-  goal.syncProgress();
   await goal.save();
+
+  // Progress comes from completed tasks spread over the new phases.
+  const synced = await syncGoalProgress(goal._id);
+  goal.tasksDone = synced.tasksDone;
+  goal.progress = synced.progress;
 
   return { roadmap, source };
 };
 
-// Find the phase that covers `day` (or the last one if the plan is over),
-// and refresh phase statuses + goal.currentPhase while we're at it.
+// The goal's current phase, by work done (see services/progressService.js).
+// Roadmaps made by an older version of the offline planner (e.g. the
+// software-project phases for "Become a Robotics Engineer") are refreshed in
+// place first: same dates and statuses, goal-specific titles and topics.
 export const currentPhaseFor = async (goal, day) => {
-  const phases = await Roadmap.find({ goal: goal._id }).sort({ order: 1 });
+  let phases = await Roadmap.find({ goal: goal._id }).sort({ order: 1 });
   if (phases.length === 0) return null;
 
-  for (const phase of phases) {
-    const status = phaseStatusFor(phase, day);
-    if (phase.status !== status) {
-      phase.status = status;
-      await phase.save();
-    }
+  if (await refreshStaleRoadmap(goal, phases, day)) {
+    phases = await Roadmap.find({ goal: goal._id }).sort({ order: 1 });
   }
 
-  const current =
-    phases.find((p) => p.status === "active") || phases[phases.length - 1];
-
-  if (goal.currentPhase !== current.phaseNumber) {
-    goal.currentPhase = current.phaseNumber;
-    await goal.save();
+  if (goal.tasksDone == null) {
+    const synced = await syncGoalProgress(goal._id);
+    goal.tasksDone = synced.tasksDone;
   }
 
-  return current;
+  const { currentIndex } = computeProgress(phases, goal.tasksDone || 0);
+  return phases[currentIndex];
+};
+
+// Run once at startup: give old template roadmaps their goal-specific phases
+// now, instead of waiting for the next plan. Returns how many were updated.
+export const refreshStaleRoadmaps = async () => {
+  const goals = await Goal.find({ status: "active", roadmapGenerated: true });
+  let count = 0;
+  for (const goal of goals) {
+    const phases = await Roadmap.find({ goal: goal._id }).sort({ order: 1 });
+    if (await refreshStaleRoadmap(goal, phases, toDayKey())) count += 1;
+  }
+  return count;
+};
+
+// True when the roadmap still has the phases of a goal type the offline
+// planner no longer picks for this goal.
+const refreshStaleRoadmap = async (goal, phases, day) => {
+  if (getAIStatus().provider === "openai") return false;
+  const titles = phases.map((p) => p.title).join("|");
+  if (!KNOWN_TEMPLATE_TITLES.has(titles)) return false;
+
+  const fresh = templateRoadmap(goal, planLength(goal, day));
+  if (fresh.map((p) => p.title).join("|") === titles) return false;
+
+  const count = Math.min(fresh.length, phases.length);
+  await Roadmap.bulkWrite(
+    phases.slice(0, count).map((phase, i) => ({
+      updateOne: {
+        filter: { _id: phase._id },
+        update: { $set: { title: fresh[i].title, description: fresh[i].description, focus: fresh[i].focus } },
+      },
+    })),
+  );
+  return true;
 };
 
 // Return the goal's mission for `day`, generating it on first request.
