@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { STORAGE_KEYS } from "../../../utils/storage";
-import styles from "./Signup.module.css";
+import styles from "../Auth.module.css";
+import ui from "../../../components/ui/ui.module.css";
 import CyberButton from "../../../components/ui/CyberButton";
 import { signup } from "../../../services/authService";
 
@@ -57,71 +58,89 @@ const Signup = () => {
   return (
     <div className={styles.container}>
       <div className={styles.card}>
-        <p className={styles.badge}>MISSIONOS</p>
+        <Link to="/" className={styles.brand}>
+          MissionOS
+        </Link>
 
-        <h1>Create Account</h1>
+        <h1>Create account</h1>
 
-        <p className={styles.subtitle}>Start your journey with MissionOS.</p>
+        <p className={styles.subtitle}>Next, you'll add your first goals.</p>
 
         <form className={styles.form} onSubmit={handleSubmit}>
-          <div className={styles.field}>
-            <label>Full Name</label>
+          <div className={ui.field}>
+            <label className={ui.label} htmlFor="name">Full name</label>
 
             <input
+              id="name"
+              className={ui.input}
               type="text"
               name="name"
+              autoComplete="name"
+              required
               placeholder="Enter your name"
               value={formData.name}
               onChange={handleChange}
             />
           </div>
 
-          <div className={styles.field}>
-            <label>Email</label>
+          <div className={ui.field}>
+            <label className={ui.label} htmlFor="email">Email</label>
 
             <input
+              id="email"
+              className={ui.input}
               type="email"
               name="email"
+              autoComplete="email"
+              required
               placeholder="Enter your email"
               value={formData.email}
               onChange={handleChange}
             />
           </div>
 
-          <div className={styles.field}>
-            <label>Password</label>
+          <div className={ui.field}>
+            <label className={ui.label} htmlFor="password">Password</label>
 
             <input
+              id="password"
+              className={ui.input}
               type="password"
               name="password"
+              autoComplete="new-password"
+              required
               placeholder="Create a password"
               value={formData.password}
               onChange={handleChange}
             />
           </div>
 
-          <div className={styles.field}>
-            <label>Confirm Password</label>
+          <div className={ui.field}>
+            <label className={ui.label} htmlFor="confirmPassword">Confirm password</label>
 
             <input
+              id="confirmPassword"
+              className={ui.input}
               type="password"
               name="confirmPassword"
+              autoComplete="new-password"
+              required
               placeholder="Confirm password"
               value={formData.confirmPassword}
               onChange={handleChange}
             />
           </div>
 
-          {error && <p className={styles.error}>{error}</p>}
+          {error && <p className={ui.error}>{error}</p>}
 
           <CyberButton type="submit" disabled={loading}>
-            {loading ? "Creating Account..." : "Create Account"}
+            {loading ? "Creating account..." : "Create account"}
           </CyberButton>
         </form>
 
         <p className={styles.footerText}>
           Already have an account?{" "}
-          <span onClick={() => navigate("/login")}>Login</span>
+          <Link to="/login">Log in</Link>
         </p>
       </div>
     </div>

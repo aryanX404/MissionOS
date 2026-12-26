@@ -9,18 +9,14 @@ const Welcome = ({ nextStep }) => {
 
             <div className={styles.card}>
 
-                <p className={styles.badge}>
-                    MISSION INITIALIZATION
-                </p>
-
                 <h1>Welcome to MissionOS</h1>
 
                 <p className={styles.description}>
-                    Let's configure your AI operating system.
+                    Four short steps: your name, your goals, your focus areas, and you're in.
                 </p>
 
                 <CyberButton onClick={nextStep}>
-                    Initialize MissionOS
+                    Start setup
                 </CyberButton>
 
             </div>

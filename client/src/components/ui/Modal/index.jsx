@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { X } from "lucide-react";
 import styles from "./Modal.module.css";
 
 // Generic modal: <Modal isOpen title="..." onClose={...}>content</Modal>
@@ -18,13 +19,16 @@ const Modal = ({ isOpen, title, onClose, children, width = 560 }) => {
       {/* stopPropagation: clicks inside the modal shouldn't close it */}
       <div
         className={styles.modal}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
         style={{ maxWidth: width }}
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className={styles.header}>
           <h2>{title}</h2>
           <button type="button" onClick={onClose} aria-label="Close">
-            ✕
+            <X size={18} />
           </button>
         </div>
 

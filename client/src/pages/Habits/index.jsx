@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, Pencil, Trash2 } from "lucide-react";
+import { Check, Flame, Pencil, Plus, Trash2 } from "lucide-react";
 import AppShell from "../../layouts/AppShell";
 import PageHeader from "../../components/ui/PageHeader";
 import Modal from "../../components/ui/Modal";
@@ -14,6 +14,7 @@ import {
   deleteHabit,
   toggleHabit,
 } from "../../services/habitService";
+import { XP_PER_HABIT } from "../../constants/xp";
 import { shortWeekday, formatDay } from "../../utils/date";
 
 const EMPTY_FORM = { name: "", description: "", targetPerWeek: 7 };
@@ -95,45 +96,41 @@ const Habits = () => {
     <AppShell>
       <PageHeader
         title="Habits"
-        subtitle="Small actions repeated daily. Tick a habit to keep its streak alive. You can also tick any day of the past week."
+        subtitle="Tick a habit to keep its streak alive. Missed one? You can tick any of the last seven days."
       >
         <button className={ui.btn} onClick={openCreate}>
-          + New Habit
+          <Plus size={16} /> New habit
         </button>
       </PageHeader>
 
       {error && <p className={ui.error}>{error}</p>}
 
-      <div className={`${ui.grid3} ${styles.stats}`}>
-        <div className={ui.card}>
-          <div className={ui.stat}>
-            <span className={ui.statValue}>
-              {doneToday}/{habits.length}
+      <div className={`${ui.stats} ${styles.stats}`}>
+        <div className={ui.stat}>
+          <span className={ui.statValue}>
+            {doneToday}/{habits.length}
+          </span>
+          <span className={ui.statLabel}>Done today</span>
+        </div>
+        <div className={ui.stat}>
+          <span className={`${ui.statValue} ${ui.streak}`}>
+              <Flame size={20} /> {bestStreak}
             </span>
-            <span className={ui.statLabel}>Done today</span>
-          </div>
+          <span className={ui.statLabel}>Best current streak</span>
         </div>
-        <div className={ui.card}>
-          <div className={ui.stat}>
-            <span className={ui.statValue}>🔥 {bestStreak}</span>
-            <span className={ui.statLabel}>Best current streak</span>
-          </div>
-        </div>
-        <div className={ui.card}>
-          <div className={ui.stat}>
-            <span className={ui.statValue}>+{doneToday * 5} XP</span>
-            <span className={ui.statLabel}>From habits today</span>
-          </div>
+        <div className={ui.stat}>
+          <span className={ui.statValue}>{doneToday * XP_PER_HABIT}</span>
+          <span className={ui.statLabel}>XP from habits today</span>
         </div>
       </div>
 
       {loading ? (
-        <p className={ui.loading}>LOADING HABITS...</p>
+        <p className={ui.loading}>Loading habits...</p>
       ) : habits.length === 0 ? (
         <div className={`${ui.card} ${ui.empty}`}>
           <p>No habits yet. Start with something tiny, like “Read 10 pages” or “Drink 2L of water”.</p>
           <button className={ui.btn} onClick={openCreate}>
-            + Create First Habit
+            Create habit
           </button>
         </div>
       ) : (
@@ -145,7 +142,7 @@ const Habits = () => {
                   <button
                     className={`${habit.doneToday ? ui.checked : ui.check} ${styles.bigCheck}`}
                     onClick={() => handleToggle(habit)}
-                    aria-label="Toggle today"
+                    aria-label={`${habit.name}: toggle today`}
                   >
                     {habit.doneToday && <Check size={18} strokeWidth={3} />}
                   </button>
@@ -172,6 +169,7 @@ const Habits = () => {
                     key={day}
                     className={done ? styles.dayDone : styles.day}
                     onClick={() => handleToggle(habit, day)}
+                    aria-pressed={done}
                     title={formatDay(day, { weekday: "long", day: "numeric", month: "short" })}
                   >
                     <span>{shortWeekday(day)}</span>
@@ -182,10 +180,10 @@ const Habits = () => {
               <div className={ui.stack} style={{ gap: 8 }}>
                 <div className={ui.spread}>
                   <span className={ui.muted}>
-                    This week: {habit.doneThisWeek}/{habit.targetPerWeek}
+                    {habit.doneThisWeek} of {habit.targetPerWeek} this week
                   </span>
-                  <span className={ui.muted}>
-                    🔥 {habit.streak} · best {habit.bestStreak}
+                  <span className={`${ui.muted} ${ui.streak}`}>
+                    <Flame size={14} data-off={habit.streak === 0} /> {habit.streak} now, best {habit.bestStreak}
                   </span>
                 </div>
                 <ProgressBar value={(habit.doneThisWeek / habit.targetPerWeek) * 100} height={6} />
@@ -195,7 +193,7 @@ const Habits = () => {
         </div>
       )}
 
-      <Modal isOpen={showForm} title={editing ? "Edit Habit" : "New Habit"} onClose={() => setShowForm(false)}>
+      <Modal isOpen={showForm} title={editing ? "Edit habit" : "New habit"} onClose={() => setShowForm(false)}>
         <form className={ui.form} onSubmit={handleSubmit}>
           <div className={ui.field}>
             <label className={ui.label}>Name *</label>
@@ -231,14 +229,14 @@ const Habits = () => {
           </div>
 
           <button className={ui.btn} type="submit" disabled={!form.name.trim()}>
-            {editing ? "Save Changes" : "Create Habit"}
+            {editing ? "Save changes" : "Create habit"}
           </button>
         </form>
       </Modal>
 
       <ConfirmModal
         isOpen={Boolean(toDelete)}
-        title="Delete Habit"
+        title="Delete habit?"
         message={`Delete "${toDelete?.name}" and its whole history?`}
         confirmText="Delete"
         onConfirm={handleDelete}

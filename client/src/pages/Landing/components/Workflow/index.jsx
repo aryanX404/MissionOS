@@ -2,57 +2,37 @@ import styles from "./Workflow.module.css";
 
 const steps = [
   {
-    number: "01",
-    title: "Describe Goals",
-    description:
-      "Tell MissionOS what you want to achieve in life, career, fitness, finance or any personal mission.",
+    title: "Describe the goal",
+    description: "Give it a title, a deadline and the hours you can spend each day.",
   },
   {
-    number: "02",
-    title: "AI Planning",
-    description:
-      "MissionOS creates a roadmap, breaks long-term goals into daily missions and suggests priorities.",
+    title: "Get a roadmap",
+    description: "MissionOS splits the goal into phases with dates, and adds a milestone for each one.",
   },
   {
-    number: "03",
-    title: "Execute",
-    description:
-      "Complete your daily tasks, habits and missions while MissionOS tracks your progress automatically.",
+    title: "Do today's mission",
+    description: "Each day you get a few timed tasks. Tick them off, swap them, or add your own.",
   },
   {
-    number: "04",
-    title: "Review & Improve",
-    description:
-      "Every day the AI reviews your performance, identifies weak points and adjusts your plan.",
+    title: "Review and adjust",
+    description: "Analytics and the coach show where you're falling behind, so you can change the plan.",
   },
 ];
 
-const Workflow = () => {
-  return (
-    <section className={styles.workflow}>
-      <div className={styles.header}>
-        <p className={styles.badge}>WORKFLOW</p>
+const Workflow = () => (
+  <section id="workflow" className={styles.workflow}>
+    <h2>How MissionOS works</h2>
 
-        <h2>How MissionOS Works</h2>
-
-        <p className={styles.subtitle}>
-          A continuous loop of planning, execution and improvement.
-        </p>
-      </div>
-
-      <div className={styles.grid}>
-        {steps.map((step) => (
-          <div key={step.number} className={styles.card}>
-            <span className={styles.number}>{step.number}</span>
-
-            <h3>{step.title}</h3>
-
-            <p>{step.description}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-};
+    <ol className={styles.steps}>
+      {steps.map((step, i) => (
+        <li key={step.title}>
+          <span className={styles.number}>{i + 1}</span>
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+);
 
 export default Workflow;

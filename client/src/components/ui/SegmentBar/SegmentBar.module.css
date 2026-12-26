@@ -1,0 +1,18 @@
+.bar {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+}
+
+.open,
+.done {
+  flex: 1;
+  min-width: 2px;
+  background: var(--border-light);
+  transform: skewX(-20deg);
+  transition: background 0.3s ease;
+}
+
+.done {
+  background: var(--accent);
+}

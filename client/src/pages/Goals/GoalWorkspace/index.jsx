@@ -1,6 +1,7 @@
 import styles from "./GoalWorkspace.module.css";
-import { useState, useEffect, useRef } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useParams, useNavigate } from "react-router-dom";
+import { ChevronLeft, Pencil, Trash2 } from "lucide-react";
 import AppShell from "../../../layouts/AppShell";
 import GoalOverview from "./components/GoalOverview";
 import MilestoneSection from "./components/MilestoneSection";
@@ -12,7 +13,7 @@ import ConfirmModal from "../../../components/ui/ConfirmModal";
 import ui from "../../../components/ui/ui.module.css";
 import useAIStatus from "../../../hooks/useAIStatus";
 import { getCategory } from "../../../constants/goals";
-import { formatDate, todayKey } from "../../../utils/date";
+import { todayKey } from "../../../utils/date";
 import {
   getGoalById,
   updateGoal,
@@ -26,7 +27,6 @@ const GoalWorkspace = () => {
   const { goalId } = useParams();
   const navigate = useNavigate();
   const aiStatus = useAIStatus();
-  const milestoneInput = useRef(null);
 
   const [goal, setGoal] = useState(null);
   const [roadmap, setRoadmap] = useState([]);
@@ -34,6 +34,7 @@ const GoalWorkspace = () => {
   const [error, setError] = useState("");
   const [showEdit, setShowEdit] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
+  const [showRegenerate, setShowRegenerate] = useState(false);
   const [generating, setGenerating] = useState(false);
 
   useEffect(() => {
@@ -73,8 +74,7 @@ const GoalWorkspace = () => {
   };
 
   const handleGenerate = async () => {
-    if (roadmap.length && !window.confirm("Replace the current roadmap and today's mission?")) return;
-
+    setShowRegenerate(false);
     try {
       setGenerating(true);
       setError("");
@@ -95,7 +95,7 @@ const GoalWorkspace = () => {
         <div className={ui.empty}>
           <p>{error}</p>
           <button className={ui.btnGhost} onClick={() => navigate("/goals")}>
-            ← Back to Goals
+            Back to goals
           </button>
         </div>
       </AppShell>
@@ -105,7 +105,7 @@ const GoalWorkspace = () => {
   if (!goal) {
     return (
       <AppShell>
-        <p className={ui.loading}>LOADING GOAL...</p>
+        <p className={ui.loading}>Loading goal...</p>
       </AppShell>
     );
   }
@@ -113,108 +113,57 @@ const GoalWorkspace = () => {
   return (
     <AppShell>
       <section className={styles.workspace}>
-        <div className={styles.header}>
-          <button className={styles.back} onClick={() => navigate(`/goals?tab=${goal.category}`)}>
-            ← {getCategory(goal.category).title} Goals
-          </button>
-
-          <div className={styles.actions}>
-            <button className={styles.edit} onClick={() => setShowEdit(true)}>
-              Edit Goal
-            </button>
-            <button className={styles.delete} onClick={() => setShowDelete(true)}>
-              Delete
-            </button>
-          </div>
-        </div>
+        <Link className={styles.back} to={`/goals?tab=${goal.category}`}>
+          <ChevronLeft size={16} /> {getCategory(goal.category).title} goals
+        </Link>
 
         {error && <p className={ui.error}>{error}</p>}
 
-        <div className={styles.topGrid}>
-          <GoalOverview goal={goal} />
+        <GoalOverview goal={goal}>
+          <button className={ui.btnGhost} onClick={() => setShowEdit(true)}>
+            <Pencil size={15} /> Edit
+          </button>
+          <button className={ui.btnDanger} onClick={() => setShowDelete(true)}>
+            <Trash2 size={15} /> Delete
+          </button>
+        </GoalOverview>
 
-          <div className={styles.infoCard}>
-            <h3>Goal Information</h3>
+        <div className={styles.columns}>
+          <div className={ui.stack}>
+            <section className={ui.card}>
+              <h2 className={ui.cardTitle}>Today's mission</h2>
 
-            <div className={styles.infoItem}>
-              <span>Deadline</span>
-              <p>{formatDate(goal.deadline)}</p>
-            </div>
+              {mission ? (
+                <MissionCard mission={mission} onChange={setMission} showGoal={false} />
+              ) : (
+                <p className={ui.secondary}>
+                  {goal.status !== "active"
+                    ? "This goal isn't active, so it has no daily mission."
+                    : "Generate a roadmap to get daily missions for this goal."}
+                </p>
+              )}
+            </section>
 
-            <div className={styles.infoItem}>
-              <span>Status</span>
-              <p className={styles.capitalize}>{goal.status}</p>
-            </div>
-
-            <div className={styles.infoItem}>
-              <span>Daily Time</span>
-              <p>{goal.estimatedDailyHours} h / day</p>
-            </div>
-
-            <div className={styles.infoItem}>
-              <span>Created</span>
-              <p>{formatDate(goal.createdAt)}</p>
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.middleGrid}>
-          <div className={styles.section}>
-            <div className={styles.sectionHeader}>
-              <h2>Today's Mission</h2>
-            </div>
-
-            {mission ? (
-              <MissionCard mission={mission} onChange={setMission} showGoal={false} />
-            ) : (
-              <p className={styles.empty}>
-                {goal.status !== "active"
-                  ? "This goal isn't active, so it has no daily mission."
-                  : "Generate a roadmap to get daily missions for this goal."}
-              </p>
-            )}
+            <RoadmapSection
+              roadmap={roadmap}
+              generating={generating}
+              onGenerate={() => (roadmap.length ? setShowRegenerate(true) : handleGenerate())}
+              aiProvider={aiStatus?.provider}
+            />
           </div>
 
-          <div className={styles.infoCard}>
-            <h3>Quick Actions</h3>
-
-            <button className={styles.actionButton} onClick={() => setShowEdit(true)}>
-              Edit Goal
-            </button>
-
-            <button className={styles.actionButton} onClick={handleGenerate} disabled={generating}>
-              {roadmap.length ? "Regenerate Roadmap" : "Generate Roadmap"}
-            </button>
-
-            <button className={styles.actionButton} onClick={() => milestoneInput.current?.focus()}>
-              + Add Milestone
-            </button>
-
-            <button className={`${styles.actionButton} ${styles.danger}`} onClick={() => setShowDelete(true)}>
-              Delete Goal
-            </button>
+          <div className={ui.stack}>
+            <MilestoneSection goal={goal} onGoalChange={setGoal} />
+            <NotesSection goal={goal} onGoalChange={setGoal} />
           </div>
         </div>
-
-        <div className={styles.middleGrid}>
-          <RoadmapSection
-            roadmap={roadmap}
-            generating={generating}
-            onGenerate={handleGenerate}
-            aiProvider={aiStatus?.provider}
-          />
-
-          <MilestoneSection goal={goal} onGoalChange={setGoal} inputRef={milestoneInput} />
-        </div>
-
-        <NotesSection goal={goal} onGoalChange={setGoal} />
       </section>
 
       {/* Key forces a fresh form each time the modal opens */}
       {showEdit && (
         <GoalModal
           isOpen
-          title="Edit Goal"
+          title="Edit goal"
           goal={goal}
           onClose={() => setShowEdit(false)}
           onSubmit={handleEdit}
@@ -223,11 +172,20 @@ const GoalWorkspace = () => {
 
       <ConfirmModal
         isOpen={showDelete}
-        title="Delete Goal"
+        title="Delete goal?"
         message={`Delete "${goal.title}" with its roadmap, missions, milestones and notes? This can't be undone.`}
         confirmText="Delete"
         onConfirm={handleDelete}
         onCancel={() => setShowDelete(false)}
+      />
+
+      <ConfirmModal
+        isOpen={showRegenerate}
+        title="Replace roadmap?"
+        message="This replaces the current roadmap and today's mission with new ones."
+        confirmText="Replace roadmap"
+        onConfirm={handleGenerate}
+        onCancel={() => setShowRegenerate(false)}
       />
     </AppShell>
   );

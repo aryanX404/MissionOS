@@ -11,7 +11,7 @@ import {
 
 // Milestones are checkpoints. When a goal has milestones,
 // its progress = completed milestones / all milestones.
-const MilestoneSection = ({ goal, onGoalChange, inputRef }) => {
+const MilestoneSection = ({ goal, onGoalChange }) => {
   const [title, setTitle] = useState("");
   const [dueDate, setDueDate] = useState("");
   const [error, setError] = useState("");
@@ -40,15 +40,15 @@ const MilestoneSection = ({ goal, onGoalChange, inputRef }) => {
   const done = goal.milestones.filter((m) => m.completed).length;
 
   return (
-    <div className={styles.card}>
-      <div className={ui.spread}>
-        <h2>Milestones</h2>
+    <div className={ui.card}>
+      <h2 className={ui.cardTitle}>
+        Milestones
         {goal.milestones.length > 0 && (
           <span className={ui.muted}>
             {done}/{goal.milestones.length} done
           </span>
         )}
-      </div>
+      </h2>
 
       {goal.milestones.length === 0 ? (
         <p className={styles.empty}>
@@ -66,9 +66,10 @@ const MilestoneSection = ({ goal, onGoalChange, inputRef }) => {
                 {m.completed && <Check size={14} strokeWidth={3} />}
               </button>
 
-              <span className={`${styles.title} ${m.completed ? ui.done : ""}`}>{m.title}</span>
-
-              {m.dueDate && <span className={ui.muted}>{formatDate(m.dueDate)}</span>}
+              <div className={styles.title}>
+                <p className={m.completed ? ui.done : undefined}>{m.title}</p>
+                {m.dueDate && <span className={ui.muted}>{formatDate(m.dueDate)}</span>}
+              </div>
 
               <button
                 className={ui.iconBtn}
@@ -84,19 +85,20 @@ const MilestoneSection = ({ goal, onGoalChange, inputRef }) => {
 
       <form className={styles.addForm} onSubmit={handleAdd}>
         <input
-          ref={inputRef}
           className={ui.input}
-          placeholder="New milestone..."
+          placeholder="New milestone"
+          aria-label="New milestone"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
         <input
           className={`${ui.input} ${styles.date}`}
           type="date"
+          aria-label="Due date"
           value={dueDate}
           onChange={(e) => setDueDate(e.target.value)}
         />
-        <button className={ui.btn} type="submit">
+        <button className={ui.btnGhost} type="submit">
           Add
         </button>
       </form>

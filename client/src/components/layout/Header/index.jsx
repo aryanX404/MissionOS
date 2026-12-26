@@ -3,10 +3,10 @@ import { useNavigate } from "react-router-dom";
 import styles from "./Header.module.css";
 import { clearSession, getStoredUser } from "../../../utils/storage";
 import { menu } from "../../../constants/sidebar";
-import { Search, UserRound, Power } from "lucide-react";
+import { LogOut, Menu, Search, UserRound } from "lucide-react";
 import ConfirmModal from "../../../components/ui/ConfirmModal";
 
-const Header = () => {
+const Header = ({ onMenu }) => {
   const navigate = useNavigate();
   const [now, setNow] = useState(new Date());
   const [showLogout, setShowLogout] = useState(false);
@@ -21,25 +21,8 @@ const Header = () => {
 
   const user = getStoredUser();
   const firstName = user?.name?.split(" ")[0] || "User";
-  const hour = now.getHours();
-  let greeting;
-
-  if (hour >= 5 && hour < 12) greeting = "Good Morning";
-  else if (hour >= 12 && hour < 17) greeting = "Good Afternoon";
-  else if (hour >= 17 && hour < 21) greeting = "Good Evening";
-  else greeting = "Good Night";
-
-  const date = now.toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-
-  const time = now.toLocaleTimeString("en-US", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  });
+  const date = now.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  const time = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 
   const handleLogout = () => {
     setShowLogout(false);
@@ -63,48 +46,52 @@ const Header = () => {
   return (
     <>
       <header className={styles.header}>
-        <div className={styles.left}>
-          <h1>
-            {greeting}, <span>{firstName}</span>
-          </h1>
-          <p>{date}</p>
-        </div>
+        <button className={styles.menu} onClick={onMenu} aria-label="Open menu">
+          <Menu size={20} />
+        </button>
 
-        <div className={styles.middle}>
-          <form className={styles.search} onSubmit={handleSearch}>
-            <Search size={16} />
-            <input
-              type="text"
-              placeholder="Jump to... (habits, finance, coach)"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              list="missionos-pages"
-            />
-            <datalist id="missionos-pages">
-              {menu.map((item) => (
-                <option key={item.path} value={item.title} />
-              ))}
-            </datalist>
-          </form>
-        </div>
+        <form className={styles.search} onSubmit={handleSearch}>
+          <Search size={16} />
+          <input
+            type="text"
+            placeholder="Jump to a page"
+            aria-label="Jump to a page"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            list="missionos-pages"
+          />
+          <datalist id="missionos-pages">
+            {menu.map((item) => (
+              <option key={item.path} value={item.title} />
+            ))}
+          </datalist>
+        </form>
+
         <div className={styles.right}>
-          <div className={styles.time}>{time}</div>
+          <time className={styles.time}>
+            <span>{date}</span> {time}
+          </time>
           <button className={styles.profile} onClick={() => navigate("/settings")} title="Settings">
             <UserRound size={16} />
             <span>{firstName}</span>
           </button>
-          <button className={styles.logout} onClick={() => setShowLogout(true)}>
-            <Power size={18} />
+          <button
+            className={styles.logout}
+            onClick={() => setShowLogout(true)}
+            aria-label="Log out"
+            title="Log out"
+          >
+            <LogOut size={17} />
           </button>
         </div>
       </header>
 
       <ConfirmModal
         isOpen={showLogout}
-        title="Logout"
-        message="Are you sure you want to end your MissionOS session?"
-        confirmText="Logout"
-        cancelText="Cancel"
+        title="Log out?"
+        message="You can sign back in at any time. Your data stays saved."
+        confirmText="Log out"
+        tone="accent"
         onConfirm={handleLogout}
         onCancel={() => setShowLogout(false)}
       />

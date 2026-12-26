@@ -3,10 +3,10 @@
       BACKGROUND
   ========================== */
 
-  --bg-primary: #040404;
-  --bg-secondary: #0a0a0a;
-  --bg-card: #101010;
-  --bg-hover: #151515;
+  --bg-primary: #050706; /* page */
+  --bg-secondary: #080b0a; /* sidebar, inputs */
+  --bg-card: #0e1311; /* panels */
+  --bg-hover: #161d1a; /* raised: hover, modals */
 
   /* ==========================
       GREEN PALETTE
@@ -32,15 +32,23 @@
   ========================== */
 
   --text-primary: #ffffff;
-  --text-secondary: #a3b5b0;
-  --text-muted: #6b7c76;
+  --text-secondary: #b4c4be;
+  --text-muted: #84968f; /* 5:1 on panels */
 
   /* ==========================
       BORDER
   ========================== */
 
-  --border: #1c1c1c;
-  --border-light: rgba(0, 199, 106, 0.18);
+  --border: #1d2623;
+  --border-light: #2b3a35;
+
+  /* ==========================
+      STATUS
+  ========================== */
+
+  --warn: #ffbe46;
+  --danger: #ff6b6b;
+  --danger-soft: rgba(255, 107, 107, 0.1);
 
   /* ==========================
       GLOW
@@ -54,9 +62,12 @@
       RADIUS
   ========================== */
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 4px; /* checkboxes, tags */
+  --radius-md: 6px; /* buttons, inputs */
+  --radius-lg: 10px; /* panels */
+
+  /* The cut corner from CyberButton, used for the primary action only */
+  --cut: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 
   /* ==========================
       SPACING
@@ -74,7 +85,7 @@
       TRANSITION
   ========================== */
 
-  --transition: 0.25s ease;
+  --transition: 0.15s ease;
 
   /* ==========================
     FONTS

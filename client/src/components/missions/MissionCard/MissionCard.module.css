@@ -1,61 +1,72 @@
 .mission {
   display: flex;
   flex-direction: column;
-  gap: 14px;
 }
 
-.goalLink {
-  border: none;
-  background: none;
-  padding: 0;
-  color: var(--text-muted);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  cursor: pointer;
-  margin-bottom: 6px;
-}
-
-.goalLink:hover {
-  color: var(--accent);
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 4px;
 }
 
 .title {
-  font-size: 1.05rem;
-  color: var(--text-primary);
-  line-height: 1.4;
+  font-size: 1rem;
 }
 
-.progress {
+.title a:hover {
+  color: var(--accent);
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.tools {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 0.8rem;
+  gap: 8px;
   color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .taskText {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 0.88rem;
+  gap: 1px;
   min-width: 0;
+  font-size: 0.95rem;
 }
 
 .taskText small {
   color: var(--text-muted);
-  font-size: 0.74rem;
-  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+.addToggle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 8px 0 3px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.addToggle:hover {
+  color: var(--accent);
 }
 
 .addRow {
   display: flex;
   gap: 10px;
-}
-
-.addRow .input,
-.addRow input {
-  height: 36px;
-  font-size: 0.8rem;
+  padding-top: 8px;
 }

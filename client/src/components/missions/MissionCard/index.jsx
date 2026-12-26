@@ -1,16 +1,17 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Check, RefreshCw, Plus } from "lucide-react";
 import ui from "../../ui/ui.module.css";
 import styles from "./MissionCard.module.css";
-import ProgressBar from "../../ui/ProgressBar";
+import ConfirmModal from "../../ui/ConfirmModal";
 import { toggleTask, addTask, regenerateMission } from "../../../services/missionService";
 
 // One goal's daily mission with its tasks.
 // `onChange(updatedMission)` lets the parent update its own state/stats.
 const MissionCard = ({ mission, onChange, showGoal = true }) => {
-  const navigate = useNavigate();
   const [newTask, setNewTask] = useState("");
+  const [adding, setAdding] = useState(false); // is the "add task" input open?
+  const [confirmReplace, setConfirmReplace] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -35,46 +36,47 @@ const MissionCard = ({ mission, onChange, showGoal = true }) => {
     run(async () => {
       const updated = await addTask(mission._id, { title: newTask, minutes: 30 });
       setNewTask("");
+      setAdding(false);
       return updated;
     });
   };
 
-  const handleRegenerate = () => {
-    const hasProgress = mission.tasks.some((t) => t.completed);
-    if (hasProgress && !window.confirm("Replace today's tasks? Completed tasks will be lost.")) return;
+  const regenerate = () => {
+    setConfirmReplace(false);
     run(() => regenerateMission(mission._id));
   };
 
+  // Only ask first when there is progress to lose.
+  const handleRegenerate = () => (done > 0 ? setConfirmReplace(true) : regenerate());
+
+  const done = mission.tasks.filter((t) => t.completed).length;
+  const goalTitle = showGoal && mission.goal?.title;
+
   return (
     <div className={styles.mission}>
-      <div className={ui.spread}>
+      <div className={styles.header}>
         <div>
-          {showGoal && mission.goal?.title && (
-            <button className={styles.goalLink} onClick={() => navigate(`/goals/${mission.goal._id}`)}>
-              {mission.goal.title}
-            </button>
-          )}
-          <h3 className={styles.title}>{mission.title}</h3>
+          <h3 className={styles.title}>
+            {goalTitle ? <Link to={`/goals/${mission.goal._id}`}>{goalTitle}</Link> : mission.title}
+          </h3>
+          {goalTitle && <p className={styles.subtitle}>{mission.title}</p>}
         </div>
 
-        <div className={ui.row}>
-          <span className={mission.source === "openai" ? ui.pill : ui.pillMuted}>
-            {mission.source === "openai" ? "AI" : "Planner"}
+        <div className={styles.tools}>
+          {mission.source === "openai" && <span className={ui.pill}>AI</span>}
+          <span>
+            {done}/{mission.tasks.length}
           </span>
           <button
-            className={`${ui.btnGhost} ${ui.small}`}
+            className={ui.iconBtn}
             onClick={handleRegenerate}
             disabled={busy}
-            title="Generate a new mission for today"
+            title="Suggest different tasks"
+            aria-label="Suggest different tasks"
           >
-            <RefreshCw size={13} />
+            <RefreshCw size={15} />
           </button>
         </div>
-      </div>
-
-      <div className={styles.progress}>
-        <ProgressBar value={mission.completionPercentage} />
-        <span>{mission.completionPercentage}%</span>
       </div>
 
       <div className={ui.list}>
@@ -84,7 +86,7 @@ const MissionCard = ({ mission, onChange, showGoal = true }) => {
               className={task.completed ? ui.checked : ui.check}
               onClick={() => handleToggle(task)}
               disabled={busy}
-              aria-label={task.completed ? "Mark as not done" : "Mark as done"}
+              aria-label={`${task.title}: mark as ${task.completed ? "not done" : "done"}`}
             >
               {task.completed && <Check size={14} strokeWidth={3} />}
             </button>
@@ -94,24 +96,42 @@ const MissionCard = ({ mission, onChange, showGoal = true }) => {
               {task.reason && <small>{task.reason}</small>}
             </div>
 
-            <span className={ui.muted}>{task.minutes}m</span>
+            <span className={ui.muted}>{task.minutes} min</span>
           </div>
         ))}
       </div>
 
-      <form className={styles.addRow} onSubmit={handleAdd}>
-        <input
-          className={ui.input}
-          value={newTask}
-          onChange={(e) => setNewTask(e.target.value)}
-          placeholder="Add your own task..."
-        />
-        <button className={`${ui.btnGhost} ${ui.small}`} type="submit" disabled={busy}>
-          <Plus size={14} />
+      {adding ? (
+        <form className={styles.addRow} onSubmit={handleAdd}>
+          <input
+            className={ui.input}
+            value={newTask}
+            onChange={(e) => setNewTask(e.target.value)}
+            onKeyDown={(e) => e.key === "Escape" && setAdding(false)}
+            placeholder="What else will you do today?"
+            aria-label="New task"
+            autoFocus
+          />
+          <button className={ui.btnGhost} type="submit" disabled={busy}>
+            Add
+          </button>
+        </form>
+      ) : (
+        <button className={styles.addToggle} onClick={() => setAdding(true)}>
+          <Plus size={16} /> Add task
         </button>
-      </form>
+      )}
 
       {error && <p className={ui.error}>{error}</p>}
+
+      <ConfirmModal
+        isOpen={confirmReplace}
+        title="Replace today's tasks?"
+        message="You'll get new suggestions, but the tasks you already completed today will be lost."
+        confirmText="Replace tasks"
+        onConfirm={regenerate}
+        onCancel={() => setConfirmReplace(false)}
+      />
     </div>
   );
 };

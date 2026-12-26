@@ -1,39 +1,15 @@
 import styles from "./HudCard.module.css";
 
-const HudCard = ({
-    title,
-    status = "ACTIVE",
-    children,
-}) => {
+// Dashboard panel: title, optional status text on the right, then content.
+const HudCard = ({ title, status, children }) => (
+  <section className={styles.card}>
+    <div className={styles.header}>
+      <h2>{title}</h2>
+      {status && <span className={styles.status}>{status}</span>}
+    </div>
 
-    return (
-
-        <section className={styles.card}>
-
-            <div className={styles.header}>
-
-                <h3>{title}</h3>
-
-                <div className={styles.status}>
-
-                    <span className={styles.dot}></span>
-
-                    {status}
-
-                </div>
-
-            </div>
-
-            <div className={styles.body}>
-
-                {children}
-
-            </div>
-
-        </section>
-
-    );
-
-};
+    {children}
+  </section>
+);
 
 export default HudCard;

@@ -1,5 +1,8 @@
 import styles from "./GoalSection.module.css";
 import { useEffect, useState } from "react";
+import { Plus } from "lucide-react";
+import PageHeader from "../../../../components/ui/PageHeader";
+import ui from "../../../../components/ui/ui.module.css";
 import { createGoal, getGoals } from "../../../../services/goalService";
 import { getCategory } from "../../../../constants/goals";
 import GoalModal from "../../components/GoalModal";
@@ -46,33 +49,28 @@ const GoalSection = ({ category }) => {
   };
 
   return (
-    <section className={styles.container}>
-      <div className={styles.header}>
-        <div>
-          <h1>{info.title} Goals</h1>
-          <p>{info.description}</p>
-        </div>
-
-        <button className={styles.newGoal} onClick={() => setShowModal(true)}>
-          + New Goal
+    <section>
+      <PageHeader title={`${info.title} goals`} subtitle={info.description}>
+        <button className={ui.btn} onClick={() => setShowModal(true)}>
+          <Plus size={16} /> New goal
         </button>
-      </div>
+      </PageHeader>
 
       {loading ? (
-        <p className={styles.loading}>LOADING GOALS...</p>
+        <p className={ui.loading}>Loading goals...</p>
       ) : error ? (
-        <p className={styles.errorText}>{error}</p>
+        <p className={ui.error}>{error}</p>
       ) : goals.length === 0 ? (
         <div className={styles.empty}>
-          <h2>No {info.title} Goals Yet</h2>
+          <h2>No {info.title.toLowerCase()} goals yet</h2>
 
           <p>
             Create your first {info.singular.toLowerCase()}. MissionOS turns it into a
             roadmap and gives you a daily mission to move it forward.
           </p>
 
-          <button className={styles.newGoal} onClick={() => setShowModal(true)}>
-            + Create First {info.singular}
+          <button className={ui.btn} onClick={() => setShowModal(true)}>
+            Create {info.singular.toLowerCase()}
           </button>
         </div>
       ) : (
@@ -85,7 +83,7 @@ const GoalSection = ({ category }) => {
 
       <GoalModal
         isOpen={showModal}
-        title={`Create ${info.singular}`}
+        title={`Create ${info.singular.toLowerCase()}`}
         onClose={() => setShowModal(false)}
         onSubmit={handleCreateGoal}
       />

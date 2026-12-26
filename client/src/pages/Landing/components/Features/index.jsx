@@ -1,63 +1,53 @@
+import { LuBookOpen, LuBot, LuChartColumn, LuRepeat, LuTarget, LuWallet } from "react-icons/lu";
 import styles from "./Features.module.css";
 
 const features = [
   {
-    title: "Goal Engine",
-    description:
-      "Convert long-term ambitions into structured roadmaps with AI-generated daily missions.",
+    icon: LuTarget,
+    title: "Goals",
+    description: "Seven categories from academics to health, each goal with its own roadmap, milestones and notes.",
   },
   {
-    title: "Habit Engine",
-    description:
-      "Build powerful habits using streaks, reminders and intelligent progress tracking.",
+    icon: LuRepeat,
+    title: "Habits",
+    description: "Set a weekly target, tick each day, and watch your current and best streak.",
   },
   {
-    title: "AI Coach",
-    description:
-      "Receive daily and weekly feedback based on your execution, consistency and productivity.",
+    icon: LuWallet,
+    title: "Finance",
+    description: "Log income and expenses, set a monthly budget, and see which category takes the most.",
   },
   {
-    title: "Finance Engine",
-    description:
-      "Track income, pocket money, expenses and savings while understanding spending patterns.",
+    icon: LuBookOpen,
+    title: "Journal",
+    description: "Write about your day, record your mood, and find old entries by tag or text.",
   },
   {
-    title: "Smart Journal",
-    description:
-      "Write freely or answer guided reflection prompts to improve clarity and self-awareness.",
+    icon: LuBot,
+    title: "Coach",
+    description: "Ask what to do next. Answers come from your own goals, habits, spending and mood.",
   },
   {
+    icon: LuChartColumn,
     title: "Analytics",
-    description:
-      "Visualize productivity, habits, finances and long-term growth through meaningful insights.",
+    description: "Compare missions, habits, mood and spending over the last 7, 30 or 90 days.",
   },
 ];
 
-const Features = () => {
-  return (
-    <section className={styles.features}>
-      <div className={styles.header}>
-        <p className={styles.badge}>MODULES</p>
+const Features = () => (
+  <section id="modules" className={styles.features}>
+    <h2>Six modules that share your data</h2>
 
-        <h2>Everything You Need To Improve</h2>
-
-        <p className={styles.subtitle}>
-          MissionOS combines planning, execution and intelligence into one
-          unified operating system.
-        </p>
-      </div>
-
-      <div className={styles.grid}>
-        {features.map((feature) => (
-          <div className={styles.card} key={feature.title}>
-            <h3>{feature.title}</h3>
-
-            <p>{feature.description}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-};
+    <ul className={styles.grid}>
+      {features.map(({ icon: Icon, title, description }) => (
+        <li key={title}>
+          <Icon />
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+);
 
 export default Features;

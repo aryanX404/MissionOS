@@ -1,41 +1,37 @@
 .shell {
-    display: grid;
-    grid-template-columns: 265px 1fr;
-    height: 100vh;
-    width: 100%;
-    background: var(--bg-primary);
-    overflow: hidden;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
 }
 
 .main {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
 }
 
 .content {
-    flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 24px 28px;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 32px;
+  scrollbar-color: var(--border-light) transparent;
 }
 
-/* Cyber Scrollbar */
-
-.content::-webkit-scrollbar {
-    width: 8px;
+.inner {
+  max-width: 1240px;
+  margin: 0 auto;
 }
 
-.content::-webkit-scrollbar-track {
-    background: transparent;
-}
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-.content::-webkit-scrollbar-thumb {
-    background: rgba(0, 255, 140, 0.15);
-    border-radius: 999px;
-}
-
-.content::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 255, 140, 0.35);
+  .content {
+    padding: 20px 16px 40px;
+  }
 }

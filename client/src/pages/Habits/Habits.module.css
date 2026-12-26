@@ -1,5 +1,5 @@
 .stats {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .habit {
@@ -9,30 +9,29 @@
 }
 
 .habit h3 {
-  font-size: 0.95rem;
-  margin-bottom: 4px;
+  font-size: 1.05rem;
 }
 
 .bigCheck {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .week {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 8px;
+  gap: 6px;
 }
 
 .day,
 .dayDone {
-  height: 38px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #0b0b0b;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   cursor: pointer;
   transition: 0.2s;
 }
@@ -42,9 +41,9 @@
 }
 
 .dayDone {
-  background: rgba(0, 199, 106, 0.2);
-  border-color: var(--accent);
-  color: var(--accent);
+  background: var(--green-900);
+  border-color: var(--green-700);
+  color: var(--green-100);
 }
 
 .range {

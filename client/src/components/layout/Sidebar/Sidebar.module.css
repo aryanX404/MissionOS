@@ -1,199 +1,140 @@
 .sidebar {
-
-    width: 100%;
-
-    height: 100vh;
-
-    background: #070707;
-
-    border-right: 1px solid rgba(0,255,140,.12);
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: space-between;
-
-    padding: 28px 18px;
-
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  padding: 0 12px 20px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
 }
 
-/* =========================
-   Logo
-========================= */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  height: 64px;
+  padding: 0 12px;
+}
 
 .logo {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 14px;
-
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
 }
-
-.logo h1 {
-
-    margin: 0;
-
-    font-family: "Orbitron", sans-serif;
-
-    font-size: 2.4rem;
-
-    line-height: .9;
-
-    color: var(--accent);
-
-    letter-spacing: 1px;
-
-}
-
-.logo p {
-
-    margin: 0;
-
-    font-size: .82rem;
-
-    color: var(--text-secondary);
-
-    letter-spacing: 1px;
-
-}
-
-/* =========================
-   Menu
-========================= */
 
 .menu {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 10px;
-
-    margin: 45px 0;
-
-    flex: 1;
-
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  margin-top: 16px;
 }
 
 .item {
-
-    width: 100%;
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 16px;
-
-    padding: 15px 18px;
-
-    border: none;
-
-    background: transparent;
-
-    color: var(--text-secondary);
-
-    cursor: pointer;
-
-    transition: .25s;
-
-    border-left: 3px solid transparent;
-
-    font-size: .96rem;
-
-    border-radius: 0 8px 8px 0;
-
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  transition: background var(--transition), color var(--transition);
 }
 
 .item svg {
-
-    font-size: 1.15rem;
-
-    flex-shrink: 0;
-
-}
-
-.item span {
-
-    font-family: "JetBrains Mono", monospace;
-
+  font-size: 1.1rem;
+  flex-shrink: 0;
 }
 
 .item:hover {
-
-    background: rgba(0,255,140,.05);
-
-    color: var(--text-primary);
-
+  background: var(--bg-card);
+  color: var(--text-primary);
 }
 
-.active {
-
-    background: rgba(0,255,140,.08);
-
-    color: var(--accent);
-
-    border-left-color: var(--accent);
-
+.active,
+.active:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
-/* =========================
-   Footer
-========================= */
+.active svg {
+  color: var(--accent);
+}
+
+.active::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  background: var(--accent);
+}
 
 .footer {
-
-    border-top: 1px solid rgba(0,255,140,.12);
-
-    padding-top: 18px;
-
-    display: flex;
-
-    align-items: flex-start;
-
-    gap: 12px;
-
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 12px 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
 }
 
-.dot {
-
-    width: 10px;
-
-    height: 10px;
-
-    border-radius: 50%;
-
-    margin-top: 5px;
-
-    background: var(--accent);
-
-    box-shadow: 0 0 10px var(--accent);
-
+.dot,
+.dotOff {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
-.footer h4 {
-
-    margin: 0;
-
-    color: white;
-
-    font-family: "JetBrains Mono", monospace;
-
-    font-size: .92rem;
-
-    letter-spacing: 1px;
-
+.dotOff {
+  background: var(--warn);
 }
 
-.footer p {
+.close,
+.backdrop {
+  display: none;
+}
 
-    margin-top: 6px;
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100;
+    width: min(280px, 84vw);
+    visibility: hidden; /* keeps closed links out of the tab order */
+    transform: translateX(-100%);
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
 
+  .open {
+    visibility: visible;
+    transform: none;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(0, 0, 0, 0.7);
+  }
+
+  .close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -12px;
+    border: none;
+    background: none;
     color: var(--text-secondary);
-
-    font-size: .82rem;
-
+    cursor: pointer;
+  }
 }

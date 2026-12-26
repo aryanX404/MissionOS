@@ -1,16 +1,23 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import styles from "./Navbar.module.css";
 import CyberButton from "../../../../components/ui/CyberButton";
 
-
 const Navbar = () => {
   const navigate = useNavigate();
+
   return (
     <header className={styles.navbar}>
-      <div className={styles.logo}>MissionOS</div>
+      <Link to="/" className={styles.logo}>
+        MissionOS
+      </Link>
+
+      <nav className={styles.links} aria-label="Main">
+        <a href="#workflow">How it works</a>
+        <a href="#modules">Modules</a>
+      </nav>
 
       <CyberButton variant="secondary" onClick={() => navigate("/login")}>
-        Login
+        Log in
       </CyberButton>
     </header>
   );

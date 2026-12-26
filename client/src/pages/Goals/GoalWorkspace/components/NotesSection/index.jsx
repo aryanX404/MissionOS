@@ -29,19 +29,20 @@ const NotesSection = ({ goal, onGoalChange }) => {
   };
 
   return (
-    <section className={styles.card}>
-      <h2>Notes</h2>
+    <section className={ui.card}>
+      <h2 className={ui.cardTitle}>Notes</h2>
 
       <form className={styles.form} onSubmit={handleAdd}>
         <textarea
           className={ui.input}
           rows="3"
-          placeholder="Resources, ideas, things you learned..."
+          placeholder="Resources, ideas, things you learned"
+          aria-label="New note"
           value={content}
           onChange={(e) => setContent(e.target.value)}
         />
-        <button className={ui.btn} type="submit">
-          Add Note
+        <button className={ui.btnGhost} type="submit">
+          Add note
         </button>
       </form>
 

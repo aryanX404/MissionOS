@@ -1,5 +1,8 @@
 import { useState } from "react";
+import { X } from "lucide-react";
+import ui from "../../../../components/ui/ui.module.css";
 import styles from "../Setup.module.css";
+import SetupSteps from "../components/SetupSteps";
 import CyberButton from "../../../../components/ui/CyberButton";
 
 // `goals` lives in the parent (Setup) so it can be saved in the last step.
@@ -28,30 +31,29 @@ const Goals = ({ nextStep, goals, setGoals }) => {
 
             <div className={styles.card}>
 
-                <p className={styles.badge}>
-                    STEP 2 OF 4
-                </p>
+                <SetupSteps step={2} />
 
-                <h1>Your Long-Term Goals</h1>
+                <h1>What are you working towards?</h1>
 
                 <p className={styles.description}>
                     Add the goals you want MissionOS to help you achieve.
-                    They are saved as Long Term goals. You can add details later.
+                    They are saved as long-term goals. You can add details later.
                 </p>
 
                 <div className={styles.goalInput}>
 
                     <input
                         className={styles.input}
-                        placeholder="Enter a goal..."
+                        placeholder="Learn ROS 2 Navigation"
+                        aria-label="Goal"
                         value={goal}
                         onChange={(e) => setGoal(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && addGoal()}
                     />
 
-                    <CyberButton onClick={addGoal}>
-                        Add Goal
-                    </CyberButton>
+                    <button className={ui.btnGhost} onClick={addGoal}>
+                        Add
+                    </button>
 
                 </div>
 
@@ -68,9 +70,10 @@ const Goals = ({ nextStep, goals, setGoals }) => {
 
                             <button
                                 onClick={() => removeGoal(index)}
-                                className={styles.removeBtn}
+                                className={ui.iconBtn}
+                                aria-label={`Remove ${item}`}
                             >
-                                ✕
+                                <X size={16} />
                             </button>
 
                         </div>

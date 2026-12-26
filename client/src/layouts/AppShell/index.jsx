@@ -1,18 +1,22 @@
+import { useState } from "react";
 import styles from "./AppShell.module.css";
 
 import Header from "../../components/layout/Header";
 import Sidebar from "../../components/layout/Sidebar";
 
 const AppShell = ({ children }) => {
+  // Only used on small screens, where the sidebar becomes a drawer.
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className={styles.shell}>
-      <Sidebar />
+      <Sidebar isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
 
       <div className={styles.main}>
-        <Header />
+        <Header onMenu={() => setMenuOpen(true)} />
 
         <main className={styles.content}>
-          {children}
+          <div className={styles.inner}>{children}</div>
         </main>
       </div>
     </div>

@@ -1,103 +1,88 @@
-.workflow{
-
-    padding:120px var(--space-3xl);
-
+.workflow {
+  padding: 96px var(--page-x);
+  border-top: 1px solid var(--border);
 }
 
-.header{
-
-    text-align:center;
-
-    margin-bottom:80px;
-
+.workflow h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  margin-bottom: 48px;
 }
 
-.badge{
-
-    color:var(--accent);
-
-    font-family:var(--font-heading);
-
-    letter-spacing:3px;
-
-    margin-bottom:16px;
-
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
 }
 
-.header h2{
-
-    font-family:var(--font-heading);
-
-    font-size:3rem;
-
-    margin-bottom:20px;
-
+.steps li {
+  position: relative;
 }
 
-.subtitle{
-
-    color:var(--text-secondary);
-
-    max-width:700px;
-
-    margin:0 auto;
-
-    line-height:1.8;
-
+/* line from each number to the next: the steps happen in order */
+.steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 52px;
+  right: -20px;
+  height: 1px;
+  background: var(--border-light);
 }
 
-.grid{
-
-    display:grid;
-
-    grid-template-columns:repeat(4,1fr);
-
-    gap:32px;
-
+.number {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 20px;
+  clip-path: var(--cut);
+  background: var(--green-900);
+  color: var(--green-200);
+  font-family: var(--font-heading);
+  font-weight: 600;
 }
 
-.card{
-
-    background:var(--bg-card);
-
-    border:1px solid var(--border-light);
-
-    border-radius:var(--radius-lg);
-
-    padding:32px;
-
-    min-height:280px;
-
-    display:flex;
-
-    flex-direction:column;
-
+.steps h3 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
 }
 
-.number{
-
-    color:var(--accent);
-
-    font-family:var(--font-heading);
-
-    font-size:2rem;
-
-    margin-bottom:28px;
-
+.steps p {
+  color: var(--text-secondary);
 }
 
-.card h3{
+@media (max-width: 900px) {
+  .workflow {
+    padding: 64px var(--page-x);
+  }
 
-    font-family:var(--font-heading);
+  .workflow h2 {
+    margin-bottom: 32px;
+  }
 
-    margin-bottom:20px;
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
 
-}
+  .steps li {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 18px;
+    padding-bottom: 28px;
+  }
 
-.card p{
+  .number {
+    grid-row: span 2;
+    margin: 0;
+  }
 
-    color:var(--text-secondary);
-
-    line-height:1.8;
-
+  .steps li:not(:last-child)::before {
+    top: 48px;
+    bottom: 8px;
+    left: 20px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
 }

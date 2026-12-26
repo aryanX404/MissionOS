@@ -2,8 +2,8 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  height: calc(100vh - 290px);
-  min-height: 460px;
+  height: calc(100dvh - 240px);
+  min-height: 420px;
 }
 
 .messages {
@@ -22,7 +22,7 @@
 }
 
 .welcome h3 {
-  color: var(--accent);
+  font-size: 1.2rem;
   margin-bottom: 12px;
 }
 
@@ -30,8 +30,8 @@
 .botMsg {
   max-width: 75%;
   padding: 12px 16px;
-  border-radius: 12px;
-  font-size: 0.88rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
   line-height: 1.65;
 }
 
@@ -42,15 +42,13 @@
 
 .userMsg {
   align-self: flex-end;
-  background: rgba(0, 199, 106, 0.14);
-  border: 1px solid rgba(0, 255, 140, 0.25);
+  background: var(--green-900);
   border-bottom-right-radius: 4px;
 }
 
 .botMsg {
   align-self: flex-start;
-  background: #181818;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-hover);
   border-bottom-left-radius: 4px;
   color: var(--text-secondary);
 }
@@ -58,9 +56,7 @@
 .botMsg small {
   display: block;
   margin-top: 8px;
-  font-size: 0.65rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  font-size: 0.8rem;
   color: var(--text-muted);
 }
 
@@ -82,15 +78,36 @@
 }
 
 .suggestions button {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 0.86rem;
   cursor: pointer;
 }
 
 .suggestions button:hover {
-  color: var(--accent);
-  border-color: rgba(0, 255, 140, 0.35);
+  color: var(--text-primary);
+  border-color: var(--border-light);
 }
 
 .inputRow {
   display: flex;
   gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .userMsg,
+  .botMsg {
+    max-width: 90%;
+  }
+
+  /* one scrolling row instead of a tall block of chips */
+  .suggestions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .suggestions button {
+    flex-shrink: 0;
+  }
 }

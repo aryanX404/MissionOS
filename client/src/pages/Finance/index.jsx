@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Pencil, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pencil, Plus, Trash2 } from "lucide-react";
 import AppShell from "../../layouts/AppShell";
 import PageHeader from "../../components/ui/PageHeader";
 import Modal from "../../components/ui/Modal";
+import ConfirmModal from "../../components/ui/ConfirmModal";
 import ProgressBar from "../../components/ui/ProgressBar";
 import ui from "../../components/ui/ui.module.css";
 import styles from "./Finance.module.css";
@@ -49,6 +50,8 @@ const Finance = () => {
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(emptyForm());
 
+  const [toDelete, setToDelete] = useState(null);
+
   // Bumping `version` makes the effect below run again (= reload the data).
   const [version, setVersion] = useState(0);
   const load = () => setVersion((v) => v + 1);
@@ -91,13 +94,14 @@ const Finance = () => {
     }
   };
 
-  const handleDelete = async (id) => {
+  const handleDelete = async () => {
     try {
-      await deleteTransaction(id);
+      await deleteTransaction(toDelete._id);
       load();
     } catch (err) {
       setError(err.message);
     }
+    setToDelete(null);
   };
 
   const currency = summary?.currency || "INR";
@@ -107,10 +111,10 @@ const Finance = () => {
     <AppShell>
       <PageHeader title="Finance" subtitle="Track income and spending, and see where your money goes each month.">
         <button className={ui.btnGhost} onClick={() => openCreate("income")}>
-          + Income
+          <Plus size={16} /> Income
         </button>
         <button className={ui.btn} onClick={() => openCreate("expense")}>
-          + Expense
+          <Plus size={16} /> Expense
         </button>
       </PageHeader>
 
@@ -133,41 +137,33 @@ const Finance = () => {
 
       {summary && (
         <div className={ui.stack}>
-          <div className={ui.grid4}>
-            <div className={ui.card}>
-              <div className={ui.stat}>
-                <span className={`${ui.statValue} ${styles.income}`}>{formatMoney(summary.income, currency)}</span>
-                <span className={ui.statLabel}>Income</span>
-              </div>
+          <div className={ui.stats}>
+            <div className={ui.stat}>
+              <span className={`${ui.statValue} ${styles.income}`}>{formatMoney(summary.income, currency)}</span>
+              <span className={ui.statLabel}>Income</span>
             </div>
-            <div className={ui.card}>
-              <div className={ui.stat}>
-                <span className={`${ui.statValue} ${styles.expense}`}>{formatMoney(summary.spent, currency)}</span>
-                <span className={ui.statLabel}>Spent</span>
-              </div>
+            <div className={ui.stat}>
+              <span className={`${ui.statValue} ${styles.expense}`}>{formatMoney(summary.spent, currency)}</span>
+              <span className={ui.statLabel}>Spent</span>
             </div>
-            <div className={ui.card}>
-              <div className={ui.stat}>
-                <span className={ui.statValue}>{formatMoney(summary.balance, currency)}</span>
-                <span className={ui.statLabel}>Balance</span>
-              </div>
+            <div className={ui.stat}>
+              <span className={ui.statValue}>{formatMoney(summary.balance, currency)}</span>
+              <span className={ui.statLabel}>Balance</span>
             </div>
-            <div className={ui.card}>
-              <div className={ui.stat}>
-                <span className={ui.statValue}>
-                  {summary.budget ? `${summary.budgetUsed}%` : "—"}
-                </span>
-                <span className={ui.statLabel}>
-                  {summary.budget ? `of ${formatMoney(summary.budget, currency)} budget` : "No budget (Settings)"}
-                </span>
-                {summary.budget > 0 && <ProgressBar value={summary.budgetUsed} tone={budgetTone} height={6} />}
-              </div>
+            <div className={ui.stat}>
+              <span className={ui.statValue}>
+                {summary.budget ? `${summary.budgetUsed}%` : "—"}
+              </span>
+              <span className={ui.statLabel}>
+                {summary.budget ? `of ${formatMoney(summary.budget, currency)} budget` : "No budget set"}
+              </span>
+              {summary.budget > 0 && <ProgressBar value={summary.budgetUsed} tone={budgetTone} />}
             </div>
           </div>
 
           <div className={styles.columns}>
             <div className={ui.card}>
-              <h3 className={ui.cardTitle}>TRANSACTIONS</h3>
+              <h3 className={ui.cardTitle}>Transactions</h3>
 
               {transactions.length === 0 ? (
                 <p className={ui.empty}>No transactions this month.</p>
@@ -175,11 +171,10 @@ const Finance = () => {
                 <div className={ui.list}>
                   {transactions.map((t) => (
                     <div key={t._id} className={ui.listItem}>
-                      <span className={t.type === "income" ? styles.dotIncome : styles.dotExpense} />
                       <div className={styles.txText}>
                         <span>{t.note || t.category}</span>
                         <small>
-                          {t.category} · {formatDay(t.day)}
+                          {t.category}, {formatDay(t.day)}
                         </small>
                       </div>
                       <span className={t.type === "income" ? styles.income : styles.expense}>
@@ -189,7 +184,7 @@ const Finance = () => {
                       <button className={ui.iconBtn} onClick={() => openEdit(t)} aria-label="Edit">
                         <Pencil size={14} />
                       </button>
-                      <button className={ui.iconBtn} onClick={() => handleDelete(t._id)} aria-label="Delete">
+                      <button className={ui.iconBtn} onClick={() => setToDelete(t)} aria-label="Delete">
                         <Trash2 size={14} />
                       </button>
                     </div>
@@ -199,7 +194,7 @@ const Finance = () => {
             </div>
 
             <div className={ui.card}>
-              <h3 className={ui.cardTitle}>SPENDING BY CATEGORY</h3>
+              <h3 className={ui.cardTitle}>Spending by category</h3>
 
               {summary.byCategory.length === 0 ? (
                 <p className={ui.empty}>No expenses yet.</p>
@@ -210,7 +205,7 @@ const Finance = () => {
                       <div className={ui.spread}>
                         <span className={styles.small}>{c.category}</span>
                         <span className={ui.muted}>
-                          {formatMoney(c.amount, currency)} · {Math.round((c.amount / summary.spent) * 100)}%
+                          {formatMoney(c.amount, currency)} ({Math.round((c.amount / summary.spent) * 100)}%)
                         </span>
                       </div>
                       <ProgressBar value={(c.amount / summary.byCategory[0].amount) * 100} height={6} />
@@ -225,7 +220,7 @@ const Finance = () => {
 
       <Modal
         isOpen={showForm}
-        title={`${editingId ? "Edit" : "Add"} ${form.type === "income" ? "Income" : "Expense"}`}
+        title={`${editingId ? "Edit" : "Add"} ${form.type === "income" ? "income" : "expense"}`}
         onClose={() => setShowForm(false)}
       >
         <form className={ui.form} onSubmit={handleSubmit}>
@@ -283,10 +278,19 @@ const Finance = () => {
           </div>
 
           <button className={ui.btn} type="submit">
-            {editingId ? "Save Changes" : "Add"}
+            {editingId ? "Save changes" : "Add"}
           </button>
         </form>
       </Modal>
+
+      <ConfirmModal
+        isOpen={Boolean(toDelete)}
+        title="Delete transaction?"
+        message={`Delete "${toDelete?.note || toDelete?.category}" (${formatMoney(toDelete?.amount, currency)})?`}
+        confirmText="Delete"
+        onConfirm={handleDelete}
+        onCancel={() => setToDelete(null)}
+      />
     </AppShell>
   );
 };

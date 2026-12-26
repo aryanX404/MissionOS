@@ -1,0 +1,42 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.6rem;
+  white-space: nowrap;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.bars i {
+  width: 3px;
+  height: 5px;
+  background: var(--border-light);
+}
+
+.bars i:nth-child(2) {
+  height: 8px;
+}
+
+.bars i:nth-child(3) {
+  height: 11px;
+}
+
+.bars .on {
+  background: var(--accent);
+}
+
+.medium .on {
+  background: var(--warn);
+}
+
+.high .on {
+  background: var(--danger);
+}

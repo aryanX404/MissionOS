@@ -22,9 +22,7 @@ const Goals = () => {
         <GoalTabs selected={selected} setSelected={setSelected} />
 
         {/* key resets the section's state when the tab changes */}
-        <section className={styles.content}>
-          <GoalSection key={selected} category={selected} />
-        </section>
+        <GoalSection key={selected} category={selected} />
       </div>
     </AppShell>
   );

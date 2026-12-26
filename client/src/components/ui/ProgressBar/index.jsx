@@ -1,7 +1,7 @@
 import styles from "./ProgressBar.module.css";
 
 // value: 0-100. `tone` switches colour for warnings (e.g. budget almost used).
-const ProgressBar = ({ value = 0, tone = "accent", height = 8 }) => (
+const ProgressBar = ({ value = 0, tone = "accent", height = 6 }) => (
   <div className={styles.track} style={{ height }}>
     <div
       className={`${styles.fill} ${styles[tone]}`}

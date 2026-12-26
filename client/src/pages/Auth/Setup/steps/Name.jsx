@@ -1,4 +1,5 @@
 import styles from "../Setup.module.css";
+import SetupSteps from "../components/SetupSteps";
 import CyberButton from "../../../../components/ui/CyberButton";
 
 const Name = ({ nextStep, name, setName }) => {
@@ -14,15 +15,14 @@ const Name = ({ nextStep, name, setName }) => {
 
             <form className={styles.card} onSubmit={handleSubmit}>
 
-                <p className={styles.badge}>
-                    STEP 1 OF 4
-                </p>
+                <SetupSteps step={1} />
 
                 <h1>What should MissionOS call you?</h1>
 
                 <input
                     className={styles.input}
-                    placeholder="Enter your name"
+                    placeholder="Your name"
+                    aria-label="Your name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     autoFocus

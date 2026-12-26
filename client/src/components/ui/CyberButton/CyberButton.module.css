@@ -1,83 +1,61 @@
 .button {
-
-    position: relative;
-
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 16px 34px;
-
-    background: transparent;
-
-    cursor: pointer;
-
-    overflow: hidden;
-
-    transition: var(--transition);
-
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: .5px;
-
-    clip-path: polygon(
-        12px 0,
-        100% 0,
-        100% calc(100% - 12px),
-        calc(100% - 12px) 100%,
-        0 100%,
-        0 12px
-    );
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border: none;
+  clip-path: var(--cut);
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition);
 }
 
-.button span{
-    position: relative;
-    z-index: 2;
+.button span {
+  position: relative;
 }
 
-/* ==========================
-    PRIMARY
-========================== */
-
-.primary{
-
-    color: var(--accent);
-
-    border: 1px solid var(--accent);
-
-    box-shadow: 0 0 12px var(--glow-soft);
+/* clip-path cuts off an outer outline, so draw the focus ring inside */
+.button:focus-visible {
+  outline-offset: -5px;
 }
 
-.primary:hover{
-
-    background: rgba(0,199,106,.08);
-
-    box-shadow:
-        0 0 18px var(--glow-medium),
-        inset 0 0 12px rgba(0,199,106,.08);
-
-    transform: translateY(-2px);
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-/* ==========================
-    SECONDARY
-========================== */
-
-.secondary{
-
-    color: var(--text-primary);
-
-    border: 1px solid var(--border-light);
+.primary {
+  background: var(--accent);
+  color: #00150b;
 }
 
-.secondary:hover{
+.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
 
-    color: var(--accent);
+.primary:focus-visible {
+  outline-color: #00150b;
+}
 
-    border-color: var(--accent);
+/* An outlined shape with cut corners: the button is the line colour,
+   and ::before covers everything except a 1px edge. */
+.secondary {
+  background: var(--border-light);
+  color: var(--text-primary);
+}
 
-    box-shadow: 0 0 16px var(--glow-soft);
+.secondary::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--bg-primary);
+  clip-path: var(--cut);
+}
 
-    transform: translateY(-2px);
+.secondary:hover {
+  background: var(--accent);
+  color: var(--accent);
 }

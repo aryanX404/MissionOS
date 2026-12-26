@@ -107,7 +107,7 @@ const Settings = () => {
       <div className={styles.layout}>
         {/* Profile + preferences */}
         <form className={`${ui.card} ${ui.form}`} onSubmit={handleProfile}>
-          <h3 className={ui.cardTitle}>PROFILE</h3>
+          <h3 className={ui.cardTitle}>Profile</h3>
 
           <div className={ui.row}>
             <div className={ui.field}>
@@ -169,7 +169,7 @@ const Settings = () => {
           <Feedback status={profileStatus} />
 
           <button className={ui.btn} type="submit">
-            Save Profile
+            Save profile
           </button>
         </form>
 
@@ -177,7 +177,7 @@ const Settings = () => {
           {/* AI status */}
           <div className={ui.card}>
             <h3 className={ui.cardTitle}>
-              AI ENGINE
+              AI engine
               <span className={aiStatus?.provider === "openai" ? ui.pill : ui.pillMuted}>
                 {aiStatus?.provider === "openai" ? "OpenAI" : "Offline"}
               </span>
@@ -199,7 +199,7 @@ const Settings = () => {
 
           {/* Password */}
           <form className={`${ui.card} ${ui.form}`} onSubmit={handlePassword}>
-            <h3 className={ui.cardTitle}>CHANGE PASSWORD</h3>
+            <h3 className={ui.cardTitle}>Change password</h3>
 
             <input
               className={ui.input}
@@ -229,13 +229,13 @@ const Settings = () => {
             <Feedback status={passwordStatus} />
 
             <button className={ui.btnGhost} type="submit" disabled={!passwords.current || !passwords.next}>
-              Update Password
+              Update password
             </button>
           </form>
 
           {/* Session + danger zone */}
           <div className={`${ui.card} ${styles.danger}`}>
-            <h3 className={ui.cardTitle}>ACCOUNT</h3>
+            <h3 className={ui.cardTitle}>Account</h3>
             <div className={ui.row}>
               <button className={ui.btnGhost} onClick={logout}>
                 Log out
@@ -248,7 +248,7 @@ const Settings = () => {
         </div>
       </div>
 
-      <Modal isOpen={showDelete} title="Delete Account" onClose={() => setShowDelete(false)}>
+      <Modal isOpen={showDelete} title="Delete account" onClose={() => setShowDelete(false)}>
         <form className={ui.form} onSubmit={handleDelete}>
           <p className={ui.secondary}>
             This permanently deletes your account and all goals, missions, habits, transactions, journal

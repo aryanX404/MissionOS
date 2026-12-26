@@ -1,16 +1,10 @@
-.card {
-  background: #181818;
-  border: 1px solid rgba(0, 255, 140, 0.12);
-  border-radius: 16px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
+.header {
+  align-items: flex-start;
+  margin-bottom: 24px;
 }
 
-.card h2 {
-  font-size: 1.1rem;
-  margin-bottom: 6px;
+.heading {
+  font-size: 1.05rem;
 }
 
 .empty {
@@ -30,10 +24,14 @@
   display: flex;
   gap: 18px;
   position: relative;
-  padding-bottom: 22px;
+  padding-bottom: 28px;
 }
 
 /* vertical line between markers */
+.phase:last-child {
+  padding-bottom: 0;
+}
+
 .phase:not(:last-child)::before {
   content: "";
   position: absolute;
@@ -47,49 +45,44 @@
 .marker {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Orbitron", sans-serif;
+  font-family: var(--font-heading);
   font-size: 0.8rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: var(--text-muted);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
   flex-shrink: 0;
 }
 
 .active .marker {
   border-color: var(--accent);
   color: var(--accent);
-  box-shadow: 0 0 12px var(--glow-medium);
 }
 
 .completed .marker {
   background: var(--accent);
   border-color: var(--accent);
-  color: #000;
+  color: #00150b;
 }
 
 .body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
 .body h3 {
-  font-size: 0.95rem;
+  font-size: 1rem;
+  line-height: 32px;
 }
 
 .body p {
   color: var(--text-secondary);
-  font-size: 0.85rem;
-  line-height: 1.6;
-}
-
-.pending .body {
-  opacity: 0.75;
+  font-size: 0.92rem;
 }
 
 .focus {
@@ -99,9 +92,9 @@
 }
 
 .focus span {
-  font-size: 0.72rem;
-  padding: 3px 9px;
+  font-size: 0.82rem;
+  padding: 2px 8px;
   border-radius: 6px;
-  background: rgba(0, 199, 106, 0.08);
-  color: var(--green-300);
+  background: var(--bg-hover);
+  color: var(--text-secondary);
 }

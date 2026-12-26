@@ -1,0 +1,65 @@
+/* Shared by Login, Signup and Setup */
+.container {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.brand {
+  display: inline-block;
+  margin-bottom: 28px;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.card h1 {
+  font-size: 1.7rem;
+}
+
+.subtitle {
+  margin: 6px 0 28px;
+  color: var(--text-secondary);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form > button {
+  margin-top: 6px;
+}
+
+.footerText {
+  margin-top: 24px;
+  color: var(--text-secondary);
+}
+
+.footerText a {
+  color: var(--accent);
+}
+
+.footerText a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 20px;
+  }
+}

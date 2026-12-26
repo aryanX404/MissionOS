@@ -1,11 +1,12 @@
 import { useState } from "react";
 import styles from "./GoalForm.module.css";
+import ui from "../../../../components/ui/ui.module.css";
 import { GOAL_STATUSES } from "../../../../constants/goals";
 import { toInputDate } from "../../../../utils/date";
 
 // Used for both creating and editing a goal.
 // `initialGoal` is undefined when creating.
-const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save Goal" }) => {
+const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save goal" }) => {
   const isEditing = Boolean(initialGoal);
   const hasMilestones = initialGoal?.milestones?.length > 0;
 
@@ -59,12 +60,14 @@ const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save Goal" }) => {
   };
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
-      <div className={styles.group}>
-        <label>Title *</label>
+    <form className={ui.form} onSubmit={handleSubmit}>
+      <div className={ui.field}>
+        <label className={ui.label} htmlFor="goal-title">Title *</label>
 
         <input
           type="text"
+          id="goal-title"
+          className={ui.input}
           name="title"
           value={formData.title}
           onChange={handleChange}
@@ -73,11 +76,13 @@ const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save Goal" }) => {
         />
       </div>
 
-      <div className={styles.group}>
-        <label>Description</label>
+      <div className={ui.field}>
+        <label className={ui.label} htmlFor="goal-description">Description</label>
 
         <textarea
           rows="3"
+          id="goal-description"
+          className={ui.input}
           name="description"
           value={formData.description}
           onChange={handleChange}
@@ -86,21 +91,29 @@ const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save Goal" }) => {
       </div>
 
       <div className={styles.row}>
-        <div className={styles.group}>
-          <label>Priority</label>
+        <div className={ui.field}>
+          <label className={ui.label} htmlFor="goal-priority">Priority</label>
 
-          <select name="priority" value={formData.priority} onChange={handleChange}>
+          <select
+            id="goal-priority"
+            className={ui.input}
+            name="priority"
+            value={formData.priority}
+            onChange={handleChange}
+          >
             <option>High</option>
             <option>Medium</option>
             <option>Low</option>
           </select>
         </div>
 
-        <div className={styles.group}>
-          <label>Deadline</label>
+        <div className={ui.field}>
+          <label className={ui.label} htmlFor="goal-deadline">Deadline</label>
 
           <input
             type="date"
+            id="goal-deadline"
+            className={ui.input}
             name="deadline"
             value={formData.deadline}
             onChange={handleChange}
@@ -109,11 +122,13 @@ const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save Goal" }) => {
       </div>
 
       <div className={styles.row}>
-        <div className={styles.group}>
-          <label>Hours per day</label>
+        <div className={ui.field}>
+          <label className={ui.label} htmlFor="goal-estimatedDailyHours">Hours per day</label>
 
           <input
             type="number"
+            id="goal-estimatedDailyHours"
+            className={ui.input}
             name="estimatedDailyHours"
             min="0.5"
             max="16"
@@ -124,10 +139,16 @@ const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save Goal" }) => {
         </div>
 
         {isEditing && (
-          <div className={styles.group}>
-            <label>Status</label>
+          <div className={ui.field}>
+            <label className={ui.label} htmlFor="goal-status">Status</label>
 
-            <select name="status" value={formData.status} onChange={handleChange}>
+            <select
+            id="goal-status"
+            className={ui.input}
+            name="status"
+            value={formData.status}
+            onChange={handleChange}
+          >
               {GOAL_STATUSES.map((status) => (
                 <option key={status} value={status}>
                   {status[0].toUpperCase() + status.slice(1)}
@@ -139,14 +160,15 @@ const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save Goal" }) => {
       </div>
 
       {isEditing && (
-        <div className={styles.group}>
-          <label>
+        <div className={ui.field}>
+          <label className={ui.label} htmlFor="goal-progress">
             Progress: {formData.progress}%
             {hasMilestones && " (calculated from milestones)"}
           </label>
 
           <input
             type="range"
+            id="goal-progress"
             name="progress"
             min="0"
             max="100"
@@ -158,10 +180,10 @@ const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save Goal" }) => {
         </div>
       )}
 
-      {error && <p className={styles.error}>{error}</p>}
+      {error && <p className={ui.error}>{error}</p>}
 
       <div className={styles.actions}>
-        <button className={styles.save} type="submit" disabled={saving}>
+        <button className={ui.btn} type="submit" disabled={saving}>
           {saving ? "Saving..." : submitLabel}
         </button>
       </div>

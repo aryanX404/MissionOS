@@ -1,4 +1,5 @@
 import styles from "../Setup.module.css";
+import SetupSteps from "../components/SetupSteps";
 import CyberButton from "../../../../components/ui/CyberButton";
 import { FOCUS_AREAS } from "../../../../constants/focusAreas";
 
@@ -19,11 +20,9 @@ const Focus = ({ nextStep, focusAreas, setFocusAreas }) => {
 
             <div className={styles.card}>
 
-                <p className={styles.badge}>
-                    STEP 3 OF 4
-                </p>
+                <SetupSteps step={3} />
 
-                <h1>Select Your Focus Areas</h1>
+                <h1>Pick your focus areas</h1>
 
                 <p className={styles.description}>
                     Choose the areas you want MissionOS to prioritize.
@@ -45,7 +44,7 @@ const Focus = ({ nextStep, focusAreas, setFocusAreas }) => {
                 </div>
 
                 <CyberButton onClick={nextStep}>
-                    Finish Setup
+                    Continue
                 </CyberButton>
 
             </div>

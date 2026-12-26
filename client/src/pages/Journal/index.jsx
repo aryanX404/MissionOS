@@ -110,7 +110,7 @@ const Journal = () => {
         {/* Editor */}
         <form ref={formRef} className={`${ui.card} ${ui.form}`} onSubmit={handleSubmit}>
           <h3 className={ui.cardTitle}>
-            {editingId ? "EDIT ENTRY" : "NEW ENTRY"}
+            {editingId ? "Edit entry" : "New entry"}
             {editingId && (
               <button type="button" className={`${ui.btnGhost} ${ui.small}`} onClick={resetForm}>
                 Cancel
@@ -181,7 +181,7 @@ const Journal = () => {
           {error && <p className={ui.error}>{error}</p>}
 
           <button className={ui.btn} type="submit" disabled={saving}>
-            {saving ? "Saving..." : editingId ? "Save Changes" : "Save Entry"}
+            {saving ? "Saving..." : editingId ? "Save changes" : "Save entry"}
           </button>
         </form>
 
@@ -242,7 +242,7 @@ const Journal = () => {
 
       <ConfirmModal
         isOpen={Boolean(toDelete)}
-        title="Delete Entry"
+        title="Delete entry?"
         message="Delete this journal entry? This can't be undone."
         confirmText="Delete"
         onConfirm={handleDelete}

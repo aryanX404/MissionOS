@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import ui from "../../../../components/ui/ui.module.css";
 import styles from "../Setup.module.css";
+import SetupSteps from "../components/SetupSteps";
 import CyberButton from "../../../../components/ui/CyberButton";
 import { completeSetup } from "../../../../services/authService";
 import { createGoal } from "../../../../services/goalService";
@@ -37,20 +39,20 @@ const Complete = ({ answers }) => {
   return (
     <div className={styles.container}>
       <div className={styles.card}>
-        <p className={styles.badge}>INITIALIZATION COMPLETE</p>
+        <SetupSteps step={4} />
 
-        <h1>MissionOS is Ready</h1>
+        <h1>You're ready</h1>
 
         <p className={styles.description}>
-          Your personal AI operating system has been initialized successfully.
+          Open a goal and generate its roadmap to get your first daily mission.
           {answers.goals.length > 0 &&
-            ` ${answers.goals.length} goal${answers.goals.length > 1 ? "s" : ""} will be added to your Long Term goals.`}
+            ` ${answers.goals.length} goal${answers.goals.length > 1 ? "s" : ""} will be added to your long-term goals.`}
         </p>
 
-        {error && <p className={styles.description}>{error}</p>}
+        {error && <p className={ui.error}>{error}</p>}
 
         <CyberButton onClick={handleFinish} disabled={saving}>
-          {saving ? "Saving..." : "Enter Dashboard"}
+          {saving ? "Saving..." : "Open dashboard"}
         </CyberButton>
       </div>
     </div>

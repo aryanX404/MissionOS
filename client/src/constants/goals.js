@@ -1,7 +1,7 @@
 export const GOAL_CATEGORIES = [
   {
     id: "longTerm",
-    title: "Long Term",
+    title: "Long term",
     singular: "Long Term Goal",
     description: "Define the goals that shape your future and track your progress over months or years.",
   },
@@ -31,13 +31,13 @@ export const GOAL_CATEGORIES = [
   },
   {
     id: "health",
-    title: "Health & Fitness",
+    title: "Health & fitness",
     singular: "Health Goal",
     description: "Fitness, sleep, nutrition and everything that keeps your body running.",
   },
   {
     id: "personal",
-    title: "Personal Development",
+    title: "Personal development",
     singular: "Personal Goal",
     description: "Languages, reading, mindset and the person you want to become.",
   },

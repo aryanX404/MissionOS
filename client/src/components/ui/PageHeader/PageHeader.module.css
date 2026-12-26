@@ -7,16 +7,15 @@
 }
 
 .header h1 {
-  font-family: "Orbitron", sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.8rem;
   color: var(--text-primary);
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .header p {
   color: var(--text-secondary);
-  max-width: 650px;
-  line-height: 1.7;
+  max-width: 75ch;
 }
 
 .actions {
@@ -25,8 +24,9 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 640px) {
   .header {
     flex-direction: column;
+    margin-bottom: 20px;
   }
 }

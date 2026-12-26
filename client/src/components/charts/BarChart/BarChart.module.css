@@ -6,17 +6,26 @@
 
 .plot {
   position: relative;
+  margin-top: 14px;
   display: flex;
   align-items: flex-end;
   gap: 2px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--border);
+}
+
+.topLabel {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  right: 0;
+  color: var(--text-muted);
+  font-size: 0.74rem;
 }
 
 .gridLine {
   position: absolute;
   left: 0;
   right: 0;
-  border-top: 1px dashed rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border);
   pointer-events: none;
 }
 
@@ -35,7 +44,7 @@
   width: 100%;
   max-width: 28px;
   min-height: 0;
-  border-radius: 4px 4px 0 0;
+  border-radius: 2px 2px 0 0;
   background: var(--green-600);
   transition: background 0.15s;
 }
@@ -54,10 +63,10 @@
   flex-direction: column;
   gap: 2px;
   padding: 6px 10px;
-  border-radius: 8px;
-  background: #1d1d1d;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 0.72rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
   color: var(--text-secondary);
   white-space: nowrap;
   pointer-events: none;
@@ -75,7 +84,7 @@
 
 .axis span {
   flex: 1;
-  font-size: 0.62rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
   text-align: center;
   white-space: nowrap;

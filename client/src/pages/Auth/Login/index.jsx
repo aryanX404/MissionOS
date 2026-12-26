@@ -1,8 +1,9 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { login } from "../../../services/authService";
 import { STORAGE_KEYS } from "../../../utils/storage";
-import styles from "./Login.module.css";
+import styles from "../Auth.module.css";
+import ui from "../../../components/ui/ui.module.css";
 import CyberButton from "../../../components/ui/CyberButton";
 
 const Login = () => {
@@ -48,45 +49,55 @@ const Login = () => {
   return (
     <div className={styles.container}>
       <div className={styles.card}>
-        <p className={styles.badge}>MISSIONOS</p>
+        <Link to="/" className={styles.brand}>
+          MissionOS
+        </Link>
 
-        <h1>Welcome Back</h1>
+        <h1>Welcome back</h1>
 
-        <p className={styles.subtitle}>Sign in to continue your mission.</p>
+        <p className={styles.subtitle}>Log in to continue your mission.</p>
 
         <form className={styles.form} onSubmit={handleSubmit}>
-          <div className={styles.field}>
-            <label>Email</label>
+          <div className={ui.field}>
+            <label className={ui.label} htmlFor="email">Email</label>
 
             <input
+              id="email"
+              className={ui.input}
               type="email"
               name="email"
+              autoComplete="email"
+              required
               value={formData.email}
               onChange={handleChange}
             />
           </div>
 
-          <div className={styles.field}>
-            <label>Password</label>
+          <div className={ui.field}>
+            <label className={ui.label} htmlFor="password">Password</label>
 
             <input
+              id="password"
+              className={ui.input}
               type="password"
               name="password"
+              autoComplete="current-password"
+              required
               value={formData.password}
               onChange={handleChange}
             />
           </div>
 
-          {error && <p className={styles.error}>{error}</p>}
+          {error && <p className={ui.error}>{error}</p>}
 
           <CyberButton type="submit" disabled={loading}>
-            {loading ? "Signing In..." : "Login"}
+            {loading ? "Logging in..." : "Log in"}
           </CyberButton>
         </form>
 
         <p className={styles.footerText}>
           Don't have an account?{" "}
-          <span onClick={() => navigate("/signup")}>Create Account</span>
+          <Link to="/signup">Create account</Link>
         </p>
       </div>
     </div>

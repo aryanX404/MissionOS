@@ -76,11 +76,11 @@ const AICoach = () => {
   return (
     <AppShell>
       <PageHeader
-        title="AI Coach"
+        title="AI coach"
         subtitle={
           aiStatus?.provider === "openai"
             ? `Powered by ${aiStatus.model}. The coach reads your goals, missions, habits, finance and mood.`
-            : "Running on the offline coach: rule-based answers built from your real data. Add an OpenAI key on the server for free-form AI answers."
+            : "Answers come from your own goals, habits, spending and mood, using built-in rules."
         }
       >
         {messages.length > 0 && (
@@ -94,9 +94,9 @@ const AICoach = () => {
         <div className={styles.messages}>
           {messages.length === 0 && !sending && (
             <div className={styles.welcome}>
-              <h3>Hi! I'm your MissionOS coach.</h3>
+              <h3>What do you need help with?</h3>
               <p className={ui.secondary}>
-                Ask me what to focus on, how you're doing, or for help when you're stuck.
+                Ask what to focus on, how you're doing, or for help when you're stuck.
               </p>
             </div>
           )}
@@ -135,9 +135,10 @@ const AICoach = () => {
             className={ui.input}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask your coach..."
+            placeholder="Ask your coach"
+            aria-label="Message"
           />
-          <button className={ui.btn} type="submit" disabled={sending || !input.trim()}>
+          <button className={ui.btn} type="submit" disabled={sending || !input.trim()} aria-label="Send">
             <Send size={15} />
           </button>
         </form>
@@ -145,7 +146,7 @@ const AICoach = () => {
 
       <ConfirmModal
         isOpen={confirmClear}
-        title="Clear Conversation"
+        title="Clear conversation?"
         message="Delete the whole conversation with your coach?"
         confirmText="Clear"
         onConfirm={handleClear}
