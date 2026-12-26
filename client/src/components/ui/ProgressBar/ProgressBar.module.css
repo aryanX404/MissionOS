@@ -1,0 +1,26 @@
+.track {
+  width: 100%;
+  background: var(--progress-track, var(--surface-3));
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transition: transform 250ms ease-out;
+}
+
+.accent {
+  background: var(--accent);
+}
+
+/* warn / danger also get a label next to them in the pages */
+.warn {
+  background: var(--warning);
+}
+
+.danger {
+  background: var(--danger);
+}

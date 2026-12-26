@@ -1,0 +1,77 @@
+.diff {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken, var(--bg-hover));
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.added {
+  border-left-color: var(--success);
+}
+
+.added .icon {
+  color: var(--success);
+}
+
+.removed {
+  border-left-color: var(--danger);
+}
+
+.removed .icon {
+  color: var(--danger);
+}
+
+.removed strong {
+  text-decoration: line-through;
+}
+
+.changed,
+.moved {
+  border-left-color: var(--accent);
+}
+
+.changed .icon,
+.moved .icon {
+  color: var(--accent);
+}
+
+.detail {
+  color: var(--text-muted);
+}
+
+.none {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Not a change: what the change means for the timeline. */
+.warning {
+  border-left-color: var(--warning);
+}
+
+.warning .icon {
+  color: var(--warning);
+}
+
+.note .icon {
+  color: var(--text-muted);
+}

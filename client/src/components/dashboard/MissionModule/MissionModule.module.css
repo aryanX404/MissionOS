@@ -1,0 +1,122 @@
+/* The "Today" card: a black block inside the white HudCard */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--bg-ink);
+  color: var(--on-inverse);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  --progress-track: var(--surface-3); /* ProgressBar track on black */
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.label {
+  color: var(--cobalt-200);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.section h2 {
+  margin: 0;
+  color: var(--on-inverse);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-on-ink-2);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressBar {
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-3);
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--on-inverse);
+}
+
+.completed {
+  color: var(--cobalt-200);
+}
+
+.pending {
+  color: var(--text-on-ink-2);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stat {
+  border-radius: 10px;
+  background: var(--bg-ink-2);
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.stat h3 {
+  margin: 0;
+  color: var(--on-inverse);
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat p {
+  margin-top: 2px;
+  color: var(--text-on-ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.button {
+  min-height: 48px;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-inverse);
+  padding: 12px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  transition: background var(--transition);
+}
+
+.button:hover {
+  background: var(--accent-hover);
+}

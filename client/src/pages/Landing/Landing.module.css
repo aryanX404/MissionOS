@@ -1,0 +1,56 @@
+/* Three voices: Bricolage Grotesque for headings, Newsreader italic for
+   anything a person says, Inter for the rest. */
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
+}
+
+/* Headings take the colour of the block they sit on */
+.page :is(h1, h2, h3) {
+  color: inherit;
+}
+
+/* One width for every section. */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Sections are separated by space alone, never by a line. */
+.section {
+  padding: 72px 0;
+}
+
+.sectionTitle {
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@media (max-width: 960px) {
+  .sectionTitle {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .section {
+    padding: 44px 0;
+  }
+
+  .sectionTitle {
+    font-size: 38px;
+  }
+}

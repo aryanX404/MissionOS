@@ -1,0 +1,46 @@
+/* Words on top, the real screen below, cut off by the card's edge. */
+.card {
+  height: 620px;
+  background: var(--surface-3);
+}
+
+.words {
+  min-height: 148px;
+  padding: 30px 30px 0;
+}
+
+.words h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.words p {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.screen {
+  width: min(300px, calc(100% - 48px));
+  margin: 20px auto 0;
+}
+
+@media (max-width: 600px) {
+  .card {
+    height: 600px;
+  }
+
+  .words {
+    min-height: 136px;
+    padding: 26px 24px 0;
+  }
+
+  .words h3 {
+    font-size: 27px;
+  }
+}

@@ -1,0 +1,14 @@
+.phone {
+  display: block;
+  padding: 9px;
+  border-radius: 46px;
+  background: #0a0c10;
+  box-shadow: 0 0 0 1.5px #3a4150, 0 40px 60px -30px rgba(6, 10, 30, 0.55);
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 38px;
+}

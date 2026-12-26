@@ -1,0 +1,222 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.done {
+  opacity: 0.7;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text, var(--accent));
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.title,
+.description,
+.itemInput {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+.title {
+  padding: 4px 6px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  resize: none;
+}
+
+/* Grow with the text (long names wrap on phones). */
+.title,
+.description {
+  field-sizing: content;
+}
+
+.description {
+  padding: 4px 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+  resize: vertical;
+}
+
+.title:hover,
+.description:hover,
+.title:focus,
+.description:focus {
+  border-color: var(--border);
+  outline: none;
+}
+
+.title:focus,
+.description:focus,
+.itemInput:focus {
+  border-color: var(--accent);
+}
+
+.title:disabled,
+.description:disabled {
+  border-color: transparent;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 12px;
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: 0 6px;
+  margin: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken, var(--bg-hover));
+  font-size: 13px;
+}
+
+.itemRemove {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.itemRemove:hover {
+  color: var(--danger);
+}
+
+.itemInput {
+  width: 120px;
+  padding: 3px 10px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+}
+
+.weeks,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.weeks span {
+  min-width: 44px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.weeks button,
+.tools button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.weeks button:hover:not(:disabled),
+.tools button:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.tools .delete:hover:not(:disabled) {
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.weeks button:disabled,
+.tools button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.add:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}

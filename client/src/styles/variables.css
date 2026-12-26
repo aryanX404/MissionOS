@@ -1,0 +1,213 @@
+/* ==========================================================================
+   MissionOS colours and type.
+   Every colour in the app comes from here. Light is the default;
+   [data-theme="dark"] on <html> switches to dark (set by index.html + useTheme).
+   Older token names at the bottom point at the new ones, so older modules
+   keep working.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces: soft off-whites, never pure white (it glares) */
+  --bg: #e7eaef;
+  --surface: #f2f4f7;
+  --surface-2: #e6e9ef;        /* hover, subtle fills, tracks */
+  --surface-3: #d8dde5;        /* pressed, empty progress */
+
+  /* Layers, from the back to the front: the page (--bg), a well cut into a
+     card, the card (--surface), a tile lying on the card, a dialog */
+  --well: #e3e7ed;
+  --raised: #f8fafd;
+  --overlay: rgba(14, 17, 22, 0.45);
+
+  /* Text */
+  --text: #0e1116;
+  --text-muted: #4f5665;       /* 6.7:1 on --surface */
+  --text-faint: #5f6675;       /* placeholders, 5.2:1 on --surface */
+
+  /* Lines */
+  --border: #d9dee6;
+  --border-strong: #b6bdc9;
+
+  /* Accent (MissionOS blue) */
+  --accent: #2b4cff;
+  --accent-hover: #1a33c4;
+  --accent-text: #2440e0;      /* blue text on surfaces, 6:1 */
+  --accent-soft: #dfe5fb;      /* tinted background */
+  --on-accent: #f5f7fb;        /* text on an accent background */
+
+  /* Status (always paired with a word, never colour alone) */
+  --success: #13723a;
+  --success-soft: #d5ebdd;
+  --warning: #7d5100;
+  --warning-soft: #f5e6c4;
+  --danger: #b3330a;
+  --danger-soft: #f6dcd3;
+  --danger-border: #e8b8a6;
+  --streak: #b23a08;
+  --streak-soft: #f7e2d3;
+
+  /* A day's ring on the calendar, by how much of it was done */
+  --ring-full: #0f6b33;
+  --ring-good: #36894f;
+  --ring-some: #a86c08;
+  --ring-low: #c4441a;
+
+  /* Activity boxes: the more was done, the stronger the green */
+  --heat-0: #dde1e8;
+  --heat-1: #b3d9c0;
+  --heat-2: #76bb8d;
+  --heat-3: #36894f;
+  --heat-4: #0f5a2b;
+
+  /* Inverted block (tooltips) */
+  --inverse: #0e1116;
+  --on-inverse: #f2f4f7;
+  --on-inverse-muted: #c4c8d2;
+
+  --focus-ring: #2b4cff;
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 2px rgba(20, 30, 70, 0.06), 0 16px 32px -20px rgba(20, 30, 70, 0.32);
+  --shadow-raised: 0 1px 2px rgba(20, 30, 70, 0.1), 0 6px 14px -8px rgba(20, 30, 70, 0.26);
+  --shadow-well: inset 0 1px 3px rgba(20, 30, 70, 0.16), 0 1px 0 rgba(255, 255, 255, 0.6);
+  /* A blue panel lies on two more sheets of itself */
+  --shadow-stack: 0 9px 0 -4px color-mix(in srgb, var(--panel) 48%, var(--bg)), 0 18px 0 -9px color-mix(in srgb, var(--panel) 24%, var(--bg));
+  --bar: rgba(242, 244, 247, 0.88);     /* phone top and bottom bars, over a blur */
+
+  /* The Today panel: the one solid block of colour in the app */
+  --panel: #2b4cff;
+  --panel-muted: rgba(255, 255, 255, 0.82);
+  --panel-line: rgba(255, 255, 255, 0.22);
+  --panel-ink: #101746;        /* dark block on the panel */
+  --shadow-pop: 0 16px 40px -16px rgba(14, 17, 22, 0.3);
+  --grid-dot: transparent;
+
+  /* Type: Inter for reading and controls, one display face for every title
+     and big number, one italic for lines the app says to you and goal notes */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-voice: "Newsreader", Georgia, serif;
+  --font-heading: var(--font-display);
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "Inter", system-ui, sans-serif;
+
+  /* Spacing scale: 4 / 8 / 12 / 16 / 24 / 32 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Layout */
+  --sidebar-width: 220px;
+  --content-max: 960px;
+  --header-height: 56px;
+  --bottom-nav-height: 64px;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --transition: 0.18s ease;
+
+  /* ---- Older names, kept so older modules keep working ---- */
+  --bg-primary: var(--bg);
+  --bg-secondary: var(--surface);
+  --bg-card: var(--surface);
+  --bg-hover: var(--surface-2);
+  --bg-sunken: var(--surface-2);
+  --bg-ink: var(--inverse);
+  --bg-ink-2: var(--surface-3);
+  --dot-grid: var(--grid-dot);
+  --text-primary: var(--text);
+  --text-secondary: var(--text-muted);
+  --text-on-ink: var(--on-inverse);
+  --text-on-ink-2: var(--on-inverse-muted);
+  --border-light: var(--border-strong);
+  --glow-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --glow-medium: color-mix(in srgb, var(--accent) 22%, transparent);
+  --glow-strong: color-mix(in srgb, var(--accent) 32%, transparent);
+  --accent-ink: var(--accent-text);
+  --cobalt-50: var(--accent-soft);
+  --cobalt-100: color-mix(in srgb, var(--accent) 25%, var(--surface));
+  --cobalt-200: color-mix(in srgb, var(--accent) 45%, var(--surface));
+  --cobalt-300: color-mix(in srgb, var(--accent) 70%, var(--surface));
+  --cobalt-500: var(--accent);
+  --cobalt-600: var(--accent-hover);
+  --cobalt-700: var(--accent-hover);
+  --green-100: var(--cobalt-50);
+  --green-200: var(--cobalt-100);
+  --green-300: var(--cobalt-200);
+  --green-400: var(--cobalt-300);
+  --green-500: var(--accent);
+  --green-600: var(--accent-hover);
+  --green-700: var(--accent-hover);
+  --green-800: var(--accent-hover);
+  --green-900: var(--accent-hover);
+  --space-xs: var(--space-1);
+  --space-sm: var(--space-2);
+  --space-md: var(--space-4);
+  --space-lg: var(--space-5);
+  --space-xl: var(--space-6);
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0d1015;
+  --surface: #161a22;
+  --surface-2: #1e232d;
+  --surface-3: #2a303c;
+  --well: #090c10;
+  --raised: #212733;
+  --overlay: rgba(0, 0, 0, 0.6);
+
+  --text: #eef0f4;
+  --text-muted: #a3aab8;       /* 7.4:1 on --surface */
+  --text-faint: #8a91a0;       /* 5:1 on --surface */
+
+  --border: #242a35;
+  --border-strong: #3d4452;
+
+  --accent: #4d6bff;
+  --accent-hover: #6b84ff;
+  --accent-text: #8fa2ff;      /* 7:1 on --surface */
+  --accent-soft: #1c2346;
+  --on-accent: #ffffff;        /* 4.6:1 on --accent */
+
+  --success: #5fd08a;
+  --success-soft: #12301f;
+  --warning: #f0c060;
+  --warning-soft: #33280f;
+  --danger: #ff8a6a;
+  --danger-soft: #3a1c14;
+  --danger-border: #5a2a1e;
+  --streak: #ff9a5c;
+  --streak-soft: #3a2414;
+
+  --ring-full: #1f9d50;
+  --ring-good: #8fdcaa;
+  --ring-some: #f0c060;
+  --ring-low: #ff8a6a;
+
+  --heat-0: #222834;
+  --heat-1: #14452a;
+  --heat-2: #1b7541;
+  --heat-3: #2fae62;
+  --heat-4: #6ee79c;
+
+  --inverse: #eef0f4;
+  --on-inverse: #0e1116;
+  --on-inverse-muted: #3d4452;
+
+  --focus-ring: #8fa2ff;
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 34px -22px #000;
+  --shadow-raised: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 14px -8px rgba(0, 0, 0, 0.7);
+  --shadow-well: inset 0 1px 3px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.07);
+  --bar: rgba(13, 16, 21, 0.82);
+  --panel: #2a44d9;
+  --shadow-pop: 0 16px 40px -16px rgba(0, 0, 0, 0.7);
+  --grid-dot: transparent;
+}

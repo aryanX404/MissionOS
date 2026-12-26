@@ -1,0 +1,409 @@
+/* ---------- On now, or next ---------- */
+
+.now {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--tint-bg);
+  box-shadow: 0 8px 0 -3px color-mix(in oklab, var(--tint-line) 55%, var(--bg)), 0 16px 0 -8px color-mix(in oklab, var(--tint-line) 28%, var(--bg));
+  color: var(--tint-ink);
+  margin-bottom: 14px;
+}
+
+.nowLive {
+  background: var(--tint-ink);
+  color: var(--surface);
+}
+
+.nowText {
+  min-width: 0;
+}
+
+.now h2 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: inherit;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.nowText p,
+.left {
+  font-family: var(--font-voice);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.left strong {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.progress {
+  grid-column: 1 / -1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: currentColor;
+  transition: width 600ms ease-out;
+}
+
+/* ---------- The week ---------- */
+
+/* A real time grid: --from and --length place each class, in hours */
+.week {
+  --hour: 94px;
+  display: grid;
+  grid-template-columns: 50px repeat(var(--cols), minmax(0, 1fr));
+  gap: 6px;
+  padding: var(--space-4) 12px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.hours {
+  display: flex;
+  flex-direction: column;
+  padding-top: 52px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.hours span {
+  height: var(--hour);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.day {
+  min-width: 0;
+}
+
+.day h3 {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.today h3 {
+  background: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 16px -10px var(--accent);
+  color: var(--on-accent);
+}
+
+/* The lane is cut into the card, with a faint line at every hour */
+.lane {
+  position: relative;
+  height: calc(var(--hours) * var(--hour) + 12px);
+  padding: 6px;
+  border-radius: 16px;
+  background: repeating-linear-gradient(transparent 0 calc(var(--hour) - 1px), var(--border) calc(var(--hour) - 1px) var(--hour)) 0 6px var(--well);
+  box-shadow: var(--shadow-well);
+}
+
+.today .lane {
+  background-color: color-mix(in srgb, var(--accent) 12%, var(--well));
+}
+
+.free,
+.gap {
+  display: none;
+  font-family: var(--font-voice);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* Each class is a key: a lit top edge, a thick side, and a shadow on the lane */
+.key {
+  --side: 4px;
+  position: absolute;
+  top: calc(var(--from) * var(--hour) + 8px);
+  left: 4px;
+  right: 4px;
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--length) * var(--hour) - 4px - var(--side));
+  padding: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(color-mix(in oklab, var(--tint-ink) 9%, var(--tint-bg)), var(--tint-bg));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--tint-ink) 30%, transparent), 0 var(--side) 0 var(--tint-line), 0 14px 18px -10px rgba(0, 0, 0, 0.45);
+  color: var(--tint-ink);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+  animation: land 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2) calc(var(--turn) * 35ms) backwards;
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+.key strong {
+  display: -webkit-box;
+  flex: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.short strong {
+  -webkit-line-clamp: 1;
+}
+
+.when {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.room {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .key:hover {
+    z-index: 2;
+    filter: brightness(1.06);
+    transform: translateY(-3px);
+  }
+}
+
+/* Pressing pushes the key down onto the lane */
+.key:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--tint-ink) 30%, transparent), 0 1px 0 var(--tint-line), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+}
+
+.picked {
+  outline: 2px solid var(--tint-ink);
+  outline-offset: 2px;
+}
+
+.live {
+  background: var(--tint-ink);
+  color: var(--surface);
+}
+
+.over {
+  opacity: 0.55;
+}
+
+/* Now: a line across today's lane; a class covers it, but not its dot */
+.line {
+  position: absolute;
+  top: calc(var(--from) * var(--hour) + 6px);
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--danger);
+  pointer-events: none;
+  transition: top 600ms ease-out;
+}
+
+.line::before {
+  position: absolute;
+  top: -4px;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--danger);
+  content: "";
+  animation: beat 2s ease-out infinite;
+}
+
+@keyframes beat {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 60%, transparent);
+  }
+
+  to {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+
+/* Phones and tablets: pick the day to show */
+.dayTabs {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .now {
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .progress {
+    margin-top: var(--space-2);
+  }
+
+  /* The name takes the whole width, what it says shares the next line */
+  .nowText {
+    display: contents;
+  }
+
+  .now h2 {
+    grid-column: 1 / -1;
+    font-size: 24px;
+  }
+
+  .nowText p,
+  .left {
+    font-size: 17px;
+  }
+
+  .left strong {
+    font-size: 20px;
+  }
+
+  .dayTabs {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 18px;
+    background: var(--well);
+    box-shadow: var(--shadow-well);
+  }
+
+  .dayTabs button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 56px;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .dayTabs .dayOn {
+    background: var(--accent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 16px -10px var(--accent);
+    color: var(--on-accent);
+  }
+
+  /* One pip per class */
+  .pips {
+    display: flex;
+    gap: 3px;
+    height: 5px;
+  }
+
+  .pips i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  /* One day at a time, as a list, with the breaks in between */
+  .week {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .hours,
+  .line,
+  .day:not(.visible),
+  .day h3 {
+    display: none;
+  }
+
+  .lane,
+  .today .lane {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: auto;
+    padding: 10px 10px 14px;
+    border-radius: 24px;
+    background: var(--well);
+  }
+
+  .free,
+  .gap {
+    display: block;
+    padding: 0 var(--space-2);
+  }
+
+  .free {
+    padding: var(--space-4) var(--space-2);
+  }
+
+  .key {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px var(--space-3);
+    height: auto;
+    min-height: 76px;
+    align-content: center;
+    padding: var(--space-3) var(--space-4);
+    border-radius: 18px;
+    font-size: 15px;
+  }
+
+  .key strong {
+    grid-column: 1 / -1;
+    font-size: 20px;
+    letter-spacing: 0;
+  }
+}

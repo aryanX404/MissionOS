@@ -1,0 +1,122 @@
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.arrows {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+.arrows button:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+
+/* ---- The row of cards ---- */
+.track {
+  --gap: 20px;
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  margin-top: 40px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track:focus-visible {
+  border-radius: 28px;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.track > li {
+  flex: 0 0 calc((100% - (var(--across) - 1) * var(--gap)) / var(--across));
+  min-width: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.wide {
+  --across: 3;
+}
+
+.small {
+  --across: 3.4;
+}
+
+.dots {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .wide {
+    --across: 2.1;
+  }
+
+  .small {
+    --across: 2.3;
+  }
+}
+
+@media (max-width: 600px) {
+  .arrows {
+    display: none;
+  }
+
+  /* Edge to edge, with the next card peeking in */
+  .track {
+    --gap: 12px;
+    margin: 28px -20px 0;
+    padding: 0 20px;
+    scroll-padding: 0 20px;
+  }
+
+  .wide,
+  .small {
+    --across: 1.14;
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 4px;
+    background: var(--border-strong);
+    transition: width var(--transition), background var(--transition);
+  }
+
+  .dots .dotOn {
+    width: 22px;
+    background: var(--text);
+  }
+}

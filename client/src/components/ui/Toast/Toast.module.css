@@ -1,0 +1,64 @@
+.region {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-5);
+  z-index: 200;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.region > * {
+  pointer-events: auto;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--space-4));
+}
+
+.toast {
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 14px;
+  background: var(--inverse);
+  color: var(--on-inverse);
+  font-size: 15px;
+  box-shadow: var(--shadow-pop);
+  animation: rise 0.18s ease-out;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.action {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  margin: -6px -8px -6px 0;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  color: var(--on-inverse);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.action:hover {
+  background: color-mix(in srgb, var(--on-inverse) 14%, transparent);
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--on-inverse);
+  outline-offset: 2px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Above the bottom tab bar on tablet and phone */
+@media (max-width: 900px) {
+  .region {
+    bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + var(--space-3));
+  }
+}
