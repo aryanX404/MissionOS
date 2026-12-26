@@ -1,130 +1,91 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { STORAGE_KEYS } from "../../../utils/storage";
-import styles from "./Signup.module.css";
-import CyberButton from "../../../components/ui/CyberButton";
+import { Link, useNavigate } from "react-router-dom";
 import { signup } from "../../../services/authService";
+import ui from "../../../components/ui/ui.module.css";
+import Logo from "../../../components/ui/Logo";
+import styles from "../shared/Auth.module.css";
+import GoogleButton from "../shared/GoogleButton";
+import PasswordField from "../shared/PasswordField";
+import { passwordStrength, startSession } from "../shared/session";
 
+// Signup: Google first; email and password below (show/hide, strength hint).
 const Signup = () => {
   const navigate = useNavigate();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-  });
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const [google, setGoogle] = useState(true);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     setError("");
-
-    if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match.");
+    if (passwordStrength(password).level === 0) {
+      setError("Use at least 8 characters for your password.");
       return;
     }
-
     try {
       setLoading(true);
-
-      const data = await signup({
-        name: formData.name,
-        email: formData.email,
-        password: formData.password,
-      });
-
-      localStorage.setItem(STORAGE_KEYS.TOKEN, data.token);
-      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(data.user));
-
-      navigate("/setup");
-    } catch (error) {
-      setError(error.message);
-    } finally {
+      startSession(await signup({ name: name.trim(), email: email.trim(), password }), navigate);
+    } catch (err) {
+      setError(err.message);
       setLoading(false);
     }
   };
 
   return (
-    <div className={styles.container}>
+    <main className={styles.page}>
       <div className={styles.card}>
-        <p className={styles.badge}>MISSIONOS</p>
+        <Link to="/" className={styles.brand}>
+          <Logo size={32} /> MissionOS
+        </Link>
+        <h1 className={styles.title}>Create your account</h1>
+        <p className={styles.subtitle}>A clear plan for today, for every goal.</p>
 
-        <h1>Create Account</h1>
-
-        <p className={styles.subtitle}>Start your journey with MissionOS.</p>
+        <GoogleButton onError={setError} onReady={setGoogle} />
+        {google && <div className={styles.divider}>or with email</div>}
 
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.field}>
-            <label>Full Name</label>
-
+            <label htmlFor="signup-name">Name</label>
             <input
-              type="text"
-              name="name"
-              placeholder="Enter your name"
-              value={formData.name}
-              onChange={handleChange}
+              id="signup-name"
+              autoComplete="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
             />
           </div>
-
           <div className={styles.field}>
-            <label>Email</label>
-
+            <label htmlFor="signup-email">Email</label>
             <input
+              id="signup-email"
               type="email"
-              name="email"
-              placeholder="Enter your email"
-              value={formData.email}
-              onChange={handleChange}
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
+          <PasswordField value={password} onChange={setPassword} isNew />
 
-          <div className={styles.field}>
-            <label>Password</label>
+          {error && (
+            <p className={ui.error} role="alert">
+              {error}
+            </p>
+          )}
 
-            <input
-              type="password"
-              name="password"
-              placeholder="Create a password"
-              value={formData.password}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className={styles.field}>
-            <label>Confirm Password</label>
-
-            <input
-              type="password"
-              name="confirmPassword"
-              placeholder="Confirm password"
-              value={formData.confirmPassword}
-              onChange={handleChange}
-            />
-          </div>
-
-          {error && <p className={styles.error}>{error}</p>}
-
-          <CyberButton type="submit" disabled={loading}>
-            {loading ? "Creating Account..." : "Create Account"}
-          </CyberButton>
+          <button className={`${ui.btn} ${styles.submit}`} type="submit" disabled={loading}>
+            {loading ? "Creating your account…" : "Create account"}
+          </button>
         </form>
 
-        <p className={styles.footerText}>
-          Already have an account?{" "}
-          <span onClick={() => navigate("/login")}>Login</span>
+        <p className={styles.footer}>
+          Already have an account? <Link to="/login">Log in</Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 };
 

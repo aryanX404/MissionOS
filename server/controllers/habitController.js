@@ -5,7 +5,7 @@ import { habitStats } from "../services/habitStats.js";
 import { startTimer } from "../utils/timing.js";
 import { httpError } from "../middlewares/errorMiddleware.js";
 
-const HABIT_FIELDS = ["name", "description", "targetPerWeek", "archived"];
+const HABIT_FIELDS = ["name", "description", "targetPerWeek", "timeOfDay", "archived"];
 
 // GET /api/habits?day=
 export const getHabits = async (req, res) => {

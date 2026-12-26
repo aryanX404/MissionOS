@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Plus } from "lucide-react";
+import { Flame, Plus } from "lucide-react";
 import AppShell from "../../layouts/AppShell";
 import PageHeader from "../../components/ui/PageHeader";
 import Modal from "../../components/ui/Modal";
@@ -18,11 +18,78 @@ import {
 } from "../../utils/habitStore";
 import { habitStats } from "../../utils/habits";
 import { showToast } from "../../utils/toast";
-import { formatDay, shortWeekday, todayKey } from "../../utils/date";
+import { formatDay, shortWeekday, todayKey, addDays } from "../../utils/date";
 
-const EMPTY_FORM = { name: "", description: "", targetPerWeek: 7 };
+const EMPTY_FORM = { name: "", description: "", targetPerWeek: 7, timeOfDay: "any" };
+const TIMES = [
+  { value: "morning", label: "Morning" },
+  { value: "evening", label: "Evening" },
+  { value: "any", label: "Any time" },
+];
 
 const streakText = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"}`;
+
+// Last 30 days as a calendar (weeks Monday to Sunday), with streaks and the
+// share of days done (counted from when the habit was made, and against its
+// days-a-week target).
+const HabitDetail = ({ habit, onToggle }) => {
+  const today = todayKey();
+  const days = Array.from({ length: 30 }, (_, i) => addDays(today, i - 29));
+  const done = new Set(habit.completions);
+  const created = habit.createdAt ? habit.createdAt.slice(0, 10) : days[0];
+  const tracked = days.filter((d) => d >= created);
+  const expected = Math.max(1, Math.round((tracked.length * Math.min(7, habit.targetPerWeek)) / 7));
+  const doneCount = tracked.filter((d) => done.has(d)).length;
+  const percent = Math.min(100, Math.round((doneCount / expected) * 100));
+  // Blank cells before the first day so columns line up with weekdays.
+  const offset = (new Date(`${days[0]}T12:00:00`).getDay() + 6) % 7;
+
+  return (
+    <div className={styles.detail}>
+      <div className={styles.stats}>
+        <div>
+          <span className={`num ${styles.statValue}`}>{habit.streak}</span>
+          <span className={styles.statLabel}>current {habit.streakUnit} streak</span>
+        </div>
+        <div>
+          <span className={`num ${styles.statValue}`}>{habit.bestStreak}</span>
+          <span className={styles.statLabel}>best</span>
+        </div>
+        <div>
+          <span className={`num ${styles.statValue}`}>{percent}%</span>
+          <span className={styles.statLabel}>done, last 30 days</span>
+        </div>
+      </div>
+
+      <div className={styles.heatHead} aria-hidden="true">
+        {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => (
+          <span key={d}>{d}</span>
+        ))}
+      </div>
+      <div className={styles.heatmap} role="group" aria-label={`${habit.name}, last 30 days`}>
+        {Array.from({ length: offset }, (_, i) => (
+          <span key={`pad-${i}`} />
+        ))}
+        {days.map((day) => {
+          const label = formatDay(day, { weekday: "short", day: "numeric", month: "short" });
+          const isDone = done.has(day);
+          return (
+            <button
+              key={day}
+              className={`${isDone ? styles.cellDone : styles.cell} ${day === today ? styles.today : ""}`}
+              onClick={() => onToggle(habit, day)}
+              aria-pressed={isDone}
+              aria-label={`${label}: ${isDone ? "done" : "not done"}`}
+              title={label}
+            >
+              <span aria-hidden="true">{Number(day.slice(8))}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
 
 // Habits: one row each with the last 7 days (tap a day to fill it), the
 // current streak and the best one. Habits are yours: the AI reads them for
@@ -36,6 +103,8 @@ const Habits = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [showForm, setShowForm] = useState(searchParams.get("new") === "1");
   const [editing, setEditing] = useState(null);
+  const [detailId, setDetailId] = useState(null);
+  const detail = habits?.find((h) => h._id === detailId);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState("");
@@ -49,7 +118,12 @@ const Habits = () => {
 
   const openEdit = (habit) => {
     setEditing(habit);
-    setForm({ name: habit.name, description: habit.description || "", targetPerWeek: habit.targetPerWeek });
+    setForm({
+      name: habit.name,
+      description: habit.description || "",
+      targetPerWeek: habit.targetPerWeek,
+      timeOfDay: habit.timeOfDay || "any",
+    });
     setFormError("");
     setShowForm(true);
   };
@@ -141,13 +215,14 @@ const Habits = () => {
         <ul className={styles.list}>
           {habits.map((habit) => (
             <li key={habit._id} className={styles.row}>
-              <div className={styles.info}>
+              <button className={styles.info} onClick={() => setDetailId(habit._id)} aria-label={`${habit.name}: details`}>
                 <span className={styles.name}>{habit.name}</span>
                 <span className={styles.meta}>
                   {habit.targetPerWeek >= 7 ? "Every day" : `${habit.targetPerWeek} days a week`}
+                  {habit.timeOfDay && habit.timeOfDay !== "any" && ` · ${habit.timeOfDay}`}
                   {habit.description && ` · ${habit.description}`}
                 </span>
-              </div>
+              </button>
 
               <div className={styles.week} role="group" aria-label={`${habit.name}, last 7 days`}>
                 {habit.week.map(({ day, done }) => {
@@ -162,7 +237,7 @@ const Habits = () => {
                       title={label}
                     >
                       <span className={styles.dotDay} aria-hidden="true">
-                        {shortWeekday(day).slice(0, 1)}
+                        {shortWeekday(day).slice(0, 2)}
                       </span>
                     </button>
                   );
@@ -170,17 +245,20 @@ const Habits = () => {
               </div>
 
               <div className={styles.streaks}>
-                <span className={`num ${styles.streak}`} title={`Current streak: ${streakText(habit.streak, habit.streakUnit)}`}>
-                  🔥 {habit.streak}
+                <span className={habit.streak > 0 ? `num ${styles.streak}` : `num ${styles.streak} ${styles.streakOff}`} title={`Current streak: ${streakText(habit.streak, habit.streakUnit)}`}>
+                  <Flame size={16} aria-hidden="true" /> {habit.streak}
                 </span>
-                <span className={`num ${styles.best}`} title={`Best streak: ${streakText(habit.bestStreak, habit.streakUnit)}`}>
-                  best {habit.bestStreak}
-                </span>
+                {habit.bestStreak > 0 && (
+                  <span className={`num ${styles.best}`} title={`Best streak: ${streakText(habit.bestStreak, habit.streakUnit)}`}>
+                    best {habit.bestStreak}
+                  </span>
+                )}
               </div>
 
               <RowMenu
                 label={`More for: ${habit.name}`}
                 items={[
+                  { label: "Details", onSelect: () => setDetailId(habit._id) },
                   { label: "Edit", onSelect: () => openEdit(habit) },
                   { label: "Delete", danger: true, onSelect: () => handleDelete(habit) },
                 ]}
@@ -189,6 +267,10 @@ const Habits = () => {
           ))}
         </ul>
       )}
+
+      <Modal isOpen={Boolean(detail)} title={detail?.name || ""} onClose={() => setDetailId(null)} width={420}>
+        {detail && <HabitDetail habit={detail} onToggle={toggle} />}
+      </Modal>
 
       <Modal isOpen={showForm} title={editing ? "Edit habit" : "New habit"} onClose={closeForm} width={460}>
         <form className={ui.form} onSubmit={handleSubmit}>
@@ -243,6 +325,23 @@ const Habits = () => {
                 days a week
               </label>
             )}
+          </fieldset>
+
+          <fieldset className={styles.often}>
+            <legend className={ui.label}>When</legend>
+            <div className={styles.segment}>
+              {TIMES.map((t) => (
+                <button
+                  key={t.value}
+                  type="button"
+                  className={form.timeOfDay === t.value ? styles.segOn : styles.seg}
+                  aria-pressed={form.timeOfDay === t.value}
+                  onClick={() => setForm({ ...form, timeOfDay: t.value })}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
           </fieldset>
 
           <div className={ui.field}>

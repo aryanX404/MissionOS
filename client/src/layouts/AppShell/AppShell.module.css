@@ -24,6 +24,7 @@
   flex-direction: column;
   gap: var(--space-5);
   min-width: 0;
+  padding-top: var(--space-2);
 }
 
 /* Tablet & phone: the sidebar becomes a bottom tab bar */

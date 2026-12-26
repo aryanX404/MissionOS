@@ -6,7 +6,9 @@ const aiCallSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
     day: { type: String, required: true }, // YYYY-MM-DD
-    kind: { type: String, enum: ["plan", "midday"], required: true },
+    // plan, midday, lighter, swap, coach, goalchat, roadmap, estimate, week,
+    // intake, smart, feasibility, milestones, outline, weekplan, ...
+    kind: { type: String, required: true },
     provider: String,
     model: String,
     latencyMs: Number,

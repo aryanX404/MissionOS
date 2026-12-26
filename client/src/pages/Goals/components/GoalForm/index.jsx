@@ -10,6 +10,7 @@ const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save goal" }) => {
     description: initialGoal?.description || "",
     deadline: toInputDate(initialGoal?.deadline),
     estimatedDailyHours: initialGoal?.estimatedDailyHours ?? 2,
+    startingLevel: initialGoal?.startingLevel || "",
   });
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -48,9 +49,14 @@ const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save goal" }) => {
           name="title"
           value={formData.title}
           onChange={handleChange}
-          placeholder="Become a robotics engineer"
+          placeholder="Build a ROS 2 robot that navigates in Gazebo"
+          aria-describedby="goal-title-hint"
           autoFocus
         />
+        <p id="goal-title-hint" className={styles.hint}>
+          Name an outcome you can check, e.g. &ldquo;Build a ROS 2 robot that navigates in Gazebo, on GitHub&rdquo;,
+          rather than &ldquo;Learn robotics&rdquo;.
+        </p>
       </div>
 
       <div className={ui.field}>
@@ -63,6 +69,22 @@ const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save goal" }) => {
           value={formData.description}
           onChange={handleChange}
           placeholder="A robotics job: know ROS 2 and Python, 2 robot projects"
+        />
+      </div>
+
+      <div className={ui.field}>
+        <label className={ui.label} htmlFor="goal-start">
+          What do you already know or have done? <span className={styles.optional}>(optional)</span>
+        </label>
+        <textarea
+          id="goal-start"
+          className={ui.input}
+          rows="2"
+          name="startingLevel"
+          maxLength={600}
+          value={formData.startingLevel}
+          onChange={handleChange}
+          placeholder="ROS 2 Humble installed, basic Python, did the turtlesim tutorial"
         />
       </div>
 
@@ -86,9 +108,9 @@ const GoalForm = ({ initialGoal, onSubmit, submitLabel = "Save goal" }) => {
             className={ui.input}
             type="number"
             name="estimatedDailyHours"
-            min="0.5"
+            min="0.25"
             max="16"
-            step="0.5"
+            step="0.25"
             value={formData.estimatedDailyHours}
             onChange={handleChange}
           />

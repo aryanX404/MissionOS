@@ -1,0 +1,256 @@
+.top {
+  display: flex;
+  flex-direction: column;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.titleRow h1 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.titleRow p {
+  color: var(--text-muted);
+}
+
+.arrows {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.arrows a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.arrows a:hover {
+  border-color: var(--border-strong);
+}
+
+.loading {
+  height: 128px;
+  border-radius: var(--radius-lg);
+}
+
+.columns,
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.summary,
+.card {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.summary h2 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.summary p {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+/* The day's event, by how much time it leaves */
+.event {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.eventIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+}
+
+.eventText {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.eventText h2 {
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.eventText p {
+  font-family: var(--font-voice);
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+.none {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.little {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.half {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.ring {
+  font-family: var(--font-display);
+  width: 92px;
+  flex-shrink: 0;
+  font-size: 21px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.card h2 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.card h2 a:hover,
+.rowText a:hover {
+  text-decoration: underline;
+}
+
+.card ul {
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-top: 6px;
+  padding: var(--space-3) 14px;
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow: var(--shadow-raised);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--text-muted);
+}
+
+.markDone {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.markGoal {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.markHabit {
+  background: var(--streak-soft);
+  color: var(--streak);
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.busy {
+  align-self: stretch;
+}
+
+@media (min-width: 1000px) {
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: var(--space-5);
+  }
+
+  .summary,
+  .card {
+    padding: var(--space-5);
+  }
+}
+
+@media (max-width: 800px) {
+  .titleRow h1 {
+    font-size: 28px;
+  }
+}

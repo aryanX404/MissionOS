@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Check, RefreshCw, Plus, SkipForward, Undo2 } from "lucide-react";
+import { Check, ChevronDown, Plus, SkipForward, Undo2 } from "lucide-react";
 import ui from "../../ui/ui.module.css";
 import styles from "./MissionCard.module.css";
 import RowMenu from "../../ui/RowMenu";
 import { showToast } from "../../../utils/toast";
 import { makeSyncQueue } from "../../../utils/syncQueue";
-import { statusOf } from "../../../utils/tasks";
+import { countTasks, openFirst, statusOf } from "../../../utils/tasks";
+import { skipPep } from "../../../utils/pep";
+import { sendOrQueue } from "../../../utils/outbox";
 import {
-  setTaskStatus,
   addTask,
   deleteTask,
-  regenerateMission,
+  editTask,
+  swapTask,
   restoreTasks,
 } from "../../../services/missionService";
 
@@ -19,31 +21,56 @@ const withStatus = (task, status) => ({ ...task, status, completed: status === "
 
 const isTemp = (id) => String(id).startsWith("temp-");
 
-// Shows "+2%" next to the goal's progress for a moment when it goes up.
-const useDelta = (value) => {
-  const [shown, setShown] = useState(value);
-  const [delta, setDelta] = useState(null);
-  if (value !== shown) {
-    setShown(value);
-    if (typeof value === "number" && typeof shown === "number" && value > shown) {
-      setDelta({ amount: value - shown, key: (delta?.key || 0) + 1 });
-    }
-  }
-  return [delta, () => setDelta(null)];
-};
+const hasDetail = (task) => task.steps?.length > 0 || task.doneWhen || task.resource || task.reason;
+
+// Why this task, its steps, "Done when" and where to look, shown when a task is opened. The
+// resource is a search query or a doc name (never a made-up link), so it
+// opens as a web search.
+const TaskDetail = ({ task, id }) => (
+  <div className={styles.detail} id={id}>
+    {task.reason && <p className={styles.why}>{task.reason}</p>}
+    {task.steps?.length > 0 && (
+      <ol className={styles.steps}>
+        {task.steps.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
+    )}
+    {task.doneWhen && (
+      <p className={styles.detailLine}>
+        <span className={styles.detailLabel}>Done when</span> {task.doneWhen}
+      </p>
+    )}
+    {task.resource && (
+      <p className={styles.detailLine}>
+        <span className={styles.detailLabel}>Look up</span>{" "}
+        <a href={`https://www.google.com/search?q=${encodeURIComponent(task.resource)}`} target="_blank" rel="noreferrer">
+          {task.resource}
+        </a>
+      </p>
+    )}
+  </div>
+);
 
 // One goal's tasks for today: checkbox, title, minutes, skip, a ⋯ menu
-// (move to tomorrow, remove) and an input to add your own.
+// (edit, swap, skip, remove) and an input to add your own. Open tasks are on
+// top, hardest first; ticked ones go to the bottom. Whatever is left at the end
+// of the day comes back tomorrow by itself.
+// There's no "new tasks for today": a day's tasks are never all replaced at
+// once. One task can be swapped for another of the same size.
 //
 // Every change shows at once and is saved in the background; if saving
-// fails it's undone with a toast. Remove, skip and "new tasks" can be undone
+// fails it's undone with a toast. Remove, skip, edit and swap can be undone
 // from the toast for 5 seconds.
 // `onChange(updater)` applies `updater(mission) => mission` to the parent's state.
-// `progress` / `phase`: the goal's live progress and phase line (optional).
-const MissionCard = ({ mission, onChange, showGoal = true, progress, phase }) => {
+// The goal's own progress is on its page; here only today counts.
+// `stage`: one short line under the goal's name (optional).
+const MissionCard = ({ mission, onChange, showGoal = true, stage }) => {
   const [newTask, setNewTask] = useState("");
-  const [regenerating, setRegenerating] = useState(false);
-  const [delta, clearDelta] = useDelta(progress);
+  const [swapping, setSwapping] = useState(null);
+  const [editing, setEditing] = useState(null); // { id, title, minutes }
+  const [openTask, setOpenTask] = useState(null);
+  const [adding, setAdding] = useState(false);
 
   // The latest mission, for code that runs after a request returns.
   const missionRef = useRef(mission);
@@ -66,7 +93,8 @@ const MissionCard = ({ mission, onChange, showGoal = true, progress, phase }) =>
       task._id,
       before,
       status,
-      (value) => setTaskStatus(mission._id, task._id, value),
+      // Offline: kept and sent when back online (utils/outbox.js).
+      (value) => sendOrQueue("task", `task:${task._id}`, { missionId: mission._id, taskId: task._id, status: value }),
       (confirmed, err) => {
         updateTask(task._id, (t) => withStatus(t, confirmed));
         showToast(`Couldn't save that change. ${err.message}`);
@@ -74,10 +102,13 @@ const MissionCard = ({ mission, onChange, showGoal = true, progress, phase }) =>
     );
   };
 
-  const park = (task, status, message) => {
+  const skip = (task) => {
     const before = statusOf(task);
-    setStatus(task, status);
-    showToast(message, { action: { label: "Undo", onClick: () => setStatus(task, before) } });
+    const skipped = mission.tasks.filter((t) => statusOf(t) === "skipped").length + 1;
+    setStatus(task, "skipped");
+    showToast(skipped >= 2 ? skipPep() : "Skipped. It'll be back tomorrow.", {
+      action: { label: "Undo", onClick: () => setStatus(task, before) },
+    });
   };
 
   const handleAdd = async (e) => {
@@ -101,7 +132,13 @@ const MissionCard = ({ mission, onChange, showGoal = true, progress, phase }) =>
       if (!local) {
         deleteTask(mission._id, task._id).catch(() => {});
       } else if (statusOf(local) !== "todo") {
-        queue.set(task._id, "todo", statusOf(local), (value) => setTaskStatus(mission._id, task._id, value), () => {});
+        queue.set(
+          task._id,
+          "todo",
+          statusOf(local),
+          (value) => sendOrQueue("task", `task:${task._id}`, { missionId: mission._id, taskId: task._id, status: value }),
+          () => {},
+        );
       }
     } catch (err) {
       onChange((m) => ({ ...m, tasks: m.tasks.filter((t) => t._id !== tempId) }));
@@ -144,92 +181,99 @@ const MissionCard = ({ mission, onChange, showGoal = true, progress, phase }) =>
     }
   };
 
-  // New tasks right away; the toast's Undo puts the old list back.
-  const regenerate = async () => {
-    const before = missionRef.current;
+  // Edit title / minutes in place; Undo puts the old ones back.
+  const saveEdit = async () => {
+    const task = missionRef.current.tasks.find((t) => t._id === editing.id);
+    const title = editing.title.trim();
+    const minutes = Math.min(240, Math.max(5, Math.round(Number(editing.minutes) || task.minutes)));
+    setEditing(null);
+    if (!task || (title === task.title && minutes === task.minutes) || !title) return;
+    const old = { title: task.title, minutes: task.minutes };
+    updateTask(task._id, (t) => ({ ...t, title, minutes, editedByUser: true }));
     try {
-      setRegenerating(true);
-      const updated = await regenerateMission(mission._id);
-      onChange((m) => ({ ...m, title: updated.title, tasks: updated.tasks }));
-      showToast("New tasks for today", {
+      await editTask(mission._id, task._id, { title, minutes });
+      showToast("Task changed", {
         action: {
           label: "Undo",
           onClick: () => {
-            onChange((m) => ({ ...m, title: before.title, tasks: before.tasks }));
-            restoreTasks(mission._id, before.tasks, before.title).catch((err) =>
+            updateTask(task._id, (t) => ({ ...t, ...old }));
+            editTask(mission._id, task._id, old).catch((err) => showToast(`Couldn't undo. ${err.message}`));
+          },
+        },
+      });
+    } catch (err) {
+      updateTask(task._id, (t) => ({ ...t, ...old }));
+      showToast(`Couldn't save that. ${err.message}`);
+    }
+  };
+
+  // One task for another of the same size (AI); Undo brings the old one back.
+  const swap = async (task) => {
+    setSwapping(task._id);
+    try {
+      const { task: next, previous } = await swapTask(mission._id, task._id);
+      updateTask(task._id, () => next);
+      setOpenTask(null);
+      showToast(`Swapped for "${next.title}"`, {
+        action: {
+          label: "Undo",
+          onClick: () => {
+            const tasks = missionRef.current.tasks.map((t) => (t._id === next._id ? { ...t, ...previous } : t));
+            onChange((m) => ({ ...m, tasks }));
+            restoreTasks(mission._id, tasks.filter((t) => !isTemp(t._id))).catch((err) =>
               showToast(`Couldn't undo. ${err.message}`),
             );
           },
         },
       });
     } catch (err) {
-      showToast(`Couldn't make new tasks. ${err.message}`);
+      showToast(err.message);
     } finally {
-      setRegenerating(false);
+      setSwapping(null);
     }
   };
 
-  const open = mission.tasks.filter((t) => ["todo", "done"].includes(statusOf(t)));
-  const done = open.filter((t) => statusOf(t) === "done").length;
-  const complete = open.length > 0 && done === open.length;
+  const { done, total } = countTasks(mission.tasks);
+  const complete = total > 0 && done === total;
   const goal = mission.goal;
-  const goalProgress = typeof progress === "number" ? progress : goal?.progress;
 
   return (
     <section
       className={complete ? `${styles.mission} ${styles.complete}` : styles.mission}
       aria-label={goal?.title || "Today's tasks"}
     >
-      <div className={styles.head}>
-        <div className={styles.headText}>
-          {showGoal && goal?.title && (
-            <Link className={styles.goalLink} to={`/goals/${goal._id}`}>
-              {goal.title}
-            </Link>
+      {showGoal && (
+        <div className={styles.head}>
+          <div className={styles.headText}>
+            {goal?.title && (
+              <Link className={styles.goalLink} to={`/goals/${goal._id}`}>
+                {goal.title}
+              </Link>
+            )}
+            {stage && <span className={styles.stage}>{stage}</span>}
+          </div>
+          {total > 0 && (
+            <span className={`num ${styles.count} ${complete ? styles.doneLabel : ""}`} aria-label={`${done} of ${total} done`}>
+              {complete && <Check size={15} strokeWidth={3} aria-hidden="true" />}
+              {done}/{total}
+            </span>
           )}
-          <span className={styles.meta}>
-            {complete ? (
-              <span className={styles.doneLabel}>Done for today ✓</span>
-            ) : (
-              <>
-                <span className="num">
-                  {done}/{open.length}
-                </span>{" "}
-                today
-              </>
-            )}
-            {showGoal && typeof goalProgress === "number" && (
-              <>
-                {" · goal "}
-                <span className="num">{goalProgress}%</span>
-                {delta && (
-                  <span key={delta.key} className={`num ${styles.delta}`} onAnimationEnd={clearDelta} aria-hidden="true">
-                    +{delta.amount}%
-                  </span>
-                )}
-              </>
-            )}
-          </span>
-          {phase && <span className={styles.phase}>{phase}</span>}
         </div>
+      )}
 
-        <button
-          className={styles.regen}
-          onClick={regenerate}
-          disabled={regenerating}
-          title="New tasks for today"
-          aria-label={`New tasks for ${goal?.title || "this goal"} today`}
-        >
-          <RefreshCw size={15} aria-hidden="true" className={regenerating ? styles.spin : undefined} />
-        </button>
-      </div>
+      {mission.tasks.every((t) => statusOf(t) === "moved") && (
+        <p className={styles.notToday}>No tasks today: your time went to other goals. Add one below if you like.</p>
+      )}
 
       <ul className={styles.tasks}>
-        {mission.tasks.map((task) => {
+        {openFirst(mission.tasks).map((task) => {
           const status = statusOf(task);
           const parked = status === "skipped" || status === "moved";
           return (
-            <li key={task._id} className={styles.task}>
+            <li
+              key={task._id}
+              className={editing?.id === task._id ? `${styles.task} ${styles.taskEditing}` : styles.task}
+            >
               <button
                 className={status === "done" ? ui.checked : ui.check}
                 onClick={() => setStatus(task, status === "done" ? "todo" : "done")}
@@ -239,19 +283,70 @@ const MissionCard = ({ mission, onChange, showGoal = true, progress, phase }) =>
                 {status === "done" && <Check size={14} strokeWidth={3} aria-hidden="true" />}
               </button>
 
-              <span className={styles.taskTitle}>
-                <span className={status !== "todo" ? ui.done : undefined}>{task.title}</span>
-                {parked && <span className={styles.skipped}> · {status === "moved" ? "tomorrow" : "skipped"}</span>}
-                {task.reason && status === "todo" && <span className={styles.why}>{task.reason}</span>}
-              </span>
+              {editing?.id === task._id ? (
+                <form
+                  className={styles.editRow}
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    saveEdit();
+                  }}
+                  onKeyDown={(e) => e.key === "Escape" && setEditing(null)}
+                >
+                  <input
+                    className={styles.editTitle}
+                    value={editing.title}
+                    onChange={(e) => setEditing((x) => ({ ...x, title: e.target.value.slice(0, 200) }))}
+                    aria-label="Task title"
+                    autoFocus
+                  />
+                  <input
+                    className={styles.editMinutes}
+                    type="number"
+                    min={5}
+                    max={240}
+                    step={5}
+                    value={editing.minutes}
+                    onChange={(e) => setEditing((x) => ({ ...x, minutes: e.target.value }))}
+                    aria-label="Minutes"
+                  />
+                  <button className={styles.editSave} type="submit">
+                    Save
+                  </button>
+                  <button className={styles.editCancel} type="button" onClick={() => setEditing(null)}>
+                    Cancel
+                  </button>
+                </form>
+              ) : swapping === task._id ? (
+                <span className={`${styles.taskTitle} ${styles.swapping}`}>Finding another task…</span>
+              ) : hasDetail(task) ? (
+                <button
+                  className={`${styles.taskTitle} ${styles.titleBtn}`}
+                  onClick={() => setOpenTask(openTask === task._id ? null : task._id)}
+                  aria-expanded={openTask === task._id}
+                  aria-controls={`detail-${task._id}`}
+                >
+                  <span className={status !== "todo" ? ui.done : undefined}>{task.title}</span>
+                  {parked && <span className={styles.skipped}> · {status === "moved" ? "tomorrow" : "skipped"}</span>}
+                  <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    className={openTask === task._id ? `${styles.chev} ${styles.chevOpen}` : styles.chev}
+                  />
+                </button>
+              ) : (
+                <span className={styles.taskTitle}>
+                  <span className={status !== "todo" ? ui.done : undefined}>{task.title}</span>
+                  {parked && <span className={styles.skipped}> · {status === "moved" ? "tomorrow" : "skipped"}</span>}
+                </span>
+              )}
 
               <span className={`num ${styles.minutes}`}>{task.minutes}m</span>
 
               <span className={styles.rowActions}>
                 {status !== "done" && (
                   <button
-                    className={styles.skip}
-                    onClick={() => (parked ? setStatus(task, "todo") : park(task, "skipped", "Skipped for today"))}
+                    className={parked ? `${styles.skip} ${styles.bringBack}` : styles.skip}
+                    onClick={() => (parked ? setStatus(task, "todo") : skip(task))}
                     title={parked ? "Bring back" : "Skip for today"}
                     aria-label={parked ? `Bring back: ${task.title}` : `Skip for today: ${task.title}`}
                   >
@@ -261,30 +356,43 @@ const MissionCard = ({ mission, onChange, showGoal = true, progress, phase }) =>
                 <RowMenu
                   label={`More for: ${task.title}`}
                   items={[
+                    { label: "Edit", onSelect: () => setEditing({ id: task._id, title: task.title, minutes: task.minutes }) },
+                    ...(status === "todo" && !task.addedByUser && !isTemp(task._id)
+                      ? [{ label: "Swap for another", onSelect: () => swap(task) }]
+                      : []),
                     ...(status === "todo"
-                      ? [{ label: "Move to tomorrow", onSelect: () => park(task, "moved", "Moved to tomorrow") }]
+                      ? [{ label: "Skip for today", onSelect: () => skip(task) }]
                       : []),
                     { label: "Remove task", danger: true, onSelect: () => removeTask(task) },
                   ]}
                 />
               </span>
+              {openTask === task._id && <TaskDetail task={task} id={`detail-${task._id}`} />}
             </li>
           );
         })}
       </ul>
 
-      <form className={styles.addRow} onSubmit={handleAdd}>
-        <input
-          className={styles.addInput}
-          value={newTask}
-          onChange={(e) => setNewTask(e.target.value)}
-          placeholder="Add your own task"
-          aria-label={`Add your own task to ${goal?.title || "this goal"}`}
-        />
-        <button className={styles.addBtn} type="submit" disabled={!newTask.trim()} aria-label="Add task" title="Add task">
-          <Plus size={16} aria-hidden="true" />
+      {!adding ? (
+        <button className={styles.addOpen} onClick={() => setAdding(true)} aria-label={`Add your own task to ${goal?.title || "this goal"}`}>
+          <Plus size={16} aria-hidden="true" /> Add task
         </button>
-      </form>
+      ) : (
+        <form className={styles.addRow} onSubmit={handleAdd} onKeyDown={(e) => e.key === "Escape" && setAdding(false)}>
+          <input
+            className={styles.addInput}
+            value={newTask}
+            onChange={(e) => setNewTask(e.target.value)}
+            onBlur={() => !newTask.trim() && setAdding(false)}
+            placeholder="Your own task"
+            autoFocus
+            aria-label={`Add your own task to ${goal?.title || "this goal"}`}
+          />
+          <button className={styles.addBtn} type="submit" disabled={!newTask.trim()} aria-label="Add task" title="Add task">
+            <Plus size={16} aria-hidden="true" />
+          </button>
+        </form>
+      )}
     </section>
   );
 };

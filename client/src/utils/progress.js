@@ -5,7 +5,7 @@
 export const computeProgress = (phases = [], tasksDone = 0) => {
   if (!phases.length) return { progress: 0, currentIndex: 0, phaseDone: 0, phaseTarget: 0 };
 
-  const targets = phases.map((p) => p.target || 10);
+  const targets = phases.map((p) => p.target ?? 10);
   const total = targets.reduce((a, b) => a + b, 0);
   let left = Math.max(0, tasksDone);
   let currentIndex = phases.length - 1;
@@ -21,7 +21,7 @@ export const computeProgress = (phases = [], tasksDone = 0) => {
   }
 
   return {
-    progress: Math.round((Math.min(tasksDone, total) / total) * 100),
+    progress: total ? Math.round((Math.min(tasksDone, total) / total) * 100) : 100,
     currentIndex,
     phaseDone,
     phaseTarget: targets[currentIndex],
@@ -47,5 +47,5 @@ export const toPhases = (roadmap = []) =>
     .map((p) => ({
       phaseNumber: p.phaseNumber,
       title: p.title,
-      target: p.targetTasks || Math.min(20, Math.max(6, Math.round((p.durationDays || 14) * 0.75))),
+      target: p.targetTasks ?? Math.min(20, Math.max(6, Math.round((p.durationDays || 14) * 0.75))),
     }));

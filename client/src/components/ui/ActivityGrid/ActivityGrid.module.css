@@ -1,0 +1,152 @@
+.card {
+  --box: 14px;
+  --gap: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.head h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.head p,
+.note {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.head b {
+  color: var(--text);
+}
+
+.body {
+  display: flex;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Lines up with the 1st, 3rd and 5th box of a week */
+.weekdays {
+  display: grid;
+  grid-auto-rows: calc(2 * (var(--box) + var(--gap)));
+  padding-top: 21px;
+  font-size: 11px;
+  line-height: var(--box);
+  color: var(--text-muted);
+}
+
+.scroller {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.grid {
+  display: flex;
+  width: max-content;
+  padding: 0 2px 3px;
+}
+
+.week {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: 0 calc(var(--gap) / 2);
+}
+
+.month {
+  width: var(--box);
+  height: 18px;
+  overflow: visible;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.box,
+.later {
+  display: block;
+  width: var(--box);
+  height: var(--box);
+  border-radius: 4px;
+}
+
+.box:hover {
+  outline: 1.5px solid var(--text-muted);
+}
+
+.current .box {
+  box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 2.5px var(--accent-text);
+}
+
+.heat0 {
+  background: var(--heat-0);
+}
+
+.heat1 {
+  background: var(--heat-1);
+}
+
+.heat2 {
+  background: var(--heat-2);
+}
+
+.heat3 {
+  background: var(--heat-3);
+}
+
+.heat4 {
+  background: var(--heat-4);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.legend .box:hover {
+  outline: 0;
+}
+
+@media (max-width: 640px) {
+  .card {
+    --box: 16px;
+  }
+}
+
+/* Room for the whole year */
+@media (min-width: 900px) {
+  .card {
+    --box: 13px;
+    padding: var(--space-5);
+  }
+}

@@ -1,0 +1,209 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.proposal {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.end {
+  border-color: var(--warning);
+}
+
+.headRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.count {
+  font-family: var(--font-display);
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.focus {
+  margin: 0;
+  line-height: 1.3;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.muted {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.warn {
+  margin: 0;
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.openList {
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: 15px;
+}
+
+.targets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.targets li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.targetDone {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  background: var(--well);
+  box-shadow: var(--shadow-well);
+}
+
+.preview p {
+  margin: 0;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.editRow {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.editRow input {
+  flex: 1;
+  min-width: 0;
+}
+
+.add,
+.editLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Today: an accepted week as one line */
+.compact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.compact:hover {
+  border-color: var(--border-strong);
+}
+
+.compact svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.compactText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.compactFocus {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grow {
+  field-sizing: content;
+  resize: none;
+  line-height: 1.4;
+}
+
+.editRow textarea {
+  resize: none;
+  flex: 1;
+  min-width: 0;
+}

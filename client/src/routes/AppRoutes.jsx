@@ -10,7 +10,12 @@ import Goals from "../pages/Goals";
 import AICoach from "../pages/AICoach";
 import Settings from "../pages/Settings";
 import GoalWorkspace from "../pages/Goals/GoalWorkspace";
+import GoalSetup from "../pages/Goals/GoalSetup";
+import College from "../pages/College";
 import Habits from "../pages/Habits";
+import WeekReview from "../pages/WeekReview";
+import Calendar from "../pages/Calendar";
+import Day from "../pages/Day";
 
 // Hidden for now to keep MissionOS simple: the pages, models and API routes
 // still exist. To bring one back, import its page, add a route below and an
@@ -28,9 +33,15 @@ const AppRoutes = () => (
 
     <Route path="/dashboard" element={protect(<Dashboard />)} />
     <Route path="/goals" element={protect(<Goals />)} />
+    <Route path="/goals/new" element={protect(<GoalSetup />)} />
+    <Route path="/goals/:goalId/setup" element={protect(<GoalSetup />)} />
     <Route path="/goals/:goalId" element={protect(<GoalWorkspace />)} />
     <Route path="/goals/long-term/:goalId" element={protect(<GoalWorkspace />)} />
     <Route path="/habits" element={protect(<Habits />)} />
+    <Route path="/college" element={protect(<College />)} />
+    <Route path="/review" element={protect(<WeekReview />)} />
+    <Route path="/calendar" element={protect(<Calendar />)} />
+    <Route path="/calendar/:day" element={protect(<Day />)} />
     <Route path="/ai-coach" element={protect(<AICoach />)} />
     <Route path="/settings" element={protect(<Settings />)} />
 

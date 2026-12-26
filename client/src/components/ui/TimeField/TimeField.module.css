@@ -1,0 +1,80 @@
+/* One box: the time, and the AM/PM switch inside it */
+.field {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-right: 4px;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  background: var(--bg-card);
+}
+
+.field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--glow-soft);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 4px 0 14px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.text::placeholder {
+  font-weight: 400;
+  color: var(--text-faint);
+}
+
+.halves {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--well);
+  box-shadow: var(--shadow-well);
+}
+
+.half,
+.on {
+  width: 36px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.on {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.half:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* As tall as the other fields on a phone */
+@media (max-width: 600px) {
+  .field {
+    height: 48px;
+  }
+
+  .half,
+  .on {
+    height: 34px;
+  }
+}

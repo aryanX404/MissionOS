@@ -24,8 +24,10 @@ api.interceptors.response.use(
     }
 
     // Prefer the server's message ("Title is required.") over axios' generic one.
-    const message = error.response?.data?.message || error.message;
-    return Promise.reject(new Error(message));
+    // No response at all: the device is offline or the server can't be reached.
+    const offline = !error.response;
+    const message = offline ? "You're offline." : error.response.data?.message || error.message;
+    return Promise.reject(Object.assign(new Error(message), { offline }));
   },
 );
 

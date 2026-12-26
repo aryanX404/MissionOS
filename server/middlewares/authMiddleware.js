@@ -15,8 +15,13 @@ const protect = async (req, res, next) => {
     // Cached for 60 s; each request still gets its own document copy.
     let plain = getCachedUser(decoded.id);
     if (!plain) {
-      plain = await User.findById(decoded.id).select("-password").lean();
-      if (plain) cacheUser(plain);
+      const full = await User.findById(decoded.id).lean();
+      if (full) {
+        // Keep only whether there's a password (Google accounts may have none).
+        const { password, ...rest } = full;
+        plain = { ...rest, hasPassword: Boolean(password) };
+        cacheUser(plain);
+      }
     }
 
     if (!plain) {
@@ -25,7 +30,9 @@ const protect = async (req, res, next) => {
 
     // The projection tells Mongoose the password wasn't loaded, so
     // req.user.save() doesn't fail with "password is required".
-    req.user = User.hydrate({ ...plain, focusAreas: [...(plain.focusAreas || [])] }, { password: 0 });
+    const { hasPassword, ...fields } = plain;
+    req.user = User.hydrate({ ...fields, focusAreas: [...(fields.focusAreas || [])] }, { password: 0 });
+    req.user.$locals.hasPassword = hasPassword;
     next();
   } catch {
     res.status(401).json({ message: "Invalid token." });

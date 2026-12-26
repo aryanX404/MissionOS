@@ -9,54 +9,86 @@
 :root {
   color-scheme: light;
 
-  /* Surfaces */
-  --bg: #f5f6f8;
-  --surface: #ffffff;
-  --surface-2: #f0f2f5;        /* hover, subtle fills, tracks */
-  --surface-3: #e6e9ee;        /* pressed, empty progress */
+  /* Surfaces: soft off-whites, never pure white (it glares) */
+  --bg: #e7eaef;
+  --surface: #f2f4f7;
+  --surface-2: #e6e9ef;        /* hover, subtle fills, tracks */
+  --surface-3: #d8dde5;        /* pressed, empty progress */
+
+  /* Layers, from the back to the front: the page (--bg), a well cut into a
+     card, the card (--surface), a tile lying on the card, a dialog */
+  --well: #e3e7ed;
+  --raised: #f8fafd;
   --overlay: rgba(14, 17, 22, 0.45);
 
   /* Text */
   --text: #0e1116;
-  --text-muted: #555c6b;       /* 6.6:1 on white */
-  --text-faint: #6b7280;       /* placeholders, 4.8:1 on white */
+  --text-muted: #4f5665;       /* 6.7:1 on --surface */
+  --text-faint: #5f6675;       /* placeholders, 5.2:1 on --surface */
 
   /* Lines */
-  --border: #e2e5ea;
-  --border-strong: #c7ccd4;
+  --border: #d9dee6;
+  --border-strong: #b6bdc9;
 
   /* Accent (MissionOS blue) */
   --accent: #2b4cff;
   --accent-hover: #1a33c4;
   --accent-text: #2440e0;      /* blue text on surfaces, 6:1 */
-  --accent-soft: #eef1ff;      /* tinted background */
-  --on-accent: #ffffff;        /* text on an accent background */
+  --accent-soft: #dfe5fb;      /* tinted background */
+  --on-accent: #f5f7fb;        /* text on an accent background */
 
   /* Status (always paired with a word, never colour alone) */
   --success: #13723a;
-  --success-soft: #e3f6ea;
-  --warning: #8a5a00;
-  --warning-soft: #fff3d6;
+  --success-soft: #d5ebdd;
+  --warning: #7d5100;
+  --warning-soft: #f5e6c4;
   --danger: #b3330a;
-  --danger-soft: #ffe8e0;
-  --danger-border: #f5c9b8;
-  --streak: #c2410c;
-  --streak-soft: #fff1e6;
+  --danger-soft: #f6dcd3;
+  --danger-border: #e8b8a6;
+  --streak: #b23a08;
+  --streak-soft: #f7e2d3;
+
+  /* A day's ring on the calendar, by how much of it was done */
+  --ring-full: #0f6b33;
+  --ring-good: #36894f;
+  --ring-some: #a86c08;
+  --ring-low: #c4441a;
+
+  /* Activity boxes: the more was done, the stronger the green */
+  --heat-0: #dde1e8;
+  --heat-1: #b3d9c0;
+  --heat-2: #76bb8d;
+  --heat-3: #36894f;
+  --heat-4: #0f5a2b;
 
   /* Inverted block (tooltips) */
   --inverse: #0e1116;
-  --on-inverse: #ffffff;
+  --on-inverse: #f2f4f7;
   --on-inverse-muted: #c4c8d2;
 
   --focus-ring: #2b4cff;
-  --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04);
-  --shadow-pop: 0 16px 40px -16px rgba(14, 17, 22, 0.3);
-  --grid-dot: rgba(14, 17, 22, 0.05);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 2px rgba(20, 30, 70, 0.06), 0 16px 32px -20px rgba(20, 30, 70, 0.32);
+  --shadow-raised: 0 1px 2px rgba(20, 30, 70, 0.1), 0 6px 14px -8px rgba(20, 30, 70, 0.26);
+  --shadow-well: inset 0 1px 3px rgba(20, 30, 70, 0.16), 0 1px 0 rgba(255, 255, 255, 0.6);
+  /* A blue panel lies on two more sheets of itself */
+  --shadow-stack: 0 9px 0 -4px color-mix(in srgb, var(--panel) 48%, var(--bg)), 0 18px 0 -9px color-mix(in srgb, var(--panel) 24%, var(--bg));
+  --bar: rgba(242, 244, 247, 0.88);     /* phone top and bottom bars, over a blur */
 
-  /* Type: one family (Inter); mono only for small numbers */
-  --font-heading: "Inter", system-ui, sans-serif;
+  /* The Today panel: the one solid block of colour in the app */
+  --panel: #2b4cff;
+  --panel-muted: rgba(255, 255, 255, 0.82);
+  --panel-line: rgba(255, 255, 255, 0.22);
+  --panel-ink: #101746;        /* dark block on the panel */
+  --shadow-pop: 0 16px 40px -16px rgba(14, 17, 22, 0.3);
+  --grid-dot: transparent;
+
+  /* Type: Inter for reading and controls, one display face for every title
+     and big number, one italic for lines the app says to you and goal notes */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-voice: "Newsreader", Georgia, serif;
+  --font-heading: var(--font-display);
   --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-mono: "Inter", system-ui, sans-serif;
 
   /* Spacing scale: 4 / 8 / 12 / 16 / 24 / 32 */
   --space-1: 4px;
@@ -72,9 +104,9 @@
   --header-height: 56px;
   --bottom-nav-height: 64px;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
   --radius-pill: 999px;
   --transition: 0.18s ease;
 
@@ -125,16 +157,18 @@
   color-scheme: dark;
 
   --bg: #0d1015;
-  --surface: #161a21;
-  --surface-2: #1e232c;
-  --surface-3: #2a303b;
+  --surface: #161a22;
+  --surface-2: #1e232d;
+  --surface-3: #2a303c;
+  --well: #090c10;
+  --raised: #212733;
   --overlay: rgba(0, 0, 0, 0.6);
 
   --text: #eef0f4;
   --text-muted: #a3aab8;       /* 7.4:1 on --surface */
   --text-faint: #8a91a0;       /* 5:1 on --surface */
 
-  --border: #2a303b;
+  --border: #242a35;
   --border-strong: #3d4452;
 
   --accent: #4d6bff;
@@ -153,12 +187,27 @@
   --streak: #ff9a5c;
   --streak-soft: #3a2414;
 
+  --ring-full: #1f9d50;
+  --ring-good: #8fdcaa;
+  --ring-some: #f0c060;
+  --ring-low: #ff8a6a;
+
+  --heat-0: #222834;
+  --heat-1: #14452a;
+  --heat-2: #1b7541;
+  --heat-3: #2fae62;
+  --heat-4: #6ee79c;
+
   --inverse: #eef0f4;
   --on-inverse: #0e1116;
   --on-inverse-muted: #3d4452;
 
   --focus-ring: #8fa2ff;
-  --shadow-card: none;
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 34px -22px #000;
+  --shadow-raised: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 14px -8px rgba(0, 0, 0, 0.7);
+  --shadow-well: inset 0 1px 3px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.07);
+  --bar: rgba(13, 16, 21, 0.82);
+  --panel: #2a44d9;
   --shadow-pop: 0 16px 40px -16px rgba(0, 0, 0, 0.7);
-  --grid-dot: rgba(255, 255, 255, 0.035);
+  --grid-dot: transparent;
 }

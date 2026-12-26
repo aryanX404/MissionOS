@@ -9,11 +9,17 @@ import habitRoutes from "./routes/habitRoutes.js";
 import financeRoutes from "./routes/financeRoutes.js";
 import journalRoutes from "./routes/journalRoutes.js";
 import aiRoutes from "./routes/aiRoutes.js";
+import weekRoutes from "./routes/weekRoutes.js";
 import coachRoutes from "./routes/coachRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
+import availabilityRoutes from "./routes/availabilityRoutes.js";
+import collegeRoutes from "./routes/collegeRoutes.js";
+import dayRoutes from "./routes/dayRoutes.js";
+import cronRoutes from "./routes/cronRoutes.js";
 import { notFound, errorHandler } from "./middlewares/errorMiddleware.js";
 import { aiStatus } from "./ai/index.js";
 import { startDailyPlanScheduler } from "./services/scheduler.js";
+import { startClassReminders } from "./services/classReminders.js";
 
 dotenv.config();
 connectDB();
@@ -35,6 +41,11 @@ app.use("/api/finance", financeRoutes);
 app.use("/api/journal", journalRoutes);
 app.use("/api/coach", coachRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/review", weekRoutes);
+app.use("/api/availability", availabilityRoutes);
+app.use("/api/college", collegeRoutes);
+app.use("/api/days", dayRoutes);
+app.use("/api/cron", cronRoutes);
 app.use("/api", dashboardRoutes);
 
 app.get("/", (req, res) => {
@@ -47,9 +58,14 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+// Vercel imports the app and calls it per request; its timed jobs come through
+// routes/cronRoutes.js instead.
+if (!process.env.VERCEL) app.listen(PORT, () => {
     const ai = aiStatus();
     console.log(`Server running on port ${PORT}`);
-    console.log(`AI planner: ${ai.label}${ai.provider === "offline" ? " (set GEMINI_API_KEY in server/.env to use Gemini)" : `, model ${process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"}; falls back to the offline planner`}`);
+    console.log(`AI: ${ai.label}${ai.provider === "offline" ? " (set AI_PROVIDER and its API key in server/.env)" : ` (models: plan ${ai.models.plan}, daily ${ai.models.daily}, chat ${ai.models.chat})`}`);
     startDailyPlanScheduler();
+    startClassReminders();
 });
+
+export default app;

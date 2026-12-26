@@ -1,0 +1,300 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.calendar,
+.panel {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.monthRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.monthRow h2 {
+  font-family: var(--font-display);
+  flex: 1;
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.arrow:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.textBtn {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.help {
+  margin-bottom: var(--space-3);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.weekdays,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.weekdays {
+  margin-bottom: var(--space-2);
+}
+
+.weekdays span {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.grid {
+  row-gap: 2px;
+}
+
+/* Drag to choose days: no scrolling or text selection meanwhile. */
+.marking {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 2px 1px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.day > :first-child {
+  width: min(100%, 48px);
+}
+
+.day:hover:not(:disabled) .date {
+  background: var(--surface-2);
+}
+
+.day:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* The round date inside the ring */
+.date {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.future .date {
+  color: var(--text-muted);
+}
+
+.today .date,
+.today:hover:not(:disabled) .date {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 650;
+}
+
+.selected .date,
+.selected:hover:not(:disabled) .date {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Under the date: what started, or a marked day's label */
+.under {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  max-width: 100%;
+  height: 16px;
+}
+
+.goalIcon {
+  color: var(--accent-text);
+}
+
+.habitIcon {
+  color: var(--streak);
+}
+
+.tag {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.none {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.little {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.half {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* ---- Beside the month (below it on phones) ---- */
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.side h2 {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.facts dt {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.facts dd {
+  font-family: var(--font-display);
+  margin: 0;
+  font-size: 24px;
+  font-weight: 650;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3) var(--space-4);
+  list-style: none;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sample {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  flex-shrink: 0;
+}
+
+.weekly ul {
+  margin-top: var(--space-1);
+  list-style: none;
+}
+
+.weekly li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 15px;
+}
+
+@media (min-width: 1000px) {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .calendar {
+    padding: var(--space-5);
+  }
+
+  .day > :first-child {
+    width: min(100%, 56px);
+  }
+
+  .grid {
+    row-gap: var(--space-2);
+  }
+
+  .date {
+    font-size: 16px;
+  }
+
+  .legend {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .calendar {
+    padding: var(--space-3) var(--space-2) var(--space-3);
+  }
+
+  .monthRow,
+  .help {
+    padding-left: var(--space-2);
+  }
+}

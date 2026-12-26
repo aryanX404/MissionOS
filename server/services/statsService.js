@@ -2,6 +2,7 @@
 
 import DailyMission from "../models/DailyMission.js";
 import Habit from "../models/Habit.js";
+import DayPlan from "../models/DayPlan.js";
 import { addDays } from "../utils/date.js";
 
 export const XP_PER_TASK = 10;
@@ -10,12 +11,14 @@ export const XP_PER_HABIT = 5;
 // Count consecutive days (ending today) for which `isActive(day)` is true.
 // If today isn't done yet, the streak still counts from yesterday:
 // you haven't broken it until the day is over.
-export const countStreak = (isActive, today) => {
-  let day = isActive(today) ? today : addDays(today, -1);
+// `isRest(day)`: rest days don't count, but they don't break the streak.
+export const countStreak = (isActive, today, isRest = () => false) => {
+  let day = isActive(today) || isRest(today) ? today : addDays(today, -1);
   let streak = 0;
 
-  while (isActive(day)) {
-    streak += 1;
+  for (;;) {
+    if (isActive(day)) streak += 1;
+    else if (!isRest(day)) break;
     day = addDays(day, -1);
   }
 
@@ -54,9 +57,17 @@ export const activityDays = async (userId, habits) => {
   return new Set([...missionDays, ...habitList.flatMap((h) => h.completions || [])]);
 };
 
+// Rest days (one a week, see missionController.setRestDay) keep the streak.
 export const activityStreak = async (userId, today, habits) => {
-  const days = await activityDays(userId, habits);
-  return { streak: countStreak((d) => days.has(d), today), activeToday: days.has(today) };
+  const [days, rest] = await Promise.all([
+    activityDays(userId, habits),
+    DayPlan.distinct("day", { user: userId, rest: true }),
+  ]);
+  const restDays = new Set(rest);
+  return {
+    streak: countStreak((d) => days.has(d), today, (d) => restDays.has(d)),
+    activeToday: days.has(today),
+  };
 };
 
 // Kept for older callers (dashboard, analytics): same streak as above.

@@ -9,3 +9,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.hint {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--text-muted);
+}

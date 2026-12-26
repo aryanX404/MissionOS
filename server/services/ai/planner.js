@@ -11,12 +11,10 @@
 
 import { hasOpenAIKey, getModel } from "./client.js";
 import {
-  templateRoadmap,
   templateDailyMission,
   templateCoachReply,
 } from "./templatePlanner.js";
 import {
-  openaiRoadmap,
   openaiDailyMission,
   openaiCoachReply,
 } from "./openaiPlanner.js";
@@ -39,20 +37,11 @@ const withFallback = async (openaiFn, templateFn) => {
   return { result: templateFn(), source: "template" };
 };
 
-export const generateRoadmap = (goal, totalDays) =>
-  withFallback(
-    () => openaiRoadmap(goal, totalDays),
-    () => templateRoadmap(goal, totalDays),
-  );
-
 export const generateDailyMission = (goal, phase, context) =>
   withFallback(
     () => openaiDailyMission(goal, phase, context),
     () => templateDailyMission(goal, phase, context),
   );
-
-export const regenerateMission = (goal, phase, context) =>
-  generateDailyMission(goal, phase, context);
 
 export const generateCoachReply = (snapshot, message, history) =>
   withFallback(

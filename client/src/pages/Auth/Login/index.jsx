@@ -1,95 +1,75 @@
-import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { login } from "../../../services/authService";
-import { STORAGE_KEYS } from "../../../utils/storage";
-import styles from "./Login.module.css";
-import CyberButton from "../../../components/ui/CyberButton";
+import ui from "../../../components/ui/ui.module.css";
+import Logo from "../../../components/ui/Logo";
+import styles from "../shared/Auth.module.css";
+import GoogleButton from "../shared/GoogleButton";
+import PasswordField from "../shared/PasswordField";
+import { startSession } from "../shared/session";
 
 const Login = () => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-
-      [e.target.name]: e.target.value,
-    });
-  };
+  const [google, setGoogle] = useState(true);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-
     try {
       setLoading(true);
-      const data = await login(formData);
-      
-      localStorage.setItem(STORAGE_KEYS.TOKEN, data.token);
-      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(data.user));
-
-      if (data.user.isSetupCompleted) {
-        navigate("/dashboard");
-      } else {
-        navigate("/setup");
-      }
-    } catch (error) {
-      setError(error.message);
-    } finally {
+      startSession(await login({ email, password }), navigate);
+    } catch (err) {
+      setError(err.message);
       setLoading(false);
     }
   };
 
   return (
-    <div className={styles.container}>
+    <main className={styles.page}>
       <div className={styles.card}>
-        <p className={styles.badge}>MISSIONOS</p>
+        <Link to="/" className={styles.brand}>
+          <Logo size={32} /> MissionOS
+        </Link>
+        <h1 className={styles.title}>Welcome back</h1>
+        <p className={styles.subtitle}>Log in to see today&apos;s plan.</p>
 
-        <h1>Welcome Back</h1>
-
-        <p className={styles.subtitle}>Sign in to continue your mission.</p>
+        <GoogleButton onError={setError} onReady={setGoogle} />
+        {google && <div className={styles.divider}>or with email</div>}
 
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.field}>
-            <label>Email</label>
-
+            <label htmlFor="login-email">Email</label>
             <input
+              id="login-email"
               type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
+          <PasswordField value={password} onChange={setPassword} />
 
-          <div className={styles.field}>
-            <label>Password</label>
+          {error && (
+            <p className={ui.error} role="alert">
+              {error}
+            </p>
+          )}
 
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-            />
-          </div>
-
-          {error && <p className={styles.error}>{error}</p>}
-
-          <CyberButton type="submit" disabled={loading}>
-            {loading ? "Signing In..." : "Login"}
-          </CyberButton>
+          <button className={`${ui.btn} ${styles.submit}`} type="submit" disabled={loading}>
+            {loading ? "Logging in…" : "Log in"}
+          </button>
         </form>
 
-        <p className={styles.footerText}>
-          Don't have an account?{" "}
-          <span onClick={() => navigate("/signup")}>Create Account</span>
+        <p className={styles.footer}>
+          New here? <Link to="/signup">Create an account</Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 };
 

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Moon, Sun } from "lucide-react";
+import Logo from "../../../../components/ui/Logo";
 import styles from "./Navbar.module.css";
 import page from "../../Landing.module.css";
 import ui from "../../../../components/ui/ui.module.css";
@@ -13,9 +14,7 @@ const Navbar = () => {
     <header className={styles.navbar}>
       <div className={`${page.container} ${styles.inner}`}>
         <Link to="/" className={styles.logo} aria-label="MissionOS home">
-          <span className={styles.mark} aria-hidden="true">
-            M
-          </span>
+          <Logo size={32} />
           MissionOS
         </Link>
 

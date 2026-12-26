@@ -13,7 +13,7 @@ const ConfirmModal = ({
 
   return (
     <div className={styles.overlay}>
-      <div className={styles.modal}>
+      <div className={styles.modal} role="alertdialog" aria-modal="true" aria-label={title}>
         <h2>{title}</h2>
 
         <p>{message}</p>

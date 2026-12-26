@@ -43,6 +43,24 @@ const roadmapSchema = new mongoose.Schema(
     // Items of `focus` the AI counts as covered by finished tasks.
     itemsDone: [{ type: String }],
 
+    // Items the user marked "Already know this". The plan skips them and the
+    // phase needs fewer tasks (targetTasks shrinks from baseTargetTasks).
+    itemsKnown: [{ type: String }],
+    baseTargetTasks: { type: Number, default: null },
+
+    // Focused hours this phase takes (from the AI roadmap, or estimated later).
+    estimatedHours: { type: Number, default: null },
+
+    // Flexible milestone length in weeks (usually 2-6), from the plan.
+    estimatedWeeks: { type: Number, default: null },
+
+    // What each of those weeks is for, in order (services/weekOutline.js).
+    // Empty for older goals: the topics are spread over the weeks instead.
+    weeks: [{ _id: false, focus: String, outcome: String }],
+
+    // The user changed this milestone themselves.
+    userEdited: { type: Boolean, default: false },
+
     durationDays: {
       type: Number,
       default: 14,

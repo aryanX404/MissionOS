@@ -14,8 +14,9 @@
 }
 
 .toast {
+  min-height: 48px;
   padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-sm);
+  border-radius: 14px;
   background: var(--inverse);
   color: var(--on-inverse);
   font-size: 15px;

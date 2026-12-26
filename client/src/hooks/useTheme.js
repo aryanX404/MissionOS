@@ -20,7 +20,7 @@ const resolve = (choice) => (choice === "system" ? (media()?.matches ? "dark" : 
 const apply = (choice) => {
   const theme = resolve(choice);
   document.documentElement.setAttribute("data-theme", theme);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0d1015" : "#f5f6f8");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0d1015" : "#e7eaef");
 };
 
 const subscribe = (callback) => {

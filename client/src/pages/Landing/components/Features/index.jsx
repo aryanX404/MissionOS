@@ -1,34 +1,28 @@
-import { LuBot, LuRepeat, LuSun, LuTarget } from "react-icons/lu";
+import Carousel from "../Carousel";
+import Screen from "../Screen";
 import styles from "./Features.module.css";
-import page from "../../Landing.module.css";
 
-const features = [
-  { icon: LuTarget, title: "Goals", text: "Say what success looks like, the deadline and how many hours a day you have. You get a roadmap in phases." },
-  { icon: LuSun, title: "Daily plan", text: "2–4 concrete tasks per goal every morning. Progress moves with every task you finish." },
-  { icon: LuRepeat, title: "Habits", text: "Small things you repeat. Tick them on Today and keep the streak going." },
-  { icon: LuBot, title: "Coach", text: "Ask what to do next or how you're doing. It reads your goals, tasks and habits." },
+const FEATURES = [
+  ["today", "Your day, planned by 5 AM", "Wake up to a short list for every goal.", "The Today screen with the next task and a Done button"],
+  ["roadmap", "A roadmap you can follow", "Big goals become months, weeks and today's tasks.", "A goal's roadmap with this week's targets"],
+  ["calendar", "See how each day went", "The fuller the ring, the better the day.", "The calendar with a progress ring around each day"],
+  ["college", "College, sorted", "Classes, attendance, exams and SPI together.", "The College tab with today's classes and attendance buttons"],
+  ["habits", "Habits that stick", "Tick them daily and watch the streak grow.", "The Habits screen with streaks for four habits"],
+  ["coach", "A coach that knows your plan", "Ask what to do next. It has the answer.", "The coach answering what to do next with three tasks"],
 ];
 
 const Features = () => (
-  <section className={`${page.section} ${styles.features}`} aria-labelledby="modules">
-    <div className={page.container}>
-      <h2 id="modules" className={page.sectionTitle}>
-        Everything you need to improve
-      </h2>
-
-      <ul className={styles.grid}>
-        {features.map(({ icon: Icon, title, text }) => (
-          <li key={title} className={styles.card}>
-            <span className={styles.icon} aria-hidden="true">
-              <Icon size={18} />
-            </span>
-            <h3 className={styles.title}>{title}</h3>
-            <p className={styles.text}>{text}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <Carousel id="features" title="See what you get">
+    {FEATURES.map(([name, title, text, alt]) => (
+      <li key={name} className={styles.card}>
+        <div className={styles.words}>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+        <Screen name={name} alt={alt} className={styles.screen} />
+      </li>
+    ))}
+  </Carousel>
 );
 
 export default Features;

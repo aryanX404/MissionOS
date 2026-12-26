@@ -6,28 +6,16 @@
   flex-shrink: 0;
 }
 
-/* Logo only shows on tablet/phone, where the sidebar is hidden */
-.mark {
-  display: none;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 700;
-  font-size: 14px;
-  flex-shrink: 0;
-}
-
 .greeting {
+  font-family: var(--font-voice);
+  font-style: italic;
   flex: 1;
   min-width: 0;
-  font-size: 15px;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-size: 18px;
 }
 
 .iconBtn {
@@ -37,11 +25,12 @@
   height: 40px;
   flex-shrink: 0;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
+  border-radius: 12px;
   color: var(--text-muted);
   cursor: pointer;
   transition: color var(--transition), border-color var(--transition);
+  background: var(--raised);
+  box-shadow: var(--shadow-raised);
 }
 
 .iconBtn:hover {
@@ -49,8 +38,43 @@
   border-color: var(--border-strong);
 }
 
+/* Your initial opens Settings on phones, where it isn't in the tab bar. */
+.avatar {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Phone and tablet: the bar stays on top while the page scrolls under it. */
 @media (max-width: 900px) {
-  .mark {
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: calc(var(--header-height) + env(safe-area-inset-top));
+    margin: 0 calc(-1 * var(--space-4));
+    padding: env(safe-area-inset-top) var(--space-4) 0;
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .iconBtn {
+    border-color: transparent;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .avatar {
     display: grid;
   }
 }

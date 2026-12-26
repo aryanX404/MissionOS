@@ -1,0 +1,240 @@
+/* Desktop: a panel on the right; the plan stays visible and scrollable
+   beside it. Phones: a full-screen sheet. Toasts (z 200) sit above it. */
+.backdrop {
+  display: none;
+}
+
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 150;
+  width: min(420px, 100vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-pop);
+  animation: slideIn 0.18s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 17px;
+}
+
+.subtitle {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overscroll-behavior: contain;
+}
+
+.welcome {
+  margin: auto 0;
+  padding: 0 var(--space-3);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.userMsg,
+.botMsg {
+  max-width: 88%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.userMsg p,
+.botMsg p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.userMsg {
+  align-self: flex-end;
+  background: var(--accent-soft);
+  border-bottom-right-radius: var(--space-1);
+}
+
+.botMsg {
+  align-self: flex-start;
+  background: var(--surface-2);
+  border-bottom-left-radius: var(--space-1);
+}
+
+/* A message with a diff card uses the full width. */
+.botMsg:has(.proposal) {
+  max-width: 100%;
+  width: 100%;
+}
+
+.typing {
+  color: var(--text-muted);
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.daySep {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.daySep::before,
+.daySep::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.proposal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.proposalTitle {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.proposalActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.proposalState {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chip:hover:not(:disabled) {
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.inputRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.input {
+  min-width: 0;
+  max-height: 140px;
+  resize: none;
+  field-sizing: content;
+}
+
+@media (max-width: 900px) {
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 140;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .panel {
+    width: 100vw;
+    border-left: 0;
+    padding: var(--space-3) var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom));
+    animation-name: sheetUp;
+  }
+
+  @keyframes sheetUp {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+  }
+}
+
+.proposalNote {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Desktop: make room so the plan beside the panel stays fully visible. */
+@media (min-width: 901px) {
+  :global(main):has(.panel) {
+    padding-right: min(420px, 40vw);
+  }
+}

@@ -1,0 +1,38 @@
+.moment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--success);
+  background: var(--success-soft);
+}
+
+.icon {
+  color: var(--success);
+  flex-shrink: 0;
+}
+
+.text {
+  flex: 1;
+  min-width: 180px;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.title {
+  margin: 2px 0;
+  font-size: 18px;
+}
+
+.next {
+  margin: 0;
+  font-size: 14px;
+}

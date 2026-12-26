@@ -23,6 +23,20 @@ const coachMessageSchema = new mongoose.Schema(
       type: String,
       default: "template",
     },
+
+    // Changes to the day's plan the coach suggests. Nothing changes until
+    // the user taps Apply. state: proposed | applied | ignored
+    proposal: {
+      type: {
+        day: String,
+        summary: String,
+        keepTaskIds: [String],
+        moveToTomorrow: [String],
+        add: [{ _id: false, goalId: String, title: String, minutes: Number }],
+        state: String,
+      },
+      default: undefined,
+    },
   },
   {
     timestamps: true,

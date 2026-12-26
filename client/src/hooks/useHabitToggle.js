@@ -2,7 +2,7 @@ import { useState } from "react";
 import { makeSyncQueue } from "../utils/syncQueue";
 import { milestoneReached, withDay } from "../utils/habits";
 import { updateHabitEverywhere } from "../utils/habitStore";
-import { setHabitDone } from "../services/habitService";
+import { sendOrQueue } from "../utils/outbox";
 import { showToast } from "../utils/toast";
 import { todayKey } from "../utils/date";
 
@@ -24,7 +24,8 @@ const useHabitToggle = () => {
       `${habit._id}:${day}`,
       was,
       !was,
-      (done) => setHabitDone(habit._id, day, done),
+      // Offline: kept and sent when back online (utils/outbox.js).
+      (done) => sendOrQueue("habit", `habit:${habit._id}:${day}`, { habitId: habit._id, day, done }),
       (saved, err) => {
         updateHabitEverywhere(habit._id, (h) => withDay(h, day, saved));
         showToast(`Couldn't save "${habit.name}". ${err.message}`);

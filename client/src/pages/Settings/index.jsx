@@ -1,101 +1,143 @@
+// Settings: grouped rows. A row opens a small form (a bottom sheet on phones);
+// switches and the theme change right away.
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Bell, BriefcaseBusiness, Clock, KeyRound, LogOut, Mail, MessageCircle, Sparkles, SunMedium, Target, Trash2, UserRound, Zap } from "lucide-react";
 import AppShell from "../../layouts/AppShell";
 import PageHeader from "../../components/ui/PageHeader";
 import Modal from "../../components/ui/Modal";
+import PushSwitch from "../../components/notifications/PushSwitch";
 import ui from "../../components/ui/ui.module.css";
 import styles from "./Settings.module.css";
+import { Group, Row, SwitchRow } from "./parts";
+import PasswordForm from "./PasswordForm";
+import DeleteForm from "./DeleteForm";
 import useTheme from "../../hooks/useTheme";
-import { getMe, updateProfile, changePassword, deleteAccount } from "../../services/userService";
+import { getMe, updateProfile } from "../../services/userService";
 import { getAIStatus } from "../../services/aiService";
 import { clearSession, getStoredUser } from "../../utils/storage";
+import { showToast } from "../../utils/toast";
+import { CallMeQuestion, FocusQuestions, RoleQuestions, TimeQuestions } from "../../components/profile/ProfileQuestions";
+import { BEST_TIMES, MINUTES, ROLES, labelFor } from "../../components/profile/options";
 
-// Small helper component: shows a success or error message under a form.
-const Feedback = ({ status }) =>
-  status ? <p className={status.ok ? styles.success : ui.error}>{status.message}</p> : null;
+const roleOf = (p) => {
+  const details = [
+    (p.role === "student" || p.role === "both") && p.studyLevel,
+    (p.role === "professional" || p.role === "both") && [p.field, p.experience].filter(Boolean).join(", "),
+  ];
+  return [labelFor(ROLES, p.role), ...details].filter(Boolean).join(", ");
+};
+
+const timeOf = (p) =>
+  [
+    p.weekdayMinutes != null && `${labelFor(MINUTES, p.weekdayMinutes)} on weekdays`,
+    p.weekendMinutes != null && `${labelFor(MINUTES, p.weekendMinutes)} at weekends`,
+    p.bestTime && `best in the ${labelFor(BEST_TIMES, p.bestTime).toLowerCase()}`.replace("in the late night", "late at night"),
+  ]
+    .filter(Boolean)
+    .join(", ")
+    .replace(/^./, (c) => c.toUpperCase());
+
+const firstNameOf = (user) => user?.name?.trim().split(/\s+/)[0] || "";
+
+// "Boss Aryan": how messages address the user.
+const callOf = (user) => {
+  const word = user?.profile?.callMe || "boss";
+  const first = firstNameOf(user);
+  return word === "name" ? first : `${word[0].toUpperCase()}${word.slice(1)} ${first}`.trim();
+};
+
+const TITLES = {
+  name: "Your name",
+  role: "What you do",
+  time: "Your time",
+  focus: "Your focus",
+  callMe: "What to call you",
+  password: "Password",
+  remove: "Delete account",
+};
+
+// The forms that edit the profile: { name, profile, focusAreas }.
+const ProfileForm = ({ part, user, onSaved }) => {
+  const [form, setForm] = useState({ name: user?.name || "", profile: { ...(user?.profile || {}) }, focusAreas: [...(user?.focusAreas || [])] });
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const setProfile = (profile) => setForm((f) => ({ ...f, profile }));
+
+  const submit = async (e) => {
+    e.preventDefault();
+    const { name, profile, focusAreas } = form;
+    const updates = { name: { name: name.trim() }, focus: { focusAreas } }[part] || { profile };
+    try {
+      setSaving(true);
+      onSaved(await updateProfile(updates));
+    } catch (err) {
+      setError(err.message);
+      setSaving(false);
+    }
+  };
+
+  return (
+    <form className={ui.form} onSubmit={submit}>
+      {part === "name" && (
+        <input className={ui.input} aria-label="Name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="name" autoFocus />
+      )}
+      {part === "role" && <RoleQuestions profile={form.profile} onChange={setProfile} />}
+      {part === "time" && <TimeQuestions profile={form.profile} onChange={setProfile} />}
+      {part === "focus" && <FocusQuestions focusAreas={form.focusAreas} onChange={(focusAreas) => setForm((f) => ({ ...f, focusAreas }))} />}
+      {part === "callMe" && <CallMeQuestion profile={form.profile} onChange={setProfile} />}
+      {error && (
+        <p className={ui.error} role="alert">
+          {error}
+        </p>
+      )}
+      <button className={ui.btn} type="submit" disabled={saving}>
+        {saving ? "Saving…" : "Save"}
+      </button>
+    </form>
+  );
+};
 
 const Settings = () => {
   const navigate = useNavigate();
   const { choice: themeChoice, setChoice: setTheme } = useTheme();
   const [user, setUser] = useState(getStoredUser());
-
-  const [profile, setProfile] = useState({ name: user?.name || "" });
-  const [profileStatus, setProfileStatus] = useState(null);
-
-  const [passwords, setPasswords] = useState({ current: "", next: "", confirm: "" });
-  const [passwordStatus, setPasswordStatus] = useState(null);
-
   const [aiLabel, setAiLabel] = useState("");
-  const [savingMidday, setSavingMidday] = useState(false);
-
-  const [showDelete, setShowDelete] = useState(false);
-  const [deletePassword, setDeletePassword] = useState("");
-  const [deleteError, setDeleteError] = useState("");
+  const [open, setOpen] = useState(null); // a key of TITLES
+  const [saving, setSaving] = useState(false);
 
   // Load fresh data from the server (localStorage may be out of date).
   useEffect(() => {
     getMe()
-      .then((fresh) => {
-        setUser(fresh);
-        setProfile({ name: fresh.name });
-      })
+      .then(setUser)
       .catch(() => {});
     getAIStatus()
       .then((status) => setAiLabel(status.label))
       .catch(() => {});
   }, []);
 
-  const toggleMidday = async () => {
-    const next = !user?.middayCheckIn;
-    setUser((u) => ({ ...u, middayCheckIn: next }));
+  const profile = user?.profile || {};
+  const notifications = { plan: true, nudge: true, ...(user?.notifications || {}) };
+  const hasPassword = user?.hasPassword !== false;
+  const close = () => setOpen(null);
+
+  // A switch changes at once and goes back if saving fails.
+  const flip = async (updates) => {
+    const before = user;
+    setUser((u) => ({ ...u, ...updates }));
     try {
-      setSavingMidday(true);
-      setUser(await updateProfile({ middayCheckIn: next }));
-    } catch {
-      setUser((u) => ({ ...u, middayCheckIn: !next }));
+      setSaving(true);
+      setUser(await updateProfile(updates));
+    } catch (err) {
+      setUser(before);
+      showToast(err.message);
     } finally {
-      setSavingMidday(false);
+      setSaving(false);
     }
   };
 
-  const handleProfile = async (e) => {
-    e.preventDefault();
-    try {
-      const updated = await updateProfile(profile);
-      setUser(updated);
-      setProfileStatus({ ok: true, message: "Saved." });
-    } catch (err) {
-      setProfileStatus({ ok: false, message: err.message });
-    }
-  };
-
-  const handlePassword = async (e) => {
-    e.preventDefault();
-    if (passwords.next !== passwords.confirm) {
-      setPasswordStatus({ ok: false, message: "New passwords don't match." });
-      return;
-    }
-    try {
-      await changePassword(passwords.current, passwords.next);
-      setPasswords({ current: "", next: "", confirm: "" });
-      setPasswordStatus({ ok: true, message: "Password changed." });
-    } catch (err) {
-      setPasswordStatus({ ok: false, message: err.message });
-    }
-  };
-
-  const handleDelete = async (e) => {
-    e.preventDefault();
-    try {
-      await deleteAccount(deletePassword);
-      clearSession();
-      navigate("/", { replace: true });
-    } catch (err) {
-      setDeleteError(err.message);
-    }
-  };
-
-  const logout = () => {
+  const leave = () => {
     clearSession();
     navigate("/", { replace: true });
   };
@@ -105,142 +147,108 @@ const Settings = () => {
       <PageHeader title="Settings" />
 
       <div className={styles.layout}>
-        <form className={`${ui.card} ${ui.form}`} onSubmit={handleProfile}>
-          <h2 className={ui.cardTitle}>Profile</h2>
-
-          <div className={ui.field}>
-            <label className={ui.label} htmlFor="settings-name">Name</label>
-            <input
-              id="settings-name"
-              className={ui.input}
-              value={profile.name}
-              onChange={(e) => setProfile({ name: e.target.value })}
-            />
-          </div>
-          <div className={ui.field}>
-            <label className={ui.label} htmlFor="settings-email">Email</label>
-            <input id="settings-email" className={ui.input} value={user?.email || ""} disabled />
-          </div>
-
-          <Feedback status={profileStatus} />
-
-          <button className={`${ui.btn} ${styles.fit}`} type="submit">
-            Save
-          </button>
-        </form>
-
-        <div className={ui.card}>
-          <h2 className={ui.cardTitle}>Theme</h2>
-          <div className={styles.segment} role="radiogroup" aria-label="Theme">
-            {["light", "dark", "system"].map((option) => (
-              <button
-                key={option}
-                type="button"
-                role="radio"
-                aria-checked={themeChoice === option}
-                className={themeChoice === option ? `${styles.option} ${styles.selected}` : styles.option}
-                onClick={() => setTheme(option)}
-              >
-                {option[0].toUpperCase() + option.slice(1)}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className={ui.card}>
-          <h2 className={ui.cardTitle}>Daily plan</h2>
-          {aiLabel && <p className={styles.aiLine}>AI: {aiLabel}</p>}
-          <div className={styles.toggleRow}>
-            <span className={styles.toggleText}>
-              <span id="midday-label">Midday check-in</span>
-              <span className={styles.hint}>After 1 PM, suggests a lighter afternoon if the day is running behind. Nothing changes until you tap Apply.</span>
+        <div className={styles.column}>
+          <section className={styles.identity} aria-label="Your account">
+            <span className={styles.avatar} aria-hidden="true">
+              {(user?.name || "?").trim()[0]?.toUpperCase()}
             </span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={Boolean(user?.middayCheckIn)}
-              aria-labelledby="midday-label"
-              className={user?.middayCheckIn ? `${styles.switch} ${styles.switchOn}` : styles.switch}
-              onClick={toggleMidday}
-              disabled={savingMidday}
-            >
-              <span className={styles.knob} />
-            </button>
-          </div>
+            <span className={styles.who}>
+              <strong>{user?.name}</strong>
+              <span>{user?.email}</span>
+            </span>
+          </section>
+
+          <Group title="About you">
+            <Row icon={BriefcaseBusiness} label="What you do" value={roleOf(profile) || "Not set"} onClick={() => setOpen("role")} />
+            <Row icon={Clock} label="Your time" value={timeOf(profile) || "Not set"} onClick={() => setOpen("time")} />
+            <Row icon={Target} label="Your focus" value={user?.focusAreas?.join(", ") || "Not set"} onClick={() => setOpen("focus")} />
+          </Group>
+
+          <Group title="Appearance">
+            <div className={styles.segment} role="radiogroup" aria-label="Theme">
+              {["light", "dark", "system"].map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  role="radio"
+                  aria-checked={themeChoice === option}
+                  className={themeChoice === option ? `${styles.option} ${styles.selected}` : styles.option}
+                  onClick={() => setTheme(option)}
+                >
+                  {option[0].toUpperCase() + option.slice(1)}
+                </button>
+              ))}
+            </div>
+          </Group>
         </div>
 
-        <form className={`${ui.card} ${ui.form}`} onSubmit={handlePassword}>
-          <h2 className={ui.cardTitle}>Change password</h2>
+        <div className={styles.column}>
+          <Group title="Plan and notifications">
+            <div className={styles.device}>
+              <PushSwitch />
+            </div>
+            <SwitchRow
+              icon={Bell}
+              label="Morning plan"
+              hint="A message when today's plan is ready."
+              on={notifications.plan}
+              onChange={(plan) => flip({ notifications: { ...notifications, plan } })}
+              disabled={saving}
+            />
+            <SwitchRow
+              icon={Zap}
+              label="Nudge when I'm skipping"
+              hint="A firm push when too many tasks are skipped."
+              on={notifications.nudge}
+              onChange={(nudge) => flip({ notifications: { ...notifications, nudge } })}
+              disabled={saving}
+            />
+            <SwitchRow
+              icon={SunMedium}
+              label="Midday check-in"
+              hint="After 1 PM, suggests a lighter afternoon if you're behind."
+              on={Boolean(user?.middayCheckIn)}
+              onChange={(middayCheckIn) => flip({ middayCheckIn })}
+              disabled={saving}
+            />
+            <Row icon={MessageCircle} label="Messages call you" value={callOf(user)} onClick={() => setOpen("callMe")} />
+            {aiLabel && <Row icon={Sparkles} label="Plans are made by" value={aiLabel} />}
+          </Group>
 
-          <input
-            className={ui.input}
-            type="password"
-            placeholder="Current password"
-            aria-label="Current password"
-            value={passwords.current}
-            onChange={(e) => setPasswords({ ...passwords, current: e.target.value })}
-            autoComplete="current-password"
-          />
-          <input
-            className={ui.input}
-            type="password"
-            placeholder="New password (6+ characters)"
-            aria-label="New password"
-            value={passwords.next}
-            onChange={(e) => setPasswords({ ...passwords, next: e.target.value })}
-            autoComplete="new-password"
-          />
-          <input
-            className={ui.input}
-            type="password"
-            placeholder="Confirm new password"
-            aria-label="Confirm new password"
-            value={passwords.confirm}
-            onChange={(e) => setPasswords({ ...passwords, confirm: e.target.value })}
-            autoComplete="new-password"
-          />
-
-          <Feedback status={passwordStatus} />
-
-          <button
-            className={`${ui.btnGhost} ${styles.fit}`}
-            type="submit"
-            disabled={!passwords.current || !passwords.next}
-          >
-            Change password
-          </button>
-        </form>
-
-        <div className={ui.card}>
-          <h2 className={ui.cardTitle}>Account</h2>
-          <div className={styles.buttons}>
-            <button className={ui.btnGhost} onClick={logout}>
-              Log out
-            </button>
-            <button className={ui.btnDanger} onClick={() => setShowDelete(true)}>
-              Delete account
-            </button>
-          </div>
+          <Group title="Account">
+            <Row icon={UserRound} label="Name" value={user?.name} onClick={() => setOpen("name")} />
+            <Row icon={Mail} label="Email" value={user?.googleLinked ? `${user.email}, linked to Google` : user?.email} />
+            <Row icon={KeyRound} label={hasPassword ? "Change password" : "Set a password"} onClick={() => setOpen("password")} />
+            <Row icon={LogOut} label="Log out" plain onClick={leave} />
+            <Row icon={Trash2} label="Delete account" danger onClick={() => setOpen("remove")} />
+          </Group>
         </div>
       </div>
 
-      <Modal isOpen={showDelete} title="Delete account" onClose={() => setShowDelete(false)}>
-        <form className={ui.form} onSubmit={handleDelete}>
-          <p className={ui.secondary}>Everything will be deleted. Enter your password to confirm.</p>
-          <input
-            className={ui.input}
-            type="password"
-            placeholder="Password"
-            aria-label="Password"
-            value={deletePassword}
-            onChange={(e) => setDeletePassword(e.target.value)}
-            autoFocus
+      <Modal isOpen={Boolean(open)} title={TITLES[open] || ""} onClose={close} width={480}>
+        {open === "password" && (
+          <PasswordForm
+            hasPassword={hasPassword}
+            onDone={() => {
+              setUser((u) => ({ ...u, hasPassword: true }));
+              close();
+              showToast(hasPassword ? "Password changed." : "Password set.");
+            }}
           />
-          {deleteError && <p className={ui.error}>{deleteError}</p>}
-          <button className={ui.btnDanger} type="submit" disabled={!deletePassword}>
-            Delete everything
-          </button>
-        </form>
+        )}
+        {open === "remove" && <DeleteForm hasPassword={hasPassword} email={user?.email} onDeleted={leave} />}
+        {["name", "role", "time", "focus", "callMe"].includes(open) && (
+          <ProfileForm
+            key={open}
+            part={open}
+            user={user}
+            onSaved={(fresh) => {
+              setUser(fresh);
+              close();
+              showToast("Saved.");
+            }}
+          />
+        )}
       </Modal>
     </AppShell>
   );

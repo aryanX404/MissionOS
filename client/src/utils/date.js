@@ -31,9 +31,18 @@ export const toInputDate = (value) => (value ? toDayKey(new Date(value)) : "");
 export const shortWeekday = (key) =>
   fromDayKey(key).toLocaleDateString("en-GB", { weekday: "short" }).slice(0, 2);
 
+// The Monday of a day's week.
+export const mondayOf = (key) => {
+  const weekday = fromDayKey(key).getDay() || 7;
+  return addDays(key, 1 - weekday);
+};
+
 // "2026-12-14" + 1 -> "2026-12-15"
 export const addDays = (key, days) => {
   const date = fromDayKey(key);
   date.setDate(date.getDate() + days);
   return toDayKey(date);
 };
+
+// "2026-02-30" and "today" are not real days.
+export const isRealDay = (key) => /^\d{4}-\d{2}-\d{2}$/.test(key) && toDayKey(fromDayKey(key)) === key;

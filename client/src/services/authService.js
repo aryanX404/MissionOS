@@ -71,3 +71,24 @@ export const completeSetup = async (setup = {}) => {
     return data;
 
 }
+
+const postJSON = async (path, body) => {
+    const response = await fetch(`${BASE_URL}${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || "Something went wrong. Please try again.");
+    return data;
+};
+
+// { googleClientId } or null when Google sign-in isn't set up on the server.
+export const getAuthConfig = async () => {
+    const response = await fetch(`${BASE_URL}/config`);
+    if (!response.ok) return { googleClientId: null };
+    return response.json();
+};
+
+// credential: the ID token from Google's button -> { token, user, isNew }
+export const googleLogin = (credential) => postJSON("/google", { credential });

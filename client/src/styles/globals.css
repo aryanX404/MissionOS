@@ -1,13 +1,12 @@
 html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   font-size: 16px;
   background: var(--bg);
 }
 
 body {
   background-color: var(--bg);
-  /* Barely-there dot grid; uses a theme token so it stays faint in dark mode */
-  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-  background-size: 24px 24px;
   color: var(--text);
   font-family: var(--font-body);
   font-size: 15px;
@@ -54,7 +53,6 @@ select {
 
 /* Numbers that should line up (durations, percentages) */
 .num {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -72,4 +70,25 @@ select {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Text for screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* No double-tap zoom delay on anything you tap. */
+a,
+button,
+label,
+select {
+  touch-action: manipulation;
 }

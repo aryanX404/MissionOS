@@ -8,7 +8,8 @@
   padding: var(--space-4);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
 .messages {
@@ -29,9 +30,9 @@
 .userMsg,
 .botMsg {
   max-width: 80%;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  font-size: 15px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -43,8 +44,8 @@
 
 .userMsg {
   align-self: flex-end;
-  background: var(--accent-soft);
-  color: var(--text);
+  background: var(--accent);
+  color: var(--on-accent);
   border-bottom-right-radius: var(--space-1);
 }
 
@@ -75,13 +76,13 @@
 
 .chip {
   flex-shrink: 0;
-  height: 32px;
-  padding: 0 var(--space-3);
+  height: 40px;
+  padding: 0 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 14px;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -103,11 +104,71 @@
 @media (max-width: 900px) {
   .chat {
     height: calc(100dvh - var(--header-height) - var(--bottom-nav-height) - env(safe-area-inset-bottom) - 100px);
-    padding: var(--space-3);
+    min-height: 300px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* The page itself doesn't need the space under it: the chat ends at the bar. */
+  .chat {
+    margin-bottom: calc(-1 * var(--space-3));
+  }
+
+  .suggestions {
+    margin: 0 calc(-1 * var(--space-4));
+    padding: 0 var(--space-4);
+  }
+
+  .botMsg {
+    background: var(--surface);
+    border: 1px solid var(--border);
   }
 
   .userMsg,
   .botMsg {
     max-width: 88%;
   }
+}
+
+/* "Today" / "Yesterday" between days */
+.daySep {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.daySep::before,
+.daySep::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* A suggested change to today's plan */
+.proposal {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.proposalText {
+  font-weight: 600;
+}
+
+.proposalActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.proposalState {
+  font-size: 13px;
+  color: var(--text-muted);
 }

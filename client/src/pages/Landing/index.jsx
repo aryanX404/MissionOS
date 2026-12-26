@@ -1,5 +1,7 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import About from "./components/About";
+import Audience from "./components/Audience";
 import Workflow from "./components/Workflow";
 import Features from "./components/Features";
 import Footer from "./components/Footer";
@@ -12,8 +14,10 @@ const Landing = () => (
     <Navbar />
     <main>
       <Hero />
-      <Workflow />
+      <About />
+      <Audience />
       <Features />
+      <Workflow />
     </main>
     <Footer />
   </div>

@@ -233,13 +233,15 @@ export const templateRoadmap = (goal, totalDays) => {
 };
 
 // A task skipped or missed on 2 days comes back smaller.
-const smallerVersion = (task) => ({
+export const smallerVersion = (task) => ({
   title: `First step only: ${task.title.replace(/^First step only:\s*/i, "")}`,
-  minutes: Math.max(10, Math.min(20, Math.round((task.minutes || 30) / 2))),
+  minutes: Math.max(10, Math.min(20, Math.round((task.minutes || 30) / 10) * 5)),
   carryCount: (task.carryCount || 0) + 1,
   skipCount: 0,
 });
 
+// Used by the older planner only; the daily plan carries tasks over in
+// services/dailyPlanService.js.
 // Unfinished tasks from yesterday come back first.
 // `yesterday`: [{ title, minutes, status, carryCount, skipCount }]
 export const carryOver = (yesterday = []) =>
@@ -260,11 +262,16 @@ export const carryOver = (yesterday = []) =>
     });
 
 // Keep the total within the daily budget.
+// Tasks come in priority order (carried-over first): drop from the end
+// until they fit, then shrink what's left if one task alone is too long.
 export const fitToBudget = (tasks, budgetMinutes) => {
-  const total = tasks.reduce((sum, t) => sum + t.minutes, 0);
-  if (total <= budgetMinutes) return tasks;
+  const sum = (list) => list.reduce((total, t) => total + t.minutes, 0);
+  const list = [...tasks];
+  while (list.length > 1 && sum(list) > budgetMinutes) list.pop();
+  const total = sum(list);
+  if (total <= budgetMinutes) return list;
   const scale = budgetMinutes / total;
-  return tasks.map((t) => ({ ...t, minutes: Math.max(5, Math.round((t.minutes * scale) / 5) * 5) }));
+  return list.map((t) => ({ ...t, minutes: Math.max(5, Math.round((t.minutes * scale) / 5) * 5) }));
 };
 
 // One goal's tasks for today, without any API.
@@ -349,7 +356,7 @@ export const templateCoachReply = (snapshot, message) => {
       }
       if (pendingTasks.length === 0) {
         return goals.length
-          ? `Today's plan comes at 06:00. Open Today to make it now.`
+          ? `Today's plan comes at 05:00. Open Today to make it now.`
           : `You have no goals yet. Add one on the Goals page and your tasks appear on Today.`;
       }
       return `Here is your focus for today, in order:\n${formatList(

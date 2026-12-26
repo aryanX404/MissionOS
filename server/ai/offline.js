@@ -1,31 +1,48 @@
 // The offline planner: no network, no cost. Used when AI_PROVIDER=offline,
 // when no Gemini key is set, after the daily cap, and whenever Gemini fails.
-import { templateGoalTasks } from "../services/ai/templatePlanner.js";
+import { templateGoalTasks, fitToBudget } from "../services/ai/templatePlanner.js";
 
 export const label = "Offline planner";
 
-// contexts: what dailyPlanService knows about each goal (goal, phase, yesterday...)
+// "ROS 2 Humble installed, basic Python, did turtlesim" -> clauses of
+// significant words. A task is left out when it covers most of one clause
+// ("Install ROS 2 Humble on Ubuntu…"): the user already knows that.
+const stem = (w) => w.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5);
+const STOP = new Set(["about", "basic", "with", "the", "and", "have", "done", "know", "some", "from", "into", "comfo"]);
+const words = (text) => text.split(/\s+/).map(stem).filter((w) => w.length >= 4 && !STOP.has(w));
+
+export const alreadyKnown = (title, startingLevel = "") => {
+  if (!startingLevel.trim()) return false;
+  const titleWords = new Set(words(title));
+  return startingLevel
+    .split(/[,;.\n]|\band\b/i)
+    .map(words)
+    .filter((clause) => clause.length >= 2)
+    .some((clause) => clause.filter((w) => titleWords.has(w)).length / clause.length >= 2 / 3);
+};
+
+// New tasks for the minutes left next to the tasks that came back.
+// contexts: what dailyPlanService knows about each goal (goal, phase, carried...)
 export const offlinePlan = (contexts) => {
   const goals = contexts.map((ctx) => {
     const plan = templateGoalTasks(ctx.goal, ctx);
+    const titles = new Set(ctx.carried.map((t) => t.title.toLowerCase()));
+    const tasks = plan.tasks
+      .filter((t) => !titles.has(t.title.toLowerCase()) && !alreadyKnown(t.title, ctx.goal.startingLevel))
+      .map((t) => ({ ...t, minutes: Math.min(45, t.minutes), why: "" }));
     return {
       goalId: String(ctx.goal._id),
       title: plan.title,
-      tasks: plan.tasks.map((t) => ({ ...t, why: "" })),
+      tasks: tasks.length ? fitToBudget(tasks, ctx.minutesForNew) : [],
       journeySummary: null,
       phaseItemsDone: [],
     };
   });
 
-  const minutes = goals.reduce((sum, g) => sum + g.tasks.reduce((s, t) => s + t.minutes, 0), 0);
-  const carried = contexts.some((c) => (c.yesterday || []).some((t) => t.status !== "done"));
-  const hours = Math.round((minutes / 60) * 10) / 10;
-  const message = [
-    `About ${hours} hour${hours === 1 ? "" : "s"} of work today.`,
-    carried ? "Yesterday's open tasks are back first." : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const back = contexts.reduce((sum, c) => sum + c.carried.length, 0);
+  const message = back
+    ? `${back} unfinished task${back === 1 ? " is" : "s are"} back on the list. Hardest first, then it only gets easier.`
+    : "Hardest first, then it only gets easier.";
 
   return { message, goals };
 };

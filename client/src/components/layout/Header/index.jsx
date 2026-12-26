@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Moon, Sun } from "lucide-react";
 import styles from "./Header.module.css";
 import { getStoredUser } from "../../../utils/storage";
@@ -23,7 +24,6 @@ const Header = () => {
 
   return (
     <header className={styles.header}>
-      <span className={styles.mark} aria-hidden="true">M</span>
       <p className={styles.greeting}>
         {greeting}
         {firstName && `, ${firstName}`}
@@ -37,6 +37,9 @@ const Header = () => {
       >
         {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
       </button>
+      <Link className={styles.avatar} to="/settings" aria-label="Settings and account" title="Settings">
+        {firstName[0] || "M"}
+      </Link>
     </header>
   );
 };

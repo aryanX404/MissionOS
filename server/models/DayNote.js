@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
-// One line per day: the answer to "How did today go?" on the end-of-day card.
-// The daily planner reads the last few notes.
+// One line per day: the answer to "How did today go?". The question is gone;
+// notes written before that are kept.
 const dayNoteSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },

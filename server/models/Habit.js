@@ -27,6 +27,13 @@ const habitSchema = new mongoose.Schema(
       max: 7,
     },
 
+    // When it's done: morning habits show above today's tasks, evening below.
+    timeOfDay: {
+      type: String,
+      enum: ["morning", "evening", "any"],
+      default: "any",
+    },
+
     // Every day the habit was done, as YYYY-MM-DD strings.
     completions: [{ type: String }],
 

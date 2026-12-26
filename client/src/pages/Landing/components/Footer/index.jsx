@@ -1,3 +1,4 @@
+import Logo from "../../../../components/ui/Logo";
 import styles from "./Footer.module.css";
 import page from "../../Landing.module.css";
 import { SOCIAL_LINKS } from "../../../../constants/links";
@@ -6,9 +7,7 @@ const Footer = () => (
   <footer className={styles.footer}>
     <div className={`${page.container} ${styles.row}`}>
       <span className={styles.brand}>
-        <span className={styles.mark} aria-hidden="true">
-          M
-        </span>
+        <Logo size={24} />
         MissionOS
       </span>
       <span className={styles.credit}>Built by Aryan Kumar Singh</span>

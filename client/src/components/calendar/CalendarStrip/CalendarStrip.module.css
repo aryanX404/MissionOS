@@ -1,0 +1,175 @@
+.card {
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 48px;
+  color: var(--text);
+}
+
+.head h2 {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.head:hover span {
+  text-decoration: underline;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  list-style: none;
+}
+
+.days a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 46px;
+  margin: 0 auto;
+  color: var(--text);
+}
+
+.weekday {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.today .weekday {
+  font-weight: 650;
+  color: var(--accent-text);
+}
+
+/* The round date inside the ring */
+.date {
+  display: grid;
+  place-items: center;
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.days a:hover .date {
+  background: var(--surface-2);
+}
+
+.later .date {
+  color: var(--text-muted);
+}
+
+.none,
+.later .none,
+.days a:hover .none {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.little,
+.later .little,
+.days a:hover .little {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.half,
+.later .half,
+.days a:hover .half {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.today .date,
+.days .today:hover .date {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* What's on that day, on the date's edge */
+.badge {
+  position: absolute;
+  right: -7px;
+  bottom: -8px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+}
+
+.next {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 60px;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+
+.next > svg {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.nextIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 11px;
+}
+
+.nextIcon:not(.none, .little, .half) {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.nextText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.nextText strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.next:hover strong {
+  color: var(--accent-text);
+}
+
+.nextText span {
+  font-size: 13px;
+  color: var(--text-muted);
+}

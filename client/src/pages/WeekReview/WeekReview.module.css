@@ -1,0 +1,543 @@
+.weekNav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.weekNav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text);
+  cursor: pointer;
+  background: var(--raised);
+  box-shadow: var(--shadow-raised);
+}
+
+.weekNav button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.range {
+  font-family: var(--font-display);
+  min-width: 150px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.loading {
+  height: 300px;
+  border-radius: var(--radius-lg);
+}
+
+.page,
+.columns {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.card > h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.back {
+  align-self: flex-start;
+}
+
+.muted {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ---- The week in one look ---- */
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.bigRing {
+  flex: none;
+  width: 104px;
+}
+
+.percent {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.heroText h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.change svg {
+  flex: none;
+}
+
+.up {
+  color: var(--success);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.stats > div {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow: var(--shadow-raised);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stats dt {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.stats dd {
+  font-family: var(--font-display);
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.stats small {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: var(--space-4) 6px;
+  border-radius: 14px;
+  background: var(--well);
+  box-shadow: var(--shadow-well);
+  list-style: none;
+}
+
+.days a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 52px;
+  margin: 0 auto;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.days a > span:last-child {
+  min-width: 38px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.days a.later > span:last-child {
+  color: var(--text-faint);
+}
+
+/* ---- Goals: one block for every task that was planned ---- */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: var(--text);
+}
+
+.goal:hover .name {
+  color: var(--accent-text);
+}
+
+.rowTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--font-display);
+  min-width: 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.count {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.count small {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Everything done: the number gets a filled pill */
+.reached {
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 20px;
+}
+
+.reached small {
+  font-size: 15px;
+  color: inherit;
+}
+
+.blocks {
+  display: flex;
+  gap: 4px;
+}
+
+.block,
+.blockDone {
+  flex: 1;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--surface-3);
+}
+
+.blockDone {
+  background: var(--accent);
+}
+
+/* ---- Habits: days in a row join into one chain ---- */
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.letters {
+  font-size: 12px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.habit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.day,
+.dayDone {
+  display: grid;
+  place-items: center;
+  height: 34px;
+}
+
+.day::after {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  content: "";
+}
+
+.dayDone {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.first {
+  border-top-left-radius: 17px;
+  border-bottom-left-radius: 17px;
+}
+
+.last {
+  border-top-right-radius: 17px;
+  border-bottom-right-radius: 17px;
+}
+
+/* ---- Next week: the kitty says it. Her dark coat becomes the panel. ---- */
+
+.next {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-4) 6px 6px;
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-stack);
+  margin-bottom: 14px;
+}
+
+.nextHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 var(--space-5) 0 14px;
+}
+
+.nextHead h2 {
+  align-self: center;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.kitty {
+  flex: none;
+  width: 92px;
+  margin-bottom: -1px;
+}
+
+.says {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 20px var(--space-4) var(--space-4);
+  border-radius: 15px;
+  background: var(--panel-ink);
+  color: var(--on-accent);
+}
+
+.suggestion {
+  font-family: var(--font-voice);
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.actions button {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--on-accent);
+  color: #1a33c4;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background: color-mix(in srgb, var(--on-accent) 88%, var(--panel));
+}
+
+.actions button + button {
+  background: color-mix(in srgb, var(--on-accent) 14%, transparent);
+  color: var(--on-accent);
+}
+
+.actions button + button:hover {
+  background: color-mix(in srgb, var(--on-accent) 22%, transparent);
+}
+
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.says :focus-visible {
+  outline-color: var(--on-accent);
+}
+
+.applied {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--on-accent);
+}
+
+.skipped {
+  font-size: 14px;
+  color: color-mix(in srgb, var(--on-accent) 78%, transparent);
+}
+
+.skipped b {
+  color: var(--on-accent);
+}
+
+.notes {
+  margin: calc(-1 * var(--space-2)) 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.notes summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--on-accent) 78%, transparent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.notes summary:hover {
+  color: var(--on-accent);
+}
+
+.notes summary::-webkit-details-marker {
+  display: none;
+}
+
+.notes summary svg {
+  transition: transform var(--transition);
+}
+
+.notes[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.notes p {
+  margin-bottom: var(--space-3);
+}
+
+@media (max-width: 420px) {
+  .stats > div {
+    padding: 10px;
+  }
+
+  .stats dd {
+    font-size: 18px;
+  }
+
+  .stats small {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 900px) {
+  .columns {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .card {
+    padding: var(--space-5);
+  }
+
+  /* The kitty sits beside what she says, cut off by the card's edge */
+  .next {
+    flex-direction: row;
+    padding: 6px 6px 6px 0;
+  }
+
+  .nextHead {
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    width: 220px;
+    padding: 18px var(--space-3) 0;
+  }
+
+  .nextHead h2 {
+    align-self: center;
+  }
+
+  .kitty {
+    width: 112px;
+    margin-bottom: -6px;
+  }
+
+  .says {
+    justify-content: center;
+    min-width: 0;
+    padding: 22px var(--space-5);
+  }
+
+  .suggestion {
+    font-size: 23px;
+  }
+}

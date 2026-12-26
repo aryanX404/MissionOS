@@ -39,8 +39,10 @@ const RowMenu = ({ label, items }) => {
         aria-label={label}
         title="More"
       >
-        <MoreHorizontal size={16} aria-hidden="true" />
+        <MoreHorizontal size={18} aria-hidden="true" />
       </button>
+      {/* Phone: the menu is a sheet, over a dimmed page. */}
+      {open && <span className={styles.backdrop} onClick={() => setOpen(false)} />}
       {open && (
         <span className={styles.menu} role="menu">
           {items.map((item) => (

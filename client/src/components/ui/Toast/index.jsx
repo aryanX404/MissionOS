@@ -25,7 +25,7 @@ export const Toaster = () => {
       const t = { ...e.detail, key: Date.now() };
       current.current = t;
       setToast(t);
-      timer.current = setTimeout(() => finish(false), t.action ? 5000 : 3500);
+      timer.current = setTimeout(() => finish(false), t.duration || (t.action ? 5000 : 3500));
     };
 
     // Leaving the page: run pending changes now rather than lose them.

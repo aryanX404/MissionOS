@@ -56,6 +56,7 @@ export const habitStats = (habit, today) => {
     _id: habit._id,
     name: habit.name,
     description: habit.description || "",
+    timeOfDay: habit.timeOfDay || "any",
     targetPerWeek: target,
     completions,
     doneToday: done.has(today),

@@ -19,6 +19,15 @@ const taskSchema = new mongoose.Schema(
       default: 30,
     },
 
+    // Shown when the task is opened: 2-4 steps, how to know it's done, and
+    // where to look (a search query or a well-known doc, never a made-up URL).
+    steps: [{ type: String }],
+    doneWhen: { type: String, default: "" },
+    resource: { type: String, default: "" },
+
+    // The user changed the title or minutes of an AI task.
+    editedByUser: { type: Boolean, default: false },
+
     // Kept in step with `status` for older code (streaks, analytics).
     completed: {
       type: Boolean,
@@ -34,7 +43,8 @@ const taskSchema = new mongoose.Schema(
     // A "todo" task on a past day counts as missed.
     status: {
       type: String,
-      // "moved": the user moved it to tomorrow at the end of the day.
+      // "moved": put off to the next day by a change the user agreed to
+      // (lighter day, coach, midday check-in, a day marked busy).
       enum: ["todo", "done", "skipped", "moved"],
       default: "todo",
     },
@@ -55,6 +65,11 @@ const taskSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+
+    // Internal (services/dayScore.js), never sent to the browser: how much the
+    // task counts in the day's percentage (1-5) and how hard it is (1-3).
+    weight: { type: Number, min: 1, max: 5, default: null },
+    hard: { type: Number, min: 1, max: 3, default: null },
 
     addedByUser: {
       type: Boolean,

@@ -1,0 +1,1555 @@
+/* Each subject has a hue (--hue, see tint.js). light-dark() follows the
+   color-scheme that variables.css sets for each theme. */
+.tint {
+  --tint-bg: light-dark(oklch(0.92 0.045 var(--hue)), oklch(0.29 0.05 var(--hue)));
+  --tint-line: light-dark(oklch(0.84 0.08 var(--hue)), oklch(0.42 0.08 var(--hue)));
+  --tint-ink: light-dark(oklch(0.42 0.13 var(--hue)), oklch(0.85 0.09 var(--hue)));
+}
+
+.ticket button,
+.date,
+.arrow,
+.examHead,
+.examCard button,
+.exam button,
+.nextExam {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Setup steps and tabs ---------- */
+
+.steps {
+  display: flex;
+  gap: var(--space-5);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.steps li {
+  padding-bottom: var(--space-1);
+  border-bottom: 2px solid transparent;
+}
+
+.stepDone {
+  color: var(--success);
+}
+
+.steps .stepNow {
+  color: var(--text);
+  font-weight: 600;
+  border-color: var(--accent);
+}
+
+.tabs,
+.segment {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--well);
+  box-shadow: var(--shadow-well);
+}
+
+.tab,
+.tabOn {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tabOn {
+  background: var(--raised);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow-raised);
+}
+
+/* ---------- ID card ---------- */
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 420px;
+}
+
+.idCard {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-stack);
+  margin-bottom: 14px;
+}
+
+.idText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.idName {
+  font-family: var(--font-display);
+  color: inherit; /* headings are dark in the light theme */
+  overflow-wrap: anywhere;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.idCollege {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+
+.idMeta {
+  font-family: var(--font-voice);
+  font-style: italic;
+  color: var(--panel-muted);
+  font-size: 17px;
+}
+
+.idAdd {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.punches {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.punches span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0.55;
+}
+
+.punches .punched {
+  background: currentColor;
+}
+
+.punches .punchNow {
+  background: currentColor;
+  opacity: 1;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--on-accent) 30%, transparent);
+}
+
+.idSemester {
+  font-family: var(--font-voice);
+  font-style: italic;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 18px;
+}
+
+.idEdit {
+  font-family: var(--font-body);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin-top: auto;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--on-accent) 18%, transparent);
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-style: normal;
+}
+
+.idEdit:hover {
+  background: color-mix(in srgb, var(--on-accent) 28%, transparent);
+}
+
+.idSemester strong {
+  font-family: var(--font-display);
+  pointer-events: none; /* it grows over the Edit button as it lands */
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  animation: turn 220ms ease-out;
+  font-size: 76px;
+  font-style: normal;
+}
+
+@keyframes turn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ---------- Forms ---------- */
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.panel {
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.panelTitle,
+.dayTitle {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  border: 0;
+}
+
+.fieldset legend {
+  margin-bottom: 6px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.pair .segment {
+  display: flex;
+  align-self: stretch;
+}
+
+.pair .segment button {
+  flex: 1;
+  padding: 0 6px;
+}
+
+/* Room for the date and the calendar button */
+.pair input[type="date"] {
+  padding: 0 8px;
+  font-size: 15px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.fit {
+  align-self: flex-start;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.choice {
+  min-height: 36px;
+  max-width: 100%;
+  padding: 6px 12px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--tint-bg);
+  color: var(--tint-ink);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.choiceOn {
+  border-color: var(--tint-ink);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.day,
+.dayOn {
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dayOn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* The attendance goal */
+.inline {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+}
+
+.inline select {
+  width: auto;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 8px;
+  font-size: 15px;
+}
+
+/* ---------- Subject rows ---------- */
+
+/* A tray of tiles, one per subject */
+.subjects,
+.schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.subjects > li,
+.exam button {
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow: var(--shadow-raised);
+}
+
+.subject,
+.score {
+  display: grid;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+}
+
+.subject {
+  grid-template-columns: 44px minmax(0, 1fr) 32px;
+}
+
+.credits {
+  font-family: var(--font-display);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--tint-bg);
+  color: var(--tint-ink);
+  font-size: 11px;
+  line-height: 1.2;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--tint-ink) 22%, transparent), 0 3px 0 var(--tint-line);
+  height: 46px;
+}
+
+.credits :first-child {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.subjectText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.subjectName {
+  font-family: var(--font-display);
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* On desktop, cards two to a row */
+.subjectGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.subjectGrid .subject {
+  align-items: start;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Reminders ---------- */
+
+.reminders {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.reminders svg {
+  flex-shrink: 0;
+}
+
+.reminders p {
+  flex: 1;
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* ---------- Exams ---------- */
+
+/* Four sections in a row; the open one's schedule goes in the row below */
+.exams {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.examHead {
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 172px;
+  padding: var(--space-4);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition), transform 120ms ease;
+  box-shadow: var(--shadow-card);
+}
+
+.examHead:hover {
+  border-color: var(--border-strong);
+}
+
+.examHead:active {
+  transform: scale(0.985);
+}
+
+.examOpen,
+.examOpen:hover {
+  border-color: var(--accent);
+}
+
+.examName {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.examArrow {
+  color: var(--text-muted);
+  transition: transform var(--transition);
+}
+
+.examOpen .examArrow {
+  transform: rotate(180deg);
+}
+
+.examNext {
+  font-family: var(--font-voice);
+  font-style: italic;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+.examNext strong {
+  font-family: var(--font-display);
+  color: var(--text);
+  line-height: 1.25;
+  font-size: 28px;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.examNext .examNone {
+  color: var(--text-muted);
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.segments {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 4px;
+}
+
+.segments i {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  box-shadow: none;
+}
+
+.segments .segmentOn {
+  background: var(--tint-ink);
+}
+
+.schedule {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  animation: open 180ms ease-out;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.exam button {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .exam button:hover .subjectName {
+    color: var(--accent-text);
+  }
+}
+
+.examDate,
+.examEmpty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: var(--tint-bg);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--tint-ink) 22%, transparent), 0 3px 0 var(--tint-line);
+  color: var(--tint-ink);
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+.examDate strong {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.examEmpty {
+  background: var(--well);
+  box-shadow: var(--shadow-well);
+  color: var(--text-muted);
+}
+
+.examWhen {
+  font-family: var(--font-voice);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent-text);
+  white-space: nowrap;
+  font-size: 17px;
+}
+
+.nextExam {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nextExam:hover {
+  border-color: var(--border-strong);
+}
+
+/* ---------- SPI ---------- */
+
+.spi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.spiLabel {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.spiValue {
+  font-size: 17px;
+  color: var(--text-muted);
+}
+
+.spiValue strong {
+  font-family: var(--font-display);
+  color: var(--accent-text);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-size: 76px;
+}
+
+.spiBar {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  background: var(--well);
+  box-shadow: var(--shadow-well);
+  height: 12px;
+  border-radius: 6px;
+}
+
+.spiBar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 300ms ease-out;
+}
+
+.gradeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+}
+
+.grade {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--well);
+}
+
+.gradeOn {
+  font-family: var(--font-display);
+  border-color: var(--tint-line);
+  color: var(--tint-ink);
+  background: var(--tint-bg);
+  box-shadow: 0 3px 0 var(--tint-line);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ---------- Day strip ---------- */
+
+/* Classes beside attendance when both are there and fit */
+.classesPage {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 1180px) {
+  .classesPage:has(.attendance) {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.dayView {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.calendar {
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.calendarHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.calendarHead > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.calendarHead h2 {
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-size: 32px;
+}
+
+.calendarHead p {
+  font-family: var(--font-voice);
+  font-style: italic;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+.toToday,
+.arrow {
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  box-shadow: var(--shadow-raised);
+  color: var(--text);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.toToday {
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.arrow {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+}
+
+.arrow:disabled {
+  color: var(--text-faint);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* The number sits in a circle: filled when picked, a ring for today */
+.date strong {
+  font-family: var(--font-display);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition);
+}
+
+.dateOut strong {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.dateToday strong {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--accent-text);
+}
+
+@media (hover: hover) {
+  .toToday:hover,
+  .arrow:hover:not(:disabled),
+  .date:hover strong {
+    background: var(--surface-3);
+  }
+}
+
+.date.dateOn strong {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.dateOn {
+  color: var(--text);
+}
+
+/* One dot per class: hollow until it's marked */
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  min-height: 7px;
+}
+
+.dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-faint);
+}
+
+.dots .dot_present {
+  border-color: var(--success);
+  background: var(--success);
+}
+
+/* A bar, not a dot: absent must not differ by colour alone */
+.dots .dot_absent {
+  height: 3px;
+  margin: 2px 0;
+  border: 0;
+  border-radius: 1px;
+  background: var(--danger);
+}
+
+.noClasses {
+  color: var(--text-muted);
+}
+
+.dots .dot_exam {
+  border: 0;
+  border-radius: 1px;
+  background: var(--warning);
+  transform: rotate(45deg);
+}
+
+/* A day with nothing on it */
+.quiet {
+  padding: var(--space-3) 0;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.quiet p:first-child {
+  font-family: var(--font-display);
+  color: var(--text);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  font-size: 24px;
+}
+
+/* Counting down to the first day */
+.offSemester {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.daysToGo {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.daysToGo strong {
+  font-family: var(--font-display);
+  color: var(--accent-text);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.offText {
+  flex: 1 1 220px;
+}
+
+.offText p:first-child {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* "01:51 is at night (AM)" under a time field */
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: 14px;
+}
+
+.hint button {
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- Exam card ---------- */
+
+.examCard button {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  min-height: 116px;
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--tint-ink);
+  color: var(--surface);
+  text-align: left;
+  cursor: pointer;
+}
+
+.examTime {
+  font-family: var(--font-display);
+  padding: 0 var(--space-2);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.examBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 var(--space-4);
+  font-size: 14px;
+}
+
+.examBody strong {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.examKind {
+  margin-bottom: 4px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--tint-ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.examLeft {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+/* Over: quiet again, like the classes */
+.examOver button {
+  min-height: 84px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.examOver .examKind {
+  background: var(--tint-bg);
+}
+
+/* ---------- Tickets ---------- */
+
+.tickets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 168px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.live {
+  border-color: var(--tint-ink);
+}
+
+.time {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--tint-bg);
+  color: var(--tint-ink);
+  font-size: 13px;
+}
+
+.time strong {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.ticketBody {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 100px;
+  padding: var(--space-4);
+}
+
+.ticketBody h3 {
+  overflow-wrap: anywhere;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ticketMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.room {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.liveText {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tint-ink);
+}
+
+.drop {
+  font-size: 13px;
+  color: var(--warning);
+}
+
+/* The tear-off stub: a dashed line with a notch at each end */
+.stub {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  gap: 6px;
+  padding: var(--space-3) var(--space-4);
+  border-left: 2px dashed var(--border-strong);
+}
+
+.stub::before,
+.stub::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.stub::before {
+  top: -9px;
+}
+
+.stub::after {
+  bottom: -9px;
+}
+
+.live .stub::before,
+.live .stub::after {
+  border-color: var(--tint-ink);
+}
+
+.stub > :only-child,
+.countdown,
+.noClass {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.stub .present,
+.stub .absent {
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.present:hover {
+  border-color: var(--success);
+}
+
+.absent:hover {
+  border-color: var(--danger);
+}
+
+.present {
+  color: var(--success);
+}
+
+.absent {
+  color: var(--danger);
+}
+
+.cancelled {
+  color: var(--text-muted);
+}
+
+.noClass {
+  min-height: 28px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.noClass:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.countdown {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Ink stamp */
+.stub .stamp {
+  height: auto;
+  padding: 6px 14px;
+  border: 2.5px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transform: rotate(-7deg);
+  animation: stamp 180ms cubic-bezier(0.3, 0, 0.6, 1);
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-2deg) scale(1.7);
+  }
+}
+
+/* ---------- Attendance ---------- */
+
+.attendance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.overall {
+  font-family: var(--font-voice);
+  font-style: italic;
+  margin-left: var(--space-2);
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+.score {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-4);
+}
+
+.score .subjectName::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 3px;
+  background: var(--tint-ink);
+}
+
+.advice {
+  font-size: 14px;
+}
+
+.percent {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.percent strong {
+  font-family: var(--font-display);
+  line-height: 1.3;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.meter {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-3);
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tint-ink);
+  transition: width 300ms ease-out;
+}
+
+.meter b {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--text);
+}
+
+.score .advice {
+  grid-column: 1 / -1;
+}
+
+.is_none {
+  color: var(--text-muted);
+}
+
+.is_safe {
+  color: var(--success);
+}
+
+.is_edge {
+  color: var(--warning);
+}
+
+.is_low {
+  color: var(--danger);
+}
+
+@media (max-width: 760px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .subjectGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Four thick rows; the open one unfolds right under its row */
+  .exams {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .examHead {
+    grid-template-columns: minmax(0, 1fr) auto 20px;
+    align-content: center;
+    align-items: center;
+    min-height: 104px;
+    row-gap: var(--space-4);
+  }
+
+  .examName {
+    font-size: 18px;
+  }
+
+  .examArrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .examNext {
+    grid-column: 2;
+    grid-row: 1;
+    align-items: flex-end;
+    font-size: 16px;
+  }
+
+  .examNext strong,
+  .examNext .examNone {
+    font-size: 18px;
+  }
+
+  .idSemester strong {
+    font-size: 64px;
+  }
+
+  .idName {
+    font-size: 24px;
+  }
+
+  /* The SPI stays in view while the grades are picked */
+  .spi {
+    position: sticky;
+    top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + var(--space-2));
+    z-index: 5;
+    gap: var(--space-3) var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .spiLabel {
+    font-size: 20px;
+  }
+
+  .spiValue {
+    font-size: 14px;
+  }
+
+  .spiValue strong {
+    font-size: 52px;
+  }
+
+  .tabs {
+    display: flex;
+    align-self: stretch;
+  }
+
+  .tabs button {
+    flex: 1 1 auto;
+    padding: 0 6px;
+  }
+
+  .calendar {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .calendarHead {
+    margin-bottom: var(--space-4);
+    padding: 0 var(--space-1);
+  }
+
+  .date strong {
+    width: 42px;
+    height: 42px;
+    font-size: 17px;
+  }
+
+  .offSemester button {
+    width: 100%;
+  }
+
+  .examCard button {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+  }
+
+  /* The stub moves under the ticket, still torn along a dashed line */
+  .ticket {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .ticketBody {
+    min-height: 84px;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .stub {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+    min-height: 60px;
+    padding: var(--space-2) var(--space-4);
+    border-left: 0;
+    border-top: 2px dashed var(--border-strong);
+  }
+
+  .stub::before,
+  .stub::after {
+    top: -9px;
+    bottom: auto;
+    left: -9px;
+  }
+
+  .stub::after {
+    left: auto;
+    right: -9px;
+  }
+
+  .stub .noClass {
+    grid-column: auto;
+    min-height: 40px;
+  }
+
+  /* Nothing to press now, or already stamped: the stub stays at the side,
+     so only the class that needs an answer takes up more room. */
+  .ticket:has(.stubQuiet) {
+    grid-template-columns: 72px minmax(0, 1fr) 112px;
+  }
+
+  .stubQuiet {
+    grid-column: 3;
+    grid-template-columns: 1fr;
+    padding: var(--space-2);
+    border-top: 0;
+    border-left: 2px dashed var(--border-strong);
+  }
+
+  .stubQuiet::before {
+    top: -9px;
+    left: -9px;
+  }
+
+  .stubQuiet::after {
+    top: auto;
+    right: auto;
+    bottom: -9px;
+    left: -9px;
+  }
+
+  .stubQuiet .countdown {
+    font-size: 14px;
+  }
+
+  .stubQuiet .noClass {
+    grid-column: 1 / -1;
+    min-height: 32px;
+  }
+
+  .stubQuiet .stamp {
+    padding: 4px 10px;
+    font-size: 15px;
+  }
+
+  .reminders button {
+    min-height: 40px;
+    padding: 0 14px;
+  }
+}
+
+.examHead,
+.nextExam {
+  box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 760px) {
+  .ticketBody h3 {
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    hyphens: auto;
+  }
+}

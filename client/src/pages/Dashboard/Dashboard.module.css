@@ -6,22 +6,167 @@
 
 .titleRow {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
 }
 
 .title {
-  font-size: 28px;
-  font-weight: 650;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.date {
+  font-family: var(--font-voice);
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+.titleActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .streak {
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--streak);
+  font-family: var(--font-display);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  font-weight: 700;
   white-space: nowrap;
+  background: var(--streak-soft);
+  color: var(--streak);
+  font-size: 18px;
+}
+
+.calendarBtn {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: background var(--transition), transform var(--transition);
+}
+
+.calendarBtn:hover {
+  background: var(--accent-hover);
+}
+
+.calendarBtn:active {
+  transform: scale(0.95);
+}
+
+/* "Need a lighter day?" under the tasks */
+.lighten {
+  align-self: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 0;
+  background: none;
+  font-size: 14px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.lighten:hover {
+  color: var(--text);
+}
+
+/* ---- Columns ---- */
+.columns,
+.top,
+.tasks,
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.columns {
+  gap: var(--space-5);
+}
+
+.top:empty,
+.tasks:empty,
+.more:empty {
+  display: none;
+}
+
+/* Phone order: panel, habits, tasks, the rest */
+.side {
+  display: contents;
+}
+
+.tasks {
+  order: 2;
+}
+
+.habits {
+  order: 1;
+  min-width: 0;
+}
+
+.more {
+  order: 3;
+}
+
+@media (min-width: 1080px) {
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-5);
+  }
+
+  .top,
+  .tasks {
+    grid-column: 1;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    grid-column: 2;
+    grid-row: 1 / 3;
+    min-width: 0;
+  }
+}
+
+.rowLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.rowLink:hover {
+  border-color: var(--border-strong);
+}
+
+.rowLink svg {
+  flex-shrink: 0;
+  color: var(--text-faint);
 }
 
 .srOnly {
@@ -31,13 +176,6 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.message {
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--text-muted);
-  max-width: 640px;
 }
 
 .making {
@@ -73,20 +211,13 @@
 
 .middayList {
   padding-left: var(--space-5);
+  list-style: disc;
 }
 
 .middayActions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-}
-
-.summary {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  font-size: 15px;
-  color: var(--text-muted);
 }
 
 .groups {
@@ -111,33 +242,19 @@
 
 .bannerClose {
   border: 0;
+  flex-shrink: 0;
   background: transparent;
   cursor: pointer;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-sm);
   color: inherit;
 }
 
 .bannerClose:hover {
   background: color-mix(in srgb, currentColor 12%, transparent);
-}
-
-.dayComplete {
-  position: relative;
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--success);
-  background: var(--success-soft);
-  color: var(--text);
-  font-size: 16px;
-  animation: enter 250ms ease-out;
-}
-
-.dayComplete strong {
-  font-weight: 650;
 }
 
 @keyframes enter {
@@ -157,60 +274,11 @@
   background: var(--surface);
 }
 
-/* End of day */
-.endOfDay {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface-2);
-}
-
-.endTitle {
-  font-size: 17px;
-  font-weight: 650;
-}
-
-.leftList {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-}
-
-.leftRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.leftText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  font-size: 15px;
-  overflow-wrap: anywhere;
-}
-
-.leftGoal {
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.leftActions {
-  display: flex;
-  flex-shrink: 0;
-  gap: var(--space-1);
-}
-
 .textBtn {
   border: 0;
   background: transparent;
   cursor: pointer;
+  min-height: 40px;
   padding: 6px 10px;
   border-radius: var(--radius-sm);
   font-size: 14px;
@@ -222,48 +290,145 @@
   background: var(--surface-3);
 }
 
-.noteRow {
+@media (max-width: 600px) {
+  .title {
+    font-size: 30px;
+  }
+}
+
+/* Before 05:00: the new plan is on its way */
+.waiting {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
 }
 
-.noteLabel {
+.waitingTitle {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.waitingText {
   font-size: 14px;
-  color: var(--text);
-}
-
-.optional {
   color: var(--text-muted);
 }
 
-.noteInput {
-  height: 40px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border);
+/* The evening nudge, also sent as a notification */
+.nudge {
+  font-family: var(--font-voice);
+  font-style: italic;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--streak-soft);
+  line-height: 1.45;
+  font-size: 18px;
+}
+
+/* Rest day */
+.rest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--text);
+  background: var(--surface-2);
   font-size: 15px;
 }
 
-.noteInput:focus {
-  border-color: var(--accent);
-  outline: none;
-  box-shadow: 0 0 0 3px var(--focus-ring);
+.bannerLink {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
 }
 
-@media (max-width: 600px) {
-  .title {
-    font-size: 22px;
-  }
+.offline {
+  font-size: 14px;
+  color: var(--text-muted);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
 
-  .leftRow {
-    flex-direction: column;
-    align-items: stretch;
-  }
+/* "Install MissionOS" hint, once, on phones */
+.install {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-size: 15px;
+}
 
-  .leftActions {
-    margin-left: -10px;
-  }
+.installActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+/* Light day picker */
+.light {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.lightTitle {
+  margin: 0;
+  font-weight: 600;
+}
+
+.lightPreview {
+  margin: 0;
+  font-size: 15px;
+}
+
+.lightActions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.weeks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* A "No time" day from the calendar */
+.noTime {
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-align: center;
+}
+
+.noTimeTitle {
+  margin: 0 0 var(--space-1);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.noTimeText {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
 }

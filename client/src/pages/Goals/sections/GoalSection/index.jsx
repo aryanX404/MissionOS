@@ -1,34 +1,22 @@
-import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { Plus } from "lucide-react";
 import styles from "./GoalSection.module.css";
 import ui from "../../../../components/ui/ui.module.css";
 import PageHeader from "../../../../components/ui/PageHeader";
-import { createGoal, getGoals } from "../../../../services/goalService";
-import { todayKey } from "../../../../utils/date";
+import { getGoals } from "../../../../services/goalService";
 import useCached from "../../../../hooks/useCached";
-import GoalModal from "../../components/GoalModal";
 import GoalCard from "../../components/GoalCard";
 
 const GoalSection = () => {
-  // /goals?new=1 opens the form straight away (used by "Add goal" on Today).
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [showModal, setShowModal] = useState(searchParams.get("new") === "1");
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   // Cached: coming back to Goals shows the list at once, then refreshes it.
-  const [goals, setGoals, { error }] = useCached("goals", getGoals);
+  const [goals, , { error }] = useCached("goals", getGoals);
 
-  const open = () => setShowModal(true);
-  const close = () => {
-    setShowModal(false);
-    if (searchParams.has("new")) setSearchParams({}, { replace: true });
-  };
+  // /goals?new=1 (older "Add goal" links) goes to goal setup.
+  if (searchParams.get("new") === "1") return <Navigate to="/goals/new" replace />;
 
-  // GoalForm shows the error if this throws.
-  const handleCreateGoal = async (goal) => {
-    const newGoal = await createGoal({ ...goal, day: todayKey() });
-    setGoals((prev) => [newGoal, ...(prev || [])]);
-    close();
-  };
+  const open = () => navigate("/goals/new");
 
   return (
     <>
@@ -59,8 +47,6 @@ const GoalSection = () => {
           ))}
         </div>
       )}
-
-      <GoalModal isOpen={showModal} title="New goal" onClose={close} onSubmit={handleCreateGoal} />
     </>
   );
 };

@@ -34,7 +34,7 @@ export const lastNDays = (endKey, count) =>
   Array.from({ length: count }, (_, i) => addDays(endKey, i - count + 1));
 
 // ---------------------------------------------------------------------------
-// Time zones. The daily plan is made at 06:00 in the user's own time zone.
+// Time zones. The daily plan is made at 05:00 in the user's own time zone.
 // ---------------------------------------------------------------------------
 
 export const DEFAULT_TIMEZONE = "Asia/Kolkata";
@@ -69,3 +69,18 @@ export const dayKeyInZone = (tz, date = new Date()) => {
 
 // 0-23: the current hour in time zone `tz`.
 export const hourInZone = (tz, date = new Date()) => Number(partsInZone(tz, date).hour);
+
+// 1 = Monday ... 7 = Sunday for a day key.
+export const weekdayOf = (key) => fromDayKey(key).getUTCDay() || 7;
+
+// The wall clock in time zone `tz`: { day: "2026-12-28", weekday: 1, time: "09:45" }.
+export const clockInZone = (tz, date = new Date()) => {
+  const day = dayKeyInZone(tz, date);
+  const time = new Intl.DateTimeFormat("en-GB", {
+    timeZone: isValidTimeZone(tz) ? tz : DEFAULT_TIMEZONE,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(date);
+  return { day, weekday: weekdayOf(day), time };
+};

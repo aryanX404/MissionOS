@@ -3,19 +3,19 @@ import { Check } from "lucide-react";
 import styles from "./HabitChips.module.css";
 import useHabitToggle from "../../../hooks/useHabitToggle";
 
-// Today's habits as chips: tap to mark done, 🔥 shows the streak.
+// Today's habits as chips: tap to mark done. Streaks are on the Habits page.
 const HabitChips = ({ habits }) => {
   const toggle = useHabitToggle();
 
   return (
-    <section className={styles.block} aria-labelledby="today-habits">
+    <section className={styles.block} aria-label="Habits">
       <div className={styles.head}>
-        <h2 id="today-habits" className={styles.title}>
-          Habits
-        </h2>
-        <Link to="/habits" className={styles.link}>
-          {habits.length ? "Manage" : "+ Add a habit"}
-        </Link>
+        <h2 className={styles.title}>Habits</h2>
+        {!habits.length && (
+          <Link to="/habits" className={styles.link}>
+            Add a habit
+          </Link>
+        )}
       </div>
 
       {habits.length > 0 && (
@@ -32,11 +32,6 @@ const HabitChips = ({ habits }) => {
                   {habit.doneToday && <Check size={12} strokeWidth={3} />}
                 </span>
                 <span className={styles.name}>{habit.name}</span>
-                {habit.streak > 0 && (
-                  <span className={`num ${styles.streak}`} aria-hidden="true">
-                    🔥{habit.streak}
-                  </span>
-                )}
               </button>
             </li>
           ))}

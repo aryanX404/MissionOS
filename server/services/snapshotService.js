@@ -14,6 +14,7 @@ import {
   XP_PER_HABIT,
 } from "./statsService.js";
 import { addDays, toDayKey } from "../utils/date.js";
+import { liveProgress } from "./progressService.js";
 
 // Expected progress if the user moved at a steady pace from creation to deadline.
 const isBehindSchedule = (goal, today) => {
@@ -39,7 +40,7 @@ export const buildSnapshot = async (user, today) => {
   const [activeGoals, missions, habits, finance, entries, activity] = await Promise.all([
     Goal.find(
       { user: user._id, status: "active" },
-      { title: 1, category: 1, progress: 1, deadline: 1, roadmapGenerated: 1, createdAt: 1, priority: 1 },
+      { title: 1, category: 1, progress: 1, deadline: 1, roadmapGenerated: 1, createdAt: 1, priority: 1, tasksDone: 1 },
     )
       .sort({ createdAt: 1 })
       .lean(),
@@ -53,6 +54,12 @@ export const buildSnapshot = async (user, today) => {
     // Same streak as the Today page: any task or habit done counts the day.
     activityStreak(user._id, today),
   ]);
+
+  // The same progress the Today and goal pages show (tasks over phases).
+  const live = await liveProgress(activeGoals);
+  activeGoals.forEach((g) => {
+    g.progress = live.get(String(g._id)).progress;
+  });
 
   // Attach goal titles from the goals already loaded (no second round trip).
   const goalsById = new Map(activeGoals.map((g) => [String(g._id), g]));

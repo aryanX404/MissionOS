@@ -8,9 +8,45 @@
 const entries = new Map(); // key -> { data, promise, at }
 const listeners = new Map(); // key -> Set(fn)
 
+// Today's plan, the habits and the college timetable are also kept in localStorage, so the app
+// opens with them offline (installed on a phone, no signal).
+const STORE = "missionos-cache:";
+const persisted = (key) => key.startsWith("today:") || key === "habits" || key === "college";
+
+const save = (key, data) => {
+  if (!persisted(key)) return;
+  try {
+    // Only one day's plan is kept.
+    if (key.startsWith("today:")) {
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith(`${STORE}today:`) && k !== STORE + key)
+        .forEach((k) => localStorage.removeItem(k));
+    }
+    localStorage.setItem(STORE + key, JSON.stringify(data));
+  } catch {
+    // Storage full or blocked: the in-memory copy still works.
+  }
+};
+
+const restore = (key) => {
+  if (!persisted(key)) return undefined;
+  try {
+    const raw = localStorage.getItem(STORE + key);
+    return raw ? JSON.parse(raw) : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 const notify = (key) => listeners.get(key)?.forEach((fn) => fn(entries.get(key)?.data));
 
-export const peek = (key) => entries.get(key)?.data;
+export const peek = (key) => {
+  const entry = entries.get(key);
+  if (entry?.data !== undefined) return entry.data;
+  const saved = restore(key);
+  if (saved !== undefined) entries.set(key, { ...entry, data: saved, at: 0 });
+  return saved;
+};
 
 // Fetch (or join the request already in flight) and store the result.
 export const load = (key, fetcher) => {
@@ -20,6 +56,7 @@ export const load = (key, fetcher) => {
   entry.promise = fetcher()
     .then((data) => {
       entries.set(key, { data, at: Date.now() });
+      save(key, data);
       notify(key);
       return data;
     })
@@ -36,6 +73,7 @@ export const write = (key, updater) => {
   const entry = entries.get(key) || {};
   const data = typeof updater === "function" ? updater(entry.data) : updater;
   entries.set(key, { ...entry, data, at: entry.at || Date.now() });
+  save(key, data);
   notify(key);
 };
 
