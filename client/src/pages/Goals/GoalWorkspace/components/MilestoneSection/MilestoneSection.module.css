@@ -1,0 +1,36 @@
+.card {
+  background: #181818;
+  border: 1px solid rgba(0, 255, 140, 0.12);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card h2 {
+  font-size: 1.1rem;
+}
+
+.empty {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.title {
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+/* Title on its own row, date + button below: the card is narrow. */
+.addForm {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.addForm > :first-child {
+  grid-column: 1 / -1;
+}
+
+

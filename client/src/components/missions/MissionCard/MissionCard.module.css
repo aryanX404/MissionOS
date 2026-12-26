@@ -1,0 +1,61 @@
+.mission {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.goalLink {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.goalLink:hover {
+  color: var(--accent);
+}
+
+.title {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.taskText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.88rem;
+  min-width: 0;
+}
+
+.taskText small {
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.addRow {
+  display: flex;
+  gap: 10px;
+}
+
+.addRow .input,
+.addRow input {
+  height: 36px;
+  font-size: 0.8rem;
+}

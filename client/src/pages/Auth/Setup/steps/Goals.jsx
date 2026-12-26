@@ -2,10 +2,10 @@ import { useState } from "react";
 import styles from "../Setup.module.css";
 import CyberButton from "../../../../components/ui/CyberButton";
 
-const Goals = ({ nextStep }) => {
+// `goals` lives in the parent (Setup) so it can be saved in the last step.
+const Goals = ({ nextStep, goals, setGoals }) => {
 
     const [goal, setGoal] = useState("");
-    const [goals, setGoals] = useState([]);
 
     const addGoal = () => {
 
@@ -36,6 +36,7 @@ const Goals = ({ nextStep }) => {
 
                 <p className={styles.description}>
                     Add the goals you want MissionOS to help you achieve.
+                    They are saved as Long Term goals. You can add details later.
                 </p>
 
                 <div className={styles.goalInput}>
@@ -45,6 +46,7 @@ const Goals = ({ nextStep }) => {
                         placeholder="Enter a goal..."
                         value={goal}
                         onChange={(e) => setGoal(e.target.value)}
+                        onKeyDown={(e) => e.key === "Enter" && addGoal()}
                     />
 
                     <CyberButton onClick={addGoal}>
@@ -78,7 +80,7 @@ const Goals = ({ nextStep }) => {
                 </div>
 
                 <CyberButton onClick={nextStep}>
-                    Continue
+                    {goals.length ? "Continue" : "Skip for now"}
                 </CyberButton>
 
             </div>

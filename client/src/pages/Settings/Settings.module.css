@@ -1,0 +1,26 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.success {
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.danger {
+  border-color: rgba(255, 85, 85, 0.18);
+}
+
+code {
+  color: var(--green-300);
+  font-size: 0.85em;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

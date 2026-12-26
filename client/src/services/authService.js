@@ -36,7 +36,8 @@ export const login = async (userData) => {
     return data;
 }
 
-export const completeSetup = async () => {
+// `setup` = { name, focusAreas } collected by the setup wizard.
+export const completeSetup = async (setup = {}) => {
 
     const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
 
@@ -48,9 +49,13 @@ export const completeSetup = async () => {
 
             headers:{
 
+                "Content-Type":"application/json",
+
                 Authorization:`Bearer ${token}`
 
-            }
+            },
+
+            body:JSON.stringify(setup)
 
         }
     );

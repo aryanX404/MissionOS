@@ -1,0 +1,52 @@
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.missions {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* divider between missions */
+.missions > * + * {
+  padding-top: 24px;
+  border-top: 1px solid rgba(0, 255, 140, 0.08);
+}
+
+.grow {
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.goals {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.goal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.goal:hover span:first-child {
+  color: var(--accent);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
